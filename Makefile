@@ -2,7 +2,8 @@
 #   make run            serve app.main:app on $(PORT)      make dev   the same, reloading on edits
 #   make smoke-player   boot and generate seed 42           make replay-player   the seeded-replay rite
 #   make sweep-player   every Guild at levels 1 and 5 (add WIDE=1 for every level, Species, Background, Specialization)
-.PHONY: run dev setup smoke-player sweep-player replay-player verify-aasimar safepoint install-hooks loss-check
+#   make prove-no-shadows   fail on any module-level def or class defined twice (QST-0081.1 family)
+.PHONY: run dev setup smoke-player sweep-player replay-player verify-aasimar prove-no-shadows safepoint install-hooks loss-check
 
 PORT ?= 8080
 VENV := .venv
@@ -50,6 +51,13 @@ verify-aasimar: setup
 
 sweep-player: setup
 	$(VENV_PYTHON) scripts/sweep_player.py $(if $(WIDE),--wide,)
+
+# The one-definition guard: no module-level def or class may be declared
+# twice in a file. Python keeps the last silently, which is how the
+# Grant_Resistance family (#109, #110, QST-0081.1) survived unnoticed.
+# Pure standard library, so it needs no venv and runs in a heartbeat.
+prove-no-shadows:
+	python3 scripts/prove_no_shadows.py
 
 safepoint:
 	@chmod +x scripts/safepoint.sh
