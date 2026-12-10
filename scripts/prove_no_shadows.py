@@ -80,6 +80,7 @@ def tracked_python_files() -> list[Path]:
     return [
         Path(line) for line in out
         if line
+        and Path(line).name not in IGNORE_NAMES
         and not any(line.startswith(prefix) for prefix in IGNORE_PREFIXES)
         and line not in IGNORE_FILES
     ]
