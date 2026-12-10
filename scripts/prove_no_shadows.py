@@ -8,9 +8,20 @@ asking for.
 
 The bug family this closes is shadowed functions and classes: Python never
 warns when a module defines `def f` twice, the second quietly wins, and the
-first becomes shadow no one can see. Duplicate assignments are only reported
+first becomes a shadow no one can see. Duplicate assignments are only reported
 as a note, because re-binding a configuration value at top level is a normal
 Python idiom, not an accident.
+
+The gate is a ratchet:
+
+- A duplicate **not** in KNOWN_DEBT fails the run. No new shadows, ever.
+- A duplicate in KNOWN_DEBT is printed as debt, so the ledger stays visible
+  until the owning PR lands and the entry is removed.
+- A KNOWN_DEBT entry that no longer matches anything is reported as resolved,
+  so the baseline only ever shrinks.
+
+Parse errors are failures, not notes: an unparseable tracked file cannot be
+proven shadow-free.
 """
 
 from __future__ import annotations
@@ -20,8 +31,44 @@ import subprocess
 import sys
 from pathlib import Path
 
-IGNORE_MODULES = {
-    "__init__.py",  # re-exports are a definition's second name, by design
+# Re-exports are a definition's second name, by design.
+IGNORE_NAMES = {
+    "__init__.py",
+}
+
+# Archived material that lives in the tree but is not importable source.
+# .recovery-vault holds recovery debris; Enchantments/Grimire_of_Enchantments.py
+# is a saved design transcript (prose interleaved with pasted code), kept for
+# the record. Each deserves its own cleanup Questa; neither is source to judge.
+IGNORE_PREFIXES = (
+    ".recovery-vault/",
+)
+IGNORE_FILES = {
+    "Enchantments/Grimire_of_Enchantments.py",
+}
+
+# Duplicates that already exist at the gate's first light. Every entry must
+# name the work that owns its removal; when that work lands, delete the entry.
+KNOWN_DEBT: dict[str, set[str]] = {
+    # Fixed by PR #109 (Weapon Masteries says each thing once).
+    "AtlasLusoris/Map_of_Weapon_Masteries.py": {
+        "Weapon_Mastery", "mastery_count", "_mastery_tag", "mastered_tags",
+    },
+    # Fixed by PR #110 (the Fighter map says each thing once).
+    "AtlasLusoris/AtlasOfTraining/Map_of_Fighter_Training.py": {
+        "_combat_superiority_update", "_psionic_save_dc",
+    },
+    # AtlasOfFeatures/Map_of_Official_Origin_Feats.py: _grant_language and
+    # _proficiency_bonus are byte-identical duplicates (safe to delete; a
+    # small follow-up PR), while Strong_Arm diverges and needs a decision
+    # about which version is the one true definition. One Questa owns all three.
+    "AtlasLusoris/AtlasOfFeatures/Map_of_Official_Origin_Feats.py": {
+        "_grant_language", "_proficiency_bonus", "Strong_Arm",
+    },
+    # Divergent duplicates: the second definition wins and differs from the
+    # first, so deleting either would change behaviour. Each needs a human
+    # decision about which version is the one true definition (open a Questa).
+    "AtlasNomina/Map_of_Markov.py": {"MarkovNameGenerator"},
 }
 
 
@@ -30,7 +77,12 @@ def tracked_python_files() -> list[Path]:
         ["git", "ls-files", "*.py"],
         check=True, capture_output=True, text=True,
     ).stdout.splitlines()
-    return [Path(line) for line in out if line]
+    return [
+        Path(line) for line in out
+        if line
+        and not any(line.startswith(prefix) for prefix in IGNORE_PREFIXES)
+        and line not in IGNORE_FILES
+    ]
 
 
 def top_level_definitions(tree: ast.Module) -> dict[str, list[int]]:
@@ -63,34 +115,48 @@ def top_level_assignments(tree: ast.Module) -> dict[str, list[int]]:
 
 
 def main() -> int:
-    shadows: list[str] = []
-    notes: list[str] = []
+    failures: list[str] = []
+    debts: list[str] = []
+    resolved: list[str] = []
+    seen_debt: set[tuple[str, str]] = set()
+
     for path in tracked_python_files():
-        if path.name in IGNORE_MODULES:
-            continue
+        key = path.as_posix()
         try:
             tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
         except SyntaxError as error:
-            shadows.append(f"{path}: does not parse ({error})")
+            failures.append(f"{key}: does not parse ({error})")
             continue
         for name, lines in sorted(top_level_definitions(tree).items()):
-            if len(lines) > 1:
-                where = ", ".join(f"line {n}" for n in lines)
-                shadows.append(f"{path}: '{name}' is defined {len(lines)} times ({where})")
+            if len(lines) < 2:
+                continue
+            where = ", ".join(f"line {n}" for n in lines)
+            if name in KNOWN_DEBT.get(key, set()):
+                seen_debt.add((key, name))
+                debts.append(f"{key}: '{name}' is defined {len(lines)} times ({where})")
+            else:
+                failures.append(f"{key}: '{name}' is defined {len(lines)} times ({where})")
         for name, lines in sorted(top_level_assignments(tree).items()):
             if len(lines) > 1:
                 where = ", ".join(f"line {n}" for n in lines)
-                notes.append(f"{path}: '{name}' is bound {len(lines)} times ({where})")
+                print(f"note (allowed, by design): {key}: '{name}' is bound {len(lines)} times ({where})")
 
-    for note in notes:
-        print(f"note (allowed, by design): {note}")
+    for key, names in sorted(KNOWN_DEBT.items()):
+        for name in sorted(names):
+            if (key, name) not in seen_debt:
+                resolved.append(f"{key}: '{name}'")
 
-    if shadows:
+    for debt in debts:
+        print(f"debt (owned, see KNOWN_DEBT): {debt}")
+    for entry in resolved:
+        print(f"resolved (remove from KNOWN_DEBT): {entry}")
+
+    if failures:
         print("One definition is the rule; these names break it:")
-        for shadow in shadows:
-            print(f"  {shadow}")
+        for failure in failures:
+            print(f"  {failure}")
         return 1
-    print("prove-no-shadows OK: no module-level def or class is defined twice.")
+    print("prove-no-shadows OK: no module-level def or class is defined twice outside known debt.")
     return 0
 
 

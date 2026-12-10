@@ -117,18 +117,3 @@ def generate_stats() -> dict:
 		'Charisma': roll_stat(),
 		}
 	return stats
-
-def roll_stat():
-    rolls = [random.randint(1, 6) for _ in range(4)]
-    return sum(sorted(rolls)[1:])
-
-def generate_stats():
-    stats = {
-        'Strength': roll_stat(),
-        'Dexterity': roll_stat(),
-        'Constitution': roll_stat(),
-        'Intelligence': roll_stat(),
-        'Wisdom': roll_stat(),
-        'Charisma': roll_stat(),
-	    }
-    return stats
