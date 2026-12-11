@@ -31,7 +31,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-# Re-exports are a definition's second name, by design.
+# Package facades are exempt: an __init__.py re-exports names that live
+# elsewhere, so a name appearing twice there is the design, not a shadow.
 IGNORE_NAMES = {
     "__init__.py",
 }
@@ -50,11 +51,13 @@ IGNORE_FILES = {
 # Duplicates that already exist at the gate's first light. Every entry must
 # name the work that owns its removal; when that work lands, delete the entry.
 KNOWN_DEBT: dict[str, set[str]] = {
-    # Fixed by PR #109 (Weapon Masteries says each thing once).
+    # Owned by PR #109 (Weapon Masteries says each thing once), still open:
+    # delete this entry in the same commit that merges it.
     "AtlasLusoris/Map_of_Weapon_Masteries.py": {
         "Weapon_Mastery", "mastery_count", "_mastery_tag", "mastered_tags",
     },
-    # Fixed by PR #110 (the Fighter map says each thing once).
+    # Owned by PR #110 (the Fighter map says each thing once), still open:
+    # delete this entry in the same commit that merges it.
     "AtlasLusoris/AtlasOfTraining/Map_of_Fighter_Training.py": {
         "_combat_superiority_update", "_psionic_save_dc",
     },
