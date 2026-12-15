@@ -356,78 +356,6 @@ def _proficiency_bonus(
 	return (level - 1) // 4 + 2
 
 
-def _grant_language(
-		char,
-		language: str,
-		) -> None:
-	"""
-	Carry a language onto the Character for the sheet's language line.
-
-	Spoken to through whatever the Character is holding.  Once features are
-	resolved that is a ``Linguistics``, which owns its own ``Add`` and de-
-	duplicates for itself; before then it is a plain list, or nothing at all.
-	Reaching past ``Add`` to append to internals is what broke every Origin Feat
-	that grants a language, so this asks rather than assumes.
-	"""
-	languages = getattr(
-		char,
-		"languages",
-		None,
-		)
-
-	if languages is None:
-		languages = []
-		char.languages = languages
-
-	add = getattr(
-		languages,
-		"Add",
-		None,
-		)
-
-	if callable(
-			add
-			):
-		add(
-			language
-			)
-		return
-
-	if language not in languages:
-		languages.append(
-			language
-			)
-
-
-def _proficiency_bonus(
-		char,
-		) -> int:
-	"""Proficiency Bonus, derived from level when the sheet has not set one."""
-	bonus = getattr(
-		char,
-		"proficiency_bonus",
-		None,
-		)
-
-	if bonus is not None:
-		return int(
-			bonus
-			)
-
-	level = max(
-		1,
-		int(
-			getattr(
-				char,
-				"level",
-				1,
-				) or 1
-			),
-		)
-
-	return (level - 1) // 4 + 2
-
-
 # Based on the Harper Agent feat
 # source: Forgotten Realms: Heroes of Faerûn
 class Agitator(Origin_Feat):
@@ -2053,28 +1981,6 @@ class Symbiotic_Being(Dark_Gift):
 
 # Based on the Zhentarim Ruffian feat
 # source: Forgotten Realms: Heroes of Faerûn
-class Strong_Arm(Origin_Feat):
-	"""Bailiff's rebrand of Zhentarim Ruffian — official mechanics, new names."""
-
-	NAME = "Strong Arm"
-	DESCRIPTION = (
-		"<b>Exploit Opening.</b> When you roll damage for an Opportunity Attack, you "
-		"can roll the damage dice twice and use either roll against the target. "
-		"<b>On My Mark.</b> If you have Heroic Inspiration when you roll Initiative, "
-		"you can expend it to give yourself and your allies Advantage on that "
-		"Initiative roll."
-		)
-
-	@Imprint
-	def awaken(char):
-		grant(
-			char,
-			Strong_Arm.NAME,
-			Strong_Arm.DESCRIPTION,
-			source="Origin Feat",
-			)
-
-
 # Real, implemented setting feats override their catalogued placeholders.
 REAL_SETTING_FEATS = {
 	"Agitator": Agitator,
