@@ -43,6 +43,12 @@ jobs:
       - name: Take the code
         uses: actions/checkout@v4
 
+      # The one-definition guard is pure standard library and reads only
+      # tracked files, so it runs before the venv is even built: a shadowed
+      # duplicate is named in seconds, not after Setup has spent its minutes.
+      - name: No shadows
+        run: make prove-no-shadows
+
       - name: Take the Python the container runs
         uses: actions/setup-python@v5
         with:
