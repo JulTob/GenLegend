@@ -109,14 +109,13 @@ def roll_stat() -> int:
 	"""
 	Roll one ability score: 4d6, drop the lowest.
 
-	The house dice (`Dice`) are the single source of randomness here, as
-	`NewAbilityScore` already shows; this module imports no `random`.
+	The roll itself has one definition in this module, `NewAbilityScore`;
+	this name exists so `generate_stats` reads as a table of six rolls.
 	Restored when the trailing debris block was removed from this file:
 	`generate_stats` calls this name, and the debris block was its only
 	definition (and used an unimported `random` besides).
 	"""
-	rolls = [Dice() for _ in range(4)]
-	return sum(sorted(rolls)[1:])
+	return NewAbilityScore()
 
 def generate_stats() -> dict:
 	""" Generate a dictionary
