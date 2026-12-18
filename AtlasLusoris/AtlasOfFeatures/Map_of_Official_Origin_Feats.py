@@ -1979,8 +1979,6 @@ class Symbiotic_Being(Dark_Gift):
 		return bool( char.symbiotic_being.gains )
 
 
-# Based on the Zhentarim Ruffian feat
-# source: Forgotten Realms: Heroes of Faerûn
 # Real, implemented setting feats override their catalogued placeholders.
 REAL_SETTING_FEATS = {
 	"Agitator": Agitator,
