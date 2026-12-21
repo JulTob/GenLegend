@@ -17,8 +17,9 @@ The gate is a ratchet:
 - A duplicate **not** in KNOWN_DEBT fails the run. No new shadows, ever.
 - A duplicate in KNOWN_DEBT is printed as debt, so the ledger stays visible
   until the owning PR lands and the entry is removed.
-- A KNOWN_DEBT entry that no longer matches anything is reported as resolved,
-  so the baseline only ever shrinks.
+- A KNOWN_DEBT entry that no longer matches anything is reported as resolved
+  and fails the run, so the baseline only ever shrinks, and shrinks by
+  deletion rather than by forgetting.
 
 Parse errors are failures, not notes: an unparseable tracked file cannot be
 proven shadow-free.
@@ -152,8 +153,12 @@ def main() -> int:
 
     for debt in debts:
         print(f"debt (owned, see KNOWN_DEBT): {debt}")
-    for entry in resolved:
-        print(f"resolved (remove from KNOWN_DEBT): {entry}")
+
+    if resolved:
+        print("The debt ledger holds entries nothing owes any more; delete them:")
+        for entry in resolved:
+            print(f"  {entry}")
+        failures.append("KNOWN_DEBT has resolved entries; the ledger only ever shrinks by deletion.")
 
     if failures:
         print("One definition is the rule; these names break it:")
