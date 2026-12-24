@@ -105,6 +105,18 @@ def NewAbilityScore() -> int:
 	assert 3 <= score <= 18, "Generated ability score out of expected range."
 	return score
 
+def roll_stat() -> int:
+	"""
+	Roll one ability score: 4d6, drop the lowest.
+
+	The roll itself has one definition in this module, `NewAbilityScore`;
+	this name exists so `generate_stats` reads as a table of six rolls.
+	Restored when the trailing debris block was removed from this file:
+	`generate_stats` calls this name, and the debris block was its only
+	definition (and used an unimported `random` besides).
+	"""
+	return NewAbilityScore()
+
 def generate_stats() -> dict:
 	""" Generate a dictionary
 	with standard D&D ability scores. """
@@ -117,18 +129,3 @@ def generate_stats() -> dict:
 		'Charisma': roll_stat(),
 		}
 	return stats
-
-def roll_stat():
-    rolls = [random.randint(1, 6) for _ in range(4)]
-    return sum(sorted(rolls)[1:])
-
-def generate_stats():
-    stats = {
-        'Strength': roll_stat(),
-        'Dexterity': roll_stat(),
-        'Constitution': roll_stat(),
-        'Intelligence': roll_stat(),
-        'Wisdom': roll_stat(),
-        'Charisma': roll_stat(),
-	    }
-    return stats
