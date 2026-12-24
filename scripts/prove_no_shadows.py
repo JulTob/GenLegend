@@ -130,7 +130,17 @@ def main() -> int:
         try:
             tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
         except SyntaxError as error:
-            failures.append(f"{key}: does not parse ({error})")
+            failures.append(f"parse error: {key}: does not parse ({error})")
+            continue
+        except UnicodeDecodeError as error:
+            failures.append(f"read error: {key}: is not valid UTF-8 ({error})")
+            continue
+        except ValueError as error:
+            # A null byte or similar makes ast.parse raise ValueError, not SyntaxError.
+            failures.append(f"read error: {key}: cannot be parsed ({error})")
+            continue
+        except OSError as error:
+            failures.append(f"read error: {key}: cannot be read ({error})")
             continue
         for name, lines in sorted(top_level_definitions(tree).items()):
             if len(lines) < 2:
@@ -161,6 +171,12 @@ def main() -> int:
         failures.append("KNOWN_DEBT has resolved entries; the ledger only ever shrinks by deletion.")
 
     if failures:
+        parse_failures = sum(1 for f in failures if f.startswith(("parse error:", "read error:")))
+        shadow_failures = len(failures) - parse_failures
+        print(
+            f"prove-no-shadows failed: {shadow_failures} shadowed definition(s), "
+            f"{parse_failures} file(s) that cannot be read or parsed."
+        )
         print("One definition is the rule; these names break it:")
         for failure in failures:
             print(f"  {failure}")
