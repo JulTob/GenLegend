@@ -1,0 +1,7738 @@
+{
+"heroic_class": [
+[
+"Artificer",
+"Artífice|Artífices"
+],
+[
+"Barbarian",
+"Bárbaro|Bárbaros"
+],
+[
+"Bard",
+"Bardo|Bardos"
+],
+[
+"Cleric",
+"Clérigo|Clérigos"
+],
+[
+"Druid",
+"Druida|Druidas"
+],
+[
+"Fighter",
+"Guerrero|Guerreros"
+],
+[
+"Monk",
+"Monje|Monjes"
+],
+[
+"Paladin",
+"Paladín|Paladines"
+],
+[
+"Ranger",
+"Explorador|Exploradores"
+],
+[
+"Rogue",
+"Pícaro|Pícaros"
+],
+[
+"Sorcerer",
+"Hechicero|Hechiceros"
+],
+[
+"Warlock",
+"Brujo|Brujos"
+],
+[
+"Wizard",
+"Mago|Magos"
+],
+[
+"Adventurer",
+"Aventurero|Aventureros"
+]
+],
+"background": [
+[
+"Aberrant Mutant",
+"mutante aberrante|Mutantes Aberrantes"
+],
+[
+"Acolyte",
+"acólito|Acólitos"
+],
+[
+"Arcane Mutant",
+"mutante arcano|Mutantes Arcanos"
+],
+[
+"Archaeologist",
+"arqueólogo|Arqueólogos"
+],
+[
+"Artisan",
+"artesano|Artesanos"
+],
+[
+"Artist",
+"artista|Artistas"
+],
+[
+"Bailiff",
+"alguacil|Alguaciles"
+],
+[
+"Bandit",
+"bandido|Bandidos"
+],
+[
+"Berserker",
+"berserker|Berserkers"
+],
+[
+"Charlatan",
+"charlatán|Charlatanes"
+],
+[
+"Commoner",
+"plebeyo|Plebeyos"
+],
+[
+"Crafter",
+"artesano|Artesanos"
+],
+[
+"Criminal",
+"criminal|Criminales"
+],
+[
+"Cultist",
+"cultista|Cultistas"
+],
+[
+"Debunker",
+"desmitificador|Desmitificadores"
+],
+[
+"Destined",
+"alma predestinada|Almas Predestinadas"
+],
+[
+"Doctor",
+"doctor|Doctores"
+],
+[
+"Dragon Cultist",
+"sectario del dragón|Sectarios del Dragón"
+],
+[
+"Entertainer",
+"artista|Artistas"
+],
+[
+"Exorcist",
+"exorcista|Exorcistas"
+],
+[
+"Expert",
+"experto|Expertos"
+],
+[
+"Explorer",
+"explorador|Exploradores"
+],
+[
+"Farmer",
+"granjero|Granjeros"
+],
+[
+"Fated",
+"marcado por el destino|Marcados por el Destino"
+],
+[
+"Folk Hero",
+"héroe del pueblo|Héroes del Pueblo"
+],
+[
+"Fortune Teller",
+"vidente|Videntes"
+],
+[
+"Gambler",
+"tahúr|Tahúres"
+],
+[
+"Guard",
+"guardia|Guardias"
+],
+[
+"Guardian",
+"guardián|Guardianes"
+],
+[
+"Guide",
+"guía|Guías"
+],
+[
+"Guild Artisan",
+"artesano gremial|Artesanos Gremiales"
+],
+[
+"Healer",
+"sanador|Sanadores"
+],
+[
+"Herald",
+"heraldo|Heraldos"
+],
+[
+"Hermeticist",
+"hermetista|Hermetistas"
+],
+[
+"Hermit",
+"ermitaño|Ermitaños"
+],
+[
+"Hero",
+"héroe|Héroes"
+],
+[
+"Hunter",
+"cazador|Cazadores"
+],
+[
+"Ice Nomad",
+"nómada del hielo|Nómadas del Hielo"
+],
+[
+"Inquisitor",
+"inquisidor|Inquisidores"
+],
+[
+"Investigator",
+"investigador|Investigadores"
+],
+[
+"Knight",
+"caballero|Caballeros"
+],
+[
+"Mage",
+"mago|Magos"
+],
+[
+"Mentor",
+"mentor|Mentores"
+],
+[
+"Merchant",
+"mercader|Mercaderes"
+],
+[
+"Naturalist",
+"naturalista|Naturalistas"
+],
+[
+"Ninja",
+"ninja|Ninjas"
+],
+[
+"Noble",
+"noble|Nobles"
+],
+[
+"Outlander",
+"forastero|Forasteros"
+],
+[
+"Pirate",
+"pirata|Piratas"
+],
+[
+"Priest",
+"sacerdote|Sacerdotes"
+],
+[
+"Renegade",
+"renegado|Renegados"
+],
+[
+"Revolutionary",
+"revolucionario|Revolucionarios"
+],
+[
+"Sage",
+"sabio|Sabios"
+],
+[
+"Sailor",
+"marinero|Marineros"
+],
+[
+"Scholar",
+"erudito|Eruditos"
+],
+[
+"Scribe",
+"escriba|Escribas"
+],
+[
+"Sellsword",
+"mercenario|Mercenarios"
+],
+[
+"Servant",
+"sirviente|Sirvientes"
+],
+[
+"Shadow",
+"sombra|Sombras"
+],
+[
+"Shaman",
+"chamán|Chamanes"
+],
+[
+"Soldier",
+"soldado|Soldados"
+],
+[
+"Spirit Medium",
+"médium|Médiums"
+],
+[
+"Spy",
+"espía|Espías"
+],
+[
+"Squire",
+"escudero|Escuderos"
+],
+[
+"Stranger",
+"forastero|Forasteros"
+],
+[
+"Survivalist",
+"experto en supervivencia|Expertos en Supervivencia"
+],
+[
+"Survivor",
+"superviviente|Supervivientes"
+],
+[
+"Tomb Raider",
+"saqueatumbas|Saqueatumbas"
+],
+[
+"Traveler",
+"viajero|Viajeros"
+],
+[
+"Trickster",
+"embaucador|Embaucadores"
+],
+[
+"Urchin",
+"pilluelo|Pilluelos"
+],
+[
+"Vagabond",
+"vagabundo|Vagabundos"
+],
+[
+"Warrior",
+"guerrero|Guerreros"
+],
+[
+"Wayfarer",
+"caminante|Caminantes"
+],
+[
+"Wildkeeper",
+"guardián de lo salvaje|Guardianes de lo Salvaje"
+],
+[
+"Witch",
+"brujo|Brujos"
+],
+[
+"adventurer",
+"aventurero|Aventureros"
+]
+],
+"species": [
+[
+"Aasimar",
+"aasimar"
+],
+[
+"Dragonborn",
+"dracónida"
+],
+[
+"Dwarf",
+"enana"
+],
+[
+"Elf",
+"élfica"
+],
+[
+"Gnome",
+"gnómica"
+],
+[
+"Goliath",
+"goliat"
+],
+[
+"Halfling",
+"mediana"
+],
+[
+"Human",
+"humana"
+],
+[
+"Orc",
+"orca"
+],
+[
+"Tiefling",
+"tiefling"
+],
+[
+"Drow",
+"drow"
+],
+[
+"person",
+"desconocida"
+]
+],
+"fantasy_name": [
+[
+"Alder",
+null
+],
+[
+"Kestrel",
+null
+],
+[
+"Bracken",
+null
+],
+[
+"Rowan",
+null
+],
+[
+"Thorn",
+null
+],
+[
+"Briar",
+null
+],
+[
+"Flint",
+null
+],
+[
+"Reed",
+null
+],
+[
+"Lark",
+null
+],
+[
+"Wren",
+null
+],
+[
+"Raven",
+null
+],
+[
+"Fox",
+null
+],
+[
+"Lynx",
+null
+],
+[
+"Sable",
+null
+],
+[
+"Sage",
+null
+],
+[
+"Yarrow",
+null
+],
+[
+"Moss",
+null
+],
+[
+"Ash",
+null
+],
+[
+"Willow",
+null
+],
+[
+"Ember",
+null
+],
+[
+"Frost",
+null
+],
+[
+"River",
+null
+],
+[
+"Hollow",
+null
+],
+[
+"Ridge",
+null
+],
+[
+"Vale",
+null
+],
+[
+"Cairn",
+null
+],
+[
+"Thistle",
+null
+],
+[
+"Bramble",
+null
+],
+[
+"Fern",
+null
+],
+[
+"Gale",
+null
+],
+[
+"Grath",
+null
+],
+[
+"Sylvae",
+null
+],
+[
+"Galatil",
+null
+],
+[
+"Vaelor",
+null
+],
+[
+"Celethar",
+null
+],
+[
+"Aeloria",
+null
+],
+[
+"Valethor",
+null
+],
+[
+"Seraphel",
+null
+],
+[
+"Arionis",
+null
+],
+[
+"Caladren",
+null
+],
+[
+"Eryndor",
+null
+],
+[
+"Maelorin",
+null
+],
+[
+"Thalorian",
+null
+],
+[
+"Vyrandel",
+null
+],
+[
+"Lysarion",
+null
+],
+[
+"Rhaelith",
+null
+],
+[
+"Talaevor",
+null
+],
+[
+"Zevanor",
+null
+],
+[
+"Nyssarel",
+null
+],
+[
+"Itharyn",
+null
+],
+[
+"Kerythil",
+null
+],
+[
+"Velisandor",
+null
+],
+[
+"Daevorin",
+null
+],
+[
+"Quareth",
+null
+],
+[
+"Yveleth",
+null
+],
+[
+"Soravian",
+null
+],
+[
+"Xandrel",
+null
+],
+[
+"Bravorn",
+null
+],
+[
+"Celvaris",
+null
+],
+[
+"Orenthil",
+null
+],
+[
+"Maravel",
+null
+],
+[
+"Velenor",
+null
+],
+[
+"Tumble",
+null
+],
+[
+"Karru",
+null
+],
+[
+"Velda",
+null
+],
+[
+"Aurokh",
+null
+],
+[
+"Thrynn",
+null
+],
+[
+"Skaldrim",
+null
+],
+[
+"Mornhallow",
+null
+],
+[
+"Shurima",
+null
+],
+[
+"Chult",
+null
+],
+[
+"Dale",
+null
+],
+[
+"Anauroch",
+null
+],
+[
+"Netheril",
+null
+],
+[
+"Hotenow",
+null
+],
+[
+"Glitter",
+null
+],
+[
+"Moonshad",
+null
+],
+[
+"Amna",
+null
+],
+[
+"Calimport",
+null
+],
+[
+"Everet",
+null
+],
+[
+"Chondath",
+null
+],
+[
+"Maztica",
+null
+],
+[
+"Nantar",
+null
+],
+[
+"Luruar",
+null
+],
+[
+"Cormanthor",
+null
+],
+[
+"Aranthor",
+null
+]
+],
+"InnerConflict": [
+[
+"torn between teenage wonder and adult responsibility",
+"con el alma partida entre el asombro de la juventud y los deberes de la madurez"
+],
+[
+"struggling to reconcile a thirst for adventure with a longing for home",
+"en lucha por conciliar la sed de aventuras con la añoranza del hogar"
+],
+[
+"haunted by the fear of failure, yet driven by impossible hope",
+"bajo el acecho del miedo al fracaso, pero con el empuje de una esperanza imposible"
+],
+[
+"caught between loyalty to friends and the demands of destiny",
+"entre la lealtad a los suyos y las exigencias del destino"
+],
+[
+"yearning for acceptance, but terrified of being truly known",
+"con ansia de que le acepten y pavor a que le conozcan de verdad"
+],
+[
+"torn between the urge to forgive and the desire for vengeance",
+"con el corazón dividido entre el impulso de perdonar y el deseo de venganza"
+],
+[
+"balancing the weight of tradition with the call of change",
+"en equilibrio entre el peso de la tradición y la llamada del cambio"
+],
+[
+"afraid to trust, but desperate not to be alone",
+"con miedo a confiar y la desesperada necesidad de no caminar a solas"
+],
+[
+"drawn to power, but wary of what it might cost",
+"con los ojos puestos en el poder y el recelo de lo que pueda costarle"
+],
+[
+"struggling to live up to a legend they never asked for",
+"en pugna por estar a la altura de una leyenda que nunca pidió"
+],
+[
+"hiding a secret that could save or doom them all",
+"con un secreto a cuestas que podría salvarlos o condenarlos a todos"
+],
+[
+"fighting the beast within and the world without",
+"en combate con la bestia que lleva dentro y con el mundo de fuera"
+],
+[
+"torn between telling the truth and spinning a better story",
+"en la duda entre decir la verdad o urdir una historia mejor"
+],
+[
+"questioning faith even as they wield its miracles",
+"con la fe en entredicho aun mientras obra sus milagros"
+],
+[
+"torn between the wild's call and the needs of civilization",
+"entre la llamada de lo salvaje y las necesidades de la civilización"
+],
+[
+"haunted by past battles and uncertain of future peace",
+"bajo la sombra de batallas pasadas y la incertidumbre de una paz futura"
+],
+[
+"seeking inner calm while the world demands action",
+"en busca de la calma interior mientras el mundo exige acción"
+],
+[
+"tempted by mercy, bound by justice",
+"con la tentación de la clemencia y las ataduras de la justicia"
+],
+[
+"longing for solitude but needing companionship",
+"con anhelo de soledad y necesidad de compañía"
+],
+[
+"craving freedom, but chained by old debts",
+"con ansia de libertad y cadenas de viejas deudas"
+],
+[
+"afraid of their own power, yet unable to resist using it",
+"con miedo a su propio poder y sin fuerzas para resistirse a usarlo"
+],
+[
+"resentful of their patron, yet unable to break free",
+"con rencor hacia su patrón, pero sin poder romper el lazo"
+],
+[
+"torn between the pursuit of knowledge and the cost of wisdom",
+"entre la búsqueda del conocimiento y el precio de la sabiduría"
+],
+[
+"struggling to do the right thing when the right thing is unclear",
+"en su empeño por hacer lo correcto cuando lo correcto no está claro"
+],
+[
+"tempted by redemption, but addicted to ruin",
+"con la tentación de la redención y el vicio de la ruina"
+],
+[
+"bound by duty, but longing for rebellion",
+"con el deber por atadura y la rebeldía por anhelo"
+],
+[
+"craving order, but thriving in chaos",
+"con ansia de orden, aunque es en el caos donde florece"
+]
+],
+"WarlockOrigin": [
+[
+"A zealous seer dedicated {Goal}, {name} truly believes the newly emergent {cosmic_threat} to be the path to the salvation of {kingdom}. {name} now aspires to be a shepherd, empowered to bring others into the fold... or to release the {cosmic_threat}.",
+"Con el celo de quien ve lo que otros no ven, {name} consagra su vida {Goal}, y cree de veras que {cosmic_threat:the}, de reciente despertar, es la senda hacia la salvación de {kingdom:the}. Ahora {name} aspira a guiar el rebaño, con poder para atraer a otros al redil... o para liberar a {cosmic_threat:the}."
+],
+[
+"{full_name} writes a letter every night, and burns it. Sulfur and ash shape an answer that only {hero} can decypher. {Archetype}",
+"{full_name} escribe una carta cada noche, y la quema. El azufre y la ceniza trazan una respuesta que solo {hero} sabe descifrar. {Archetype}"
+],
+[
+"Long ago, despair and frustration made {summoning} in {hometown}. {full_name} spoke where no voice should answer, and The {cosmic_threat} answered. Now {hero} is in service of this entity, but the price is still to be paid. {Archetype}",
+"Hace mucho tiempo, la desesperación y el desengaño trajeron {summoning} a {hometown}. {full_name} habló donde ninguna voz debía responder, y {cosmic_threat:the} respondió. Ahora {hero} sirve a esa entidad, pero el precio aún está por pagar. {Archetype}"
+],
+[
+"Candles guttered in a cellar of {hometown} while winter pressed hunger against the door. A child, {full_name}, traced chalk sigils around a cold body: {name}'s mother. A vortex of fire and sulfur opened, and a voice from beyond replied. A pact was sealed. The mother's soul was again, but the soul of {name} was not. Only the servant of darkness remains: {hero}. {Archetype}",
+"Las velas goteaban en un sótano de {hometown} mientras el invierno apretaba el hambre contra la puerta. En plena niñez, {full_name} trazaba con tiza sigilos alrededor de un cuerpo frío: el de la madre de {name}. Se abrió un vórtice de fuego y azufre, y una voz del más allá contestó. Quedó sellado un pacto. El alma de la madre volvió a ser, pero la de {name} dejó de ser. Solo queda quien sirve a la oscuridad: {hero}. {Archetype}"
+]
+],
+"Goal": [
+[
+"to unify all life under a single purpose",
+"a unir toda vida bajo un único propósito"
+],
+[
+"to bring salvation to {kingdom} through the emergence of the {cosmic_threat}",
+"a traer la salvación a {kingdom:the} mediante el despertar de {cosmic_threat:the}"
+],
+[
+"to uncover the secrets of {Ancestors}",
+"a desvelar los secretos de {Ancestors}"
+],
+[
+"to shepherd others into the fold of a new order",
+"a guiar a otros hacia el redil de un nuevo orden"
+],
+[
+"to release the {cosmic_threat} upon the world",
+"a desatar a {cosmic_threat:the} sobre el mundo"
+],
+[
+"to restore balance to the realms by harnessing forbidden power",
+"a devolver el equilibrio a los reinos valiéndose de un poder prohibido"
+],
+[
+"to seek enlightenment by gazing into the heart of darkness",
+"a buscar la iluminación contemplando el corazón de las tinieblas"
+],
+[
+"to gain new power and purpose from ancient ruins",
+"a obtener nuevo poder y propósito de unas ruinas antiguas"
+],
+[
+"to follow the voices that whisper secrets of destiny",
+"a seguir las voces que susurran los secretos del destino"
+],
+[
+"to become the chosen vessel of the {cosmic_threat}",
+"a convertirse en el recipiente elegido de {cosmic_threat:the}"
+],
+[
+"to bring others into the embrace of the unknown",
+"a llevar a otros al abrazo de lo desconocido"
+],
+[
+"to fulfill a prophecy whispered by the {prophet}",
+"a cumplir una profecía que susurró {prophet:the}"
+],
+[
+"to redeem {kingdom} through sacrifice and transformation",
+"a redimir a {kingdom:the} por el sacrificio y la transformación"
+],
+[
+"to awaken the world to a new era",
+"a despertar al mundo a una nueva era"
+],
+[
+"to avenge the destruction of {hometown}",
+"a vengar la destrucción de {hometown}"
+],
+[
+"to prove their strength to the spirits of their ancestors",
+"a demostrar su fuerza ante los espíritus de sus ancestros"
+],
+[
+"to compose the greatest epic ever sung, drawing inspiration from every corner of {kingdom}",
+"a componer la mayor epopeya jamás cantada, inspirándose en cada rincón de {kingdom:the}"
+],
+[
+"to spread the teachings of their deity and heal the wounds of a broken world",
+"a difundir las enseñanzas de su deidad y sanar las heridas de un mundo roto"
+],
+[
+"to restore the balance of nature and protect the sacred groves from encroaching civilization",
+"a restaurar el equilibrio de la naturaleza y proteger las arboledas sagradas del avance de la civilización"
+],
+[
+"to become a legendary champion whose name is spoken with awe on every battlefield",
+"a ganar un nombre de leyenda que se pronuncie con asombro en todo campo de batalla"
+],
+[
+"to achieve inner peace and enlightenment through discipline and mastery of the self",
+"a alcanzar la paz interior y la iluminación por la disciplina y el dominio de sí"
+],
+[
+"to uphold justice and vanquish evil wherever it lurks",
+"a defender la justicia y vencer al mal allí donde aceche"
+],
+[
+"to defend the wilds and hunt the monsters that threaten the innocent",
+"a defender las tierras salvajes y dar caza a los monstruos que amenazan a los inocentes"
+],
+[
+"to pull off the greatest heist in history and retire in luxury",
+"a dar el mayor golpe de la historia y retirarse entre lujos"
+],
+[
+"to master the wild magic within and uncover the truth of their arcane heritage",
+"a dominar la magia salvaje que lleva dentro y descubrir la verdad de su linaje arcano"
+],
+[
+"to unravel the mysteries of their pact and outwit their patron",
+"a desentrañar los misterios de su pacto y burlar a su patrón"
+],
+[
+"to unlock the ultimate secret of magic and inscribe their name in the annals of the {Academia}",
+"a hallar el secreto último de la magia e inscribir su nombre en los anales de {Academia:the}"
+],
+[
+"to interpret the omens and fulfill a prophecy revealed in a sacred vision",
+"a interpretar los augurios y cumplir una profecía revelada en una visión sagrada"
+],
+[
+"to con their way into the highest circles of power",
+"a colarse con engaños en los más altos círculos del poder"
+],
+[
+"to build a criminal empire that rules the shadows of {kingdom}",
+"a levantar un imperio del crimen que gobierne las sombras de {kingdom:the}"
+],
+[
+"to dazzle the courts and taverns of the world with unforgettable performances",
+"a deslumbrar a las cortes y tabernas del mundo con actuaciones inolvidables"
+],
+[
+"to inspire the common folk to rise up against tyranny",
+"a inspirar al pueblo llano para que se alce contra la tiranía"
+],
+[
+"to craft a masterpiece worthy of the gods",
+"a crear una obra maestra digna de los dioses"
+],
+[
+"to share a world-shaking revelation discovered in solitude",
+"a compartir una revelación hallada en soledad, capaz de sacudir el mundo"
+],
+[
+"to reclaim their family's lost honor and restore their house to glory",
+"a recuperar el honor perdido de su familia y devolver la gloria a su casa"
+],
+[
+"to map the uncharted wilds and discover forgotten realms",
+"a cartografiar las tierras ignotas y descubrir reinos olvidados"
+],
+[
+"to recover a lost tome of forbidden knowledge",
+"a recuperar un tomo perdido de saber prohibido"
+],
+[
+"to find the fabled island said to grant any wish",
+"a encontrar la isla fabulosa que, según dicen, concede cualquier deseo"
+],
+[
+"to lead their comrades to victory in a war that will decide the fate of {kingdom}",
+"a llevar a los suyos a la victoria en una guerra que decidirá la suerte de {kingdom:the}"
+],
+[
+"to rise from the streets and become a legend known to all",
+"a alzarse desde las calles hasta ser una leyenda conocida por todos"
+],
+[
+"to witness the rebirth of an ancient forest lost to time",
+"a presenciar el renacer de un bosque antiguo perdido en el tiempo"
+],
+[
+"to reclaim a lost ancestral hold deep beneath the mountains",
+"a reclamar una fortaleza ancestral perdida en las entrañas de las montañas"
+],
+[
+"to bring peace and prosperity to their home village",
+"a llevar la paz y la prosperidad a su aldea natal"
+],
+[
+"to break the infernal curse that haunts their bloodline",
+"a romper la maldición infernal que persigue a su linaje"
+],
+[
+"to unite the scattered clans under a single banner",
+"a unir los clanes dispersos bajo un solo estandarte"
+],
+[
+"to invent a device that will change the world forever",
+"a inventar un ingenio que cambie el mundo para siempre"
+],
+[
+"to forge a new path for their people, free from old hatreds",
+"a forjar un nuevo camino para su pueblo, libre de viejos odios"
+],
+[
+"to fulfill a celestial mission whispered in their dreams",
+"a cumplir una misión celestial que le susurraron en sueños"
+],
+[
+"to leave a legacy that will be remembered for generations",
+"a dejar un legado que se recuerde durante generaciones"
+],
+[
+"to conquer the highest peak and earn a place among the legends of their tribe",
+"a conquistar la cumbre más alta y ganarse un lugar entre las leyendas de su tribu"
+]
+],
+"GenericOrigin": [
+[
+"{name} is a nomadic {heroic_class} from {hometown}, {InnerConflict}. {Archetype}",
+"{name}, natural de {hometown}, recorre los caminos como {heroic_class} nómada, {InnerConflict}. {Archetype}"
+],
+[
+"A traveler from beyond the {kingdom}, {hero} journeys across realms. {Archetype}",
+"Venido de más allá de {kingdom:the}, el viaje de {hero} atraviesa los reinos. {Archetype}"
+],
+[
+"Once a mighty {godlike_entity}, {full_name} was cast down and bound into a fragile mortal form: a newborn {species}. With no memory of that former glory, {name} is haunted by cryptic dreams and flashes of impossible power. {Archetype} Yet as {name} grows in power, the presence of the {godlike_entity} stirs within the mortal body. The echoes of power are never truly silent.",
+"Antaño fue {godlike_entity:a} de inmenso poder, pero {full_name} cayó de las alturas hasta la prisión de una frágil forma mortal: la de una criatura recién nacida de estirpe {species}. Sin memoria de aquella gloria, a {name} le persiguen sueños crípticos y destellos de un poder imposible. {Archetype} Mas, a medida que crece el poder de {name}, la presencia de {godlike_entity:the} se agita dentro del cuerpo mortal. Los ecos del poder nunca callan del todo."
+],
+[
+"{full_name} worked hard to reach The {Academia}. Now {name} must work harder still to become not just a {heroic_class}, but a legend {Learner}",
+"{full_name} trabajó con ahínco para llegar a {Academia:the}. Ahora {name} debe esforzarse aún más para que su nombre no sea solo uno más en la senda del {heroic_class}, sino el de una leyenda. {Learner}"
+],
+[
+"Long ago, {name} watched the tides tally the years in {hometown}. Apathy salted the days, yet {name} knew destiny waited beyond the sea. {Archetype}",
+"Hace mucho tiempo, {name} veía en {hometown} cómo las mareas contaban los años. La apatía salaba los días, pero {name} sabía que el destino aguardaba más allá del mar. {Archetype}"
+],
+[
+"Long ago, {full_name} walked {hometown} when the {prophet} came close and whispered of a prophecy: '{Prophecy}'. Confused by these words, {name} became {hero} to look for answers. {Archetype}",
+"Hace mucho tiempo, {full_name} caminaba por {hometown} cuando {prophet:the} se acercó y le susurró una profecía: «{Prophecy}». Sin entender aquellas palabras, {name} tomó el nombre de {hero} para buscar respuestas. {Archetype}"
+],
+[
+"Long ago, {name} read seasons in the ditchwater of {hometown}. {Incident}",
+"Hace mucho tiempo, {name} leía las estaciones en el agua de las acequias de {hometown}. {Incident}"
+],
+[
+"Long ago, {full_name} walked {hometown} when the {prophet} came close and whispered a prophecy, looking through {name} into the cosmos. '{Prophecy}'. Confused by these words, {name} became {hero} to seek answers. {Archetype}",
+"Hace mucho tiempo, {full_name} caminaba por {hometown} cuando {prophet:the} se acercó y susurró una profecía, mirando el cosmos a través de {name}. «{Prophecy}». Sin entender aquellas palabras, {name} tomó el nombre de {hero} para buscar respuestas. {Archetype}"
+]
+],
+"Origin": [
+[
+"{name} is a renowned fortune hunter and mercenary who plies their trade in {ExoticLands}. Armed with a legendary {magic_weapon}, {name} has fought and won countless battles for those who can afford their exorbitant price.",
+"{name} goza de renombre como mercenario y cazador de fortunas, y ejerce su oficio en {ExoticLands}. Con {magic_weapon:a} de leyenda en las manos, {name} ha librado y ganado incontables batallas para quienes pueden pagar su precio exorbitante."
+],
+[
+"{GenericOrigin}",
+"{GenericOrigin}"
+],
+[
+"{name} descends from a benevolent silver dragon that {MagicPower}. Now, {name} wields those powers to thwart any who dare disturb {hometown}. {Archetype}",
+"{name} desciende de un benévolo dragón de plata que {MagicPower}. Ahora {name} esgrime esos poderes para frustrar a quien ose perturbar {hometown}. {Archetype}"
+],
+[
+"Always a mighty warrior with a fearsome reputation, {name} seeks revenge for the death of {hometown} at the hands of the {faction}. {Archetype}",
+"Con fuerza de coloso y una fama que infunde temor, {name} busca venganza por la muerte de {hometown} a manos de {faction:the}. {Archetype}"
+],
+[
+"{full_name} is a {inventor} who, along with other {heroic_class}, {Discovery}. {PersonalityTrait} Lately {name} has begun to see the ways in which this discovery has {DiscoveryConsequences}. and armed with a {technology} {weapon}, now stands ready to defend {hometown}.",
+"{full_name}, {inventor}, {Discovery} junto a otras gentes del oficio de {heroic_class}. {PersonalityTrait} En los últimos tiempos, {name} ha empezado a ver de qué modo aquel hallazgo {DiscoveryConsequences}. Con {weapon:a} en la mano y el poder de {technology:the} de su lado, monta guardia ahora en defensa de {hometown}."
+],
+[
+"{name} always resented being a {species}, and always felt a deep aversion to those who lived at {hometown}. {Archetype}",
+"{name} siempre renegó de su estirpe {species}, y siempre sintió una honda aversión por quienes vivían en {hometown}. {Archetype}"
+],
+[
+"The tide taught {name} to leave on time, not when ready. {Archetype}",
+"La marea enseñó a {name} a partir a tiempo, no cuando todo está listo. {Archetype}"
+],
+[
+"{hero} trusts knots more than promises, and sleeps with one eye open. {Archetype}",
+"{hero} confía más en los nudos que en las promesas, y duerme con un ojo abierto. {Archetype}"
+],
+[
+"{NobleOrigin}",
+"{NobleOrigin}"
+],
+[
+"{SoldierOrigin}",
+"{SoldierOrigin}"
+],
+[
+"{WarlockOrigin}",
+"{WarlockOrigin}"
+],
+[
+"Before the first hunt, there was only {full_name}. That was long ago. Baptized with draughts brewed from monsters, {hero} was born again: mutant, outcast, hunter. {name} now keeps the thin line between the firelight of civilization and what breathes beyond the dark. {Archetype}",
+"Antes de la primera cacería solo existía {full_name}. De eso hace mucho. Bautizado su cuerpo con brebajes destilados de monstruos, {hero} volvió a nacer: mutante, paria, azote de bestias. {name} guarda ahora la delgada línea entre la lumbre de la civilización y lo que respira más allá de la oscuridad. {Archetype}"
+],
+[
+"Once a child who watched the stars to fall asleep, now the stars answer back. {full_name} grew into a living chart of the cosmos. {name} learned to be in learned communion with constellations, the winds of aether, the dance of planets... So, the young {name} became {hero}. {Archetype}",
+"En su niñez miraba las estrellas para dormirse; ahora las estrellas le responden. {full_name} creció hasta ser un mapa vivo del cosmos. {name} aprendió a vivir en docta comunión con las constelaciones, los vientos del éter, la danza de los planetas... Y así, {name}, aún en su juventud, tomó el nombre de {hero}. {Archetype}"
+],
+[
+"{full_name} roams the temple at dawn, watching sunlight spill through stained glass: lights and shadows fighting for the altars. In those colors {name} feels a watcher of a microcosmos of a vaster war beyond comprehension, though not beyond faith. {name} feels connected to that power and grace. Compelled to join that struggle, {name} accepts the half-mocking epithet {hero}, trusting it will mark destiny. {Archetype}",
+"{full_name} recorre el templo al alba y contempla cómo el sol se derrama por las vidrieras: luces y sombras que se disputan los altares. En esos colores, {name} siente que observa el microcosmos de una guerra más vasta, que escapa a la comprensión, aunque no a la fe. {name} siente un vínculo con ese poder y esa gracia. Con el impulso de sumarse a esa lucha, {name} acepta el apodo medio burlón de {hero}, y confía en que marcará su destino. {Archetype}"
+],
+[
+"{hometown} is small, dull, and smells odd. But it is home! There, {full_name} serves as apprentice to a renowned {artisan_job}. {Moto} would say with a smile. {Archetype}",
+"{hometown} es un lugar pequeño, aburrido y de olor extraño. ¡Pero es su hogar! Allí, {full_name} aprende el oficio con un {artisan_job} de gran renombre. {Moto}, solía decirle con una sonrisa. {Archetype}"
+],
+[
+"Many know {hero}, few know {full_name}. In this city, the right story opens doors, and {name} learned the lockpick of tongues. {Archetype}",
+"Muchos conocen a {hero}, pocos conocen a {full_name}. En esta ciudad, la historia adecuada abre puertas, y {name} aprendió a hacer de la lengua una ganzúa. {Archetype}"
+],
+[
+"{full_name} has a reputation. Need something found, lost, moved... or someone frightened? {hero} is the name folk whisper. {Archetype}",
+"{full_name} tiene una reputación. ¿Hace falta encontrar algo, perderlo, moverlo... o asustar a alguien? {hero} es el nombre que susurra la gente. {Archetype}"
+],
+[
+"All the taverns at {kingdom} know {hero}, and none take {name} seriously. The tales {name} tells don't ring true or engaging, while others captivate with bright stories from real adventures. {name} made a decision: to become an adventurer and build stories worth the tale. {Archetype}",
+"En todas las tabernas de {kingdom:the} conocen a {hero}, y en ninguna toman en serio a {name}. Las historias que cuenta {name} no suenan ciertas ni atrapan a nadie, mientras otros cautivan con relatos brillantes de aventuras reales. {name} tomó una decisión: lanzarse a la aventura y vivir historias dignas de ser contadas. {Archetype}"
+],
+[
+"{full_name} of the house of {noble_house} would wield the secrets of {kingdom} as skillfully as a rapier. {Archetype}",
+"{full_name}, de la casa de {noble_house}, maneja los secretos de {kingdom:the} con la misma destreza que un estoque. {Archetype}"
+],
+[
+"The hero from {hometown}, {hero}, began simple and stays so. No one guessed the kindly youth with loving parents would become {hero}. But one day {name} packed a bag, took a {weapon}, and left. {Archetype}",
+"{hero}, la figura heroica de {hometown}, empezó con sencillez y así sigue. Nadie imaginó que aquella criatura bondadosa, de padres cariñosos, llegaría a ser {hero}. Pero un día {name} hizo el petate, tomó {weapon:a} y se marchó. {Archetype}"
+],
+[
+"All roads lead to destiny, they say. {full_name} walked the roads of {kingdom} for years and never sought it. Until one day destiny sought {name}. {Incident}",
+"Todos los caminos llevan al destino, dicen. {full_name} recorrió los caminos de {kingdom:the} durante años y jamás lo buscó. Hasta que un día el destino buscó a {name}. {Incident}"
+],
+[
+"Ink took to {name}'s hands early. Above the market in {hometown}, books taught what the streets wouldn’t and asked a smaller price. {Archetype}",
+"La tinta se aficionó pronto a las manos de {name}. Sobre el mercado de {hometown}, los libros enseñaban lo que las calles callaban, y pedían un precio menor. {Archetype}"
+],
+[
+"The docks of {hometown} keep time by tides. There, {name} learned knots, weather, and which captains share a drink before they pay. {Archetype}",
+"Los muelles de {hometown} miden el tiempo por mareas. Allí, {name} aprendió de nudos, de vientos y de qué capitanes comparten un trago antes de pagar. {Archetype}"
+],
+[
+"In a cool room with thin windows, {full_name} copied ancient texts day by day. Until one day The {book} changed something in {name}, guiding the young scribe to become a {heroic_class}. {Archetype}",
+"En una sala fresca de ventanas estrechas, {full_name} copiaba textos antiguos día tras día. Hasta que un día las páginas de {book:the} cambiaron algo en {name} y guiaron a aquella joven mano de escriba por la senda del {heroic_class}. {Archetype}"
+],
+[
+"Some folk keep houses, but {name} kept horizons. {Archetype}",
+"Hay quien guarda casas, pero {name} guardaba horizontes. {Archetype}"
+],
+[
+"From {hometown} outward, the road taught {name} ways a map can’t show. {Archetype}",
+"De {hometown} en adelante, el camino enseñó a {name} rumbos que un mapa no sabe mostrar. {Archetype}"
+],
+[
+"At twelve, {name} would sell trinkets and rocks in the market of {hometown}, and those skills would only improve from then. {Incident}",
+"Con doce años, {name} vendía baratijas y piedras en el mercado de {hometown}, y desde entonces ese talento no ha hecho más que crecer. {Incident}"
+],
+[
+"Since young {full_name} keeps two ledgers: coin in one, favors in the other. Nowadays that Ledger contains the most important names of {kingdom}. {Incident}",
+"Desde su juventud, {full_name} lleva dos libros de cuentas: en uno las monedas, en el otro los favores. Hoy ese segundo libro guarda los nombres más importantes de {kingdom:the}. {Incident}"
+],
+[
+"Coins do not lie, but {name} once did... once only. The {villain} did not take it well, and balanced the ledger with blood: hurting the family of {name}. Now {hero} always {Quirk}. {Archetype}",
+"Las monedas no mienten, pero {name} mintió una vez... solo una. {villain:the} no se lo tomó bien, y cuadró las cuentas con sangre: la de la familia de {name}. Ahora {hero} siempre {Quirk}. {Archetype}"
+],
+[
+"{MerchantOrigin}",
+"{MerchantOrigin}"
+],
+[
+"<i>“When I was five my village burned down and my parents were turned into cinders.” </i> That's how {name} tells the story. It's a painful memory, but its what's left. {name} must remember. {Archetype}",
+"<i>«Con cinco años vi arder mi aldea, y mis padres quedaron reducidos a cenizas».</i> Así cuenta {name} su historia. Es un recuerdo doloroso, pero es lo que queda. {name} debe recordar. {Archetype}"
+]
+],
+"ExoticLands": [
+[
+"the desert wastes of {fantasy_name}",
+"los yermos desérticos de {fantasy_name}"
+],
+[
+"the misty jungles of {fantasy_name}",
+"las junglas brumosas de {fantasy_name}"
+],
+[
+"the frozen tundra of Icewind {fantasy_name}",
+"la tundra helada del Valle del Viento Helado, en {fantasy_name}"
+],
+[
+"the sunny sands of {fantasy_name}",
+"las arenas soleadas de {fantasy_name}"
+],
+[
+"the stormy cliffs of the Sword Coast",
+"los acantilados tormentosos de la Costa de la Espada"
+],
+[
+"the emerald forests of the Feywild",
+"los bosques esmeralda de los Parajes Feéricos"
+],
+[
+"the obsidian spires of the Shadowfell",
+"las agujas de obsidiana del Páramo Sombrío"
+],
+[
+"the endless steppes of the Great Grass Sea",
+"las estepas infinitas del Gran Mar de Hierba"
+],
+[
+"the sapphire isles of the Azure Sea",
+"las islas de zafiro del Mar Azur"
+],
+[
+"the haunted ruins of {fantasy_name}",
+"las ruinas encantadas de {fantasy_name}"
+],
+[
+"the volcanic slopes of Mount {fantasy_name}",
+"las laderas volcánicas del monte {fantasy_name}"
+],
+[
+"the labyrinthine canyons of the Underdark",
+"los cañones laberínticos de la Infraoscuridad"
+],
+[
+"the crystalline caverns of the {fantasy_name}deep",
+"las cavernas cristalinas de las profundidades de {fantasy_name}"
+],
+[
+"the stormy plateaus of the Wind Sultan",
+"las mesetas tormentosas del Sultán del Viento"
+],
+[
+"the ancient groves of the {fantasy_name} Isles",
+"las arboledas antiguas de las islas {fantasy_name}"
+],
+[
+"the golden plains of {fantasy_name}",
+"las llanuras doradas de {fantasy_name}"
+],
+[
+"the bustling bazaars of {fantasy_name}",
+"los bazares bulliciosos de {fantasy_name}"
+],
+[
+"the enchanted glades of {fantasy_name}",
+"los claros encantados de {fantasy_name}"
+],
+[
+"the perilous peaks of the Spine of the World",
+"los picos peligrosos de la Espina Dorsal del Mundo"
+],
+[
+"the lush river valleys of {fantasy_name}",
+"los valles fértiles de los ríos de {fantasy_name}"
+],
+[
+"the mysterious jungles of {fantasy_name}",
+"las junglas misteriosas de {fantasy_name}"
+],
+[
+"the drifting ice floes of the Moving Icesea",
+"los témpanos errantes del Mar de Hielo en Movimiento"
+],
+[
+"the sunken ruins of Myth {fantasy_name}",
+"las ruinas hundidas de Myth {fantasy_name}"
+],
+[
+"the shadowy alleys of Skullport",
+"los callejones sombríos de Puerto Calavera"
+],
+[
+"the sacred springs of the {fantasy_name}",
+"los manantiales sagrados de {fantasy_name}"
+],
+[
+"the windswept dunes of the Raurin Desert",
+"las dunas azotadas por el viento del desierto de Raurin"
+],
+[
+"the ancient libraries of Candlekeep",
+"las bibliotecas antiguas del Alcázar de la Candela"
+],
+[
+"the stormy skies above the Sea of Fallen Stars",
+"los cielos tormentosos del Mar de las Estrellas Caídas"
+],
+[
+"the tranquil lakes of {fantasy_name}",
+"los lagos tranquilos de {fantasy_name}"
+],
+[
+"the wild borderlands of the Savage Frontier",
+"las tierras fronterizas de la Frontera Salvaje"
+]
+],
+"Ancestors": [
+[
+"a forgotten realm whose name is lost to history",
+"un reino olvidado cuyo nombre se perdió para la historia"
+],
+[
+"an ancient people remembered only in scattered song",
+"un pueblo antiguo que solo recuerdan canciones dispersas"
+],
+[
+"a vanished age that left only ruins behind",
+"una edad desvanecida que solo dejó ruinas"
+],
+[
+"the fallen empire of Aranthor, whose roads still cross the world",
+"el imperio caído de Aranthor, cuyos caminos aún cruzan el mundo"
+],
+[
+"the sunken city of Myrith, lost beneath the waves",
+"la ciudad hundida de Myrith, perdida bajo las olas"
+],
+[
+"the shattered kingdom of Veldan, remembered in legend",
+"el reino quebrado de Veldan, recordado en la leyenda"
+],
+[
+"the crystal spires of Sylthariel, now overgrown by wild magic",
+"las agujas de cristal de Sylthariel, hoy cubiertas de magia salvaje"
+],
+[
+"the moonlit courts of Lirael, faded into the mists",
+"las cortes de Lirael bajo la luna, desvanecidas en la bruma"
+],
+[
+"the golden woods of Elarion, burned in the War of Leaves",
+"los bosques dorados de Elarion, quemados en la Guerra de las Hojas"
+],
+[
+"the Undermountain halls of Khazdrum, sealed by stone and time",
+"los salones de Khazdrum bajo la montaña, sellados por la piedra y el tiempo"
+],
+[
+"the lost Forgecities of Grumdur, where the last anvil fell silent",
+"las ciudades forja perdidas de Grumdur, donde calló el último yunque"
+],
+[
+"the obsidian citadel of Tharok, buried by the earth's wrath",
+"la ciudadela de obsidiana de Tharok, sepultada por la ira de la tierra"
+],
+[
+"the warcamps of Gorthak, scattered after the Great Sundering",
+"los campamentos de guerra de Gorthak, dispersos tras la Gran Ruptura"
+],
+[
+"the iron alcazar of Kragmar, razed in the Age of Ash",
+"el alcázar de hierro de Kragmar, arrasado en la Edad de la Ceniza"
+],
+[
+"the blood soaked plains of Urgoth, where chieftains once ruled",
+"las llanuras empapadas en sangre de Urgoth, donde antaño gobernaron caudillos"
+],
+[
+"the vanished shires of Greenvale, now only a memory",
+"las comarcas desaparecidas de Greenvale, hoy solo un recuerdo"
+],
+[
+"the hidden burrows of Willowdown, lost to the wilds",
+"las madrigueras ocultas de Willowdown, perdidas en tierra salvaje"
+],
+[
+"the clockwork city of Tinkerton, whose gears no longer turn",
+"la ciudad de relojería de Tinkerton, cuyos engranajes ya no giran"
+],
+[
+"the floating isles of Whizzlebang, crashed from the sky",
+"las islas flotantes de Whizzlebang, caídas del cielo"
+],
+[
+"the draconic empire of Vythar, scorched by their own breath",
+"el imperio dracónico de Vythar, calcinado por su propio aliento"
+],
+[
+"the obsidian pyramids of Sarthuun, now silent and cold",
+"las pirámides de obsidiana de Sarthuun, hoy frías y en silencio"
+],
+[
+"the infernal city of Bael'Zar, swallowed by the earth",
+"la ciudad infernal de Bael'Zar, que la tierra se tragó"
+],
+[
+"the shadowed enclave of Nethra, erased by celestial fire",
+"el enclave sombrío de Nethra, borrado por el fuego celestial"
+],
+[
+"the radiant sanctuaries of Solenne, faded into the heavens",
+"los santuarios radiantes de Solenne, desvanecidos en los cielos"
+],
+[
+"the sky temples of Auriel, now only ruins among the clouds",
+"los templos celestes de Auriel, hoy solo ruinas entre las nubes"
+],
+[
+"the labyrinthine warrens of Skrag, collapsed in chaos",
+"las madrigueras laberínticas de Skrag, hundidas en el caos"
+],
+[
+"the blackened towers of Gribnash, toppled by their own schemes",
+"las torres ennegrecidas de Gribnash, derribadas por sus propias intrigas"
+],
+[
+"the stone monoliths of Tharuun, shattered by the frost",
+"los monolitos de piedra de Tharuun, quebrados por la escarcha"
+],
+[
+"the highland fortresses of Karrak, lost to avalanches",
+"las fortalezas de las tierras altas de Karrak, perdidas bajo los aludes"
+],
+[
+"the starbound city of Aelion, vanished with the last starlight",
+"la ciudad estelar de Aelion, desaparecida con la última luz de las estrellas"
+],
+[
+"the mist shrouded monasteries of Shenzhou, where the Way of Harmony was once practiced and whose teachings are now lost to time",
+"los monasterios de Shenzhou, envueltos en bruma, donde se practicaba la Vía de la Armonía y cuyas enseñanzas se perdieron en el tiempo"
+],
+[
+"the sacred peaks of Kenseido, where the legendary martial sages are believed to have trained, though their true arts remain a mystery",
+"los picos sagrados de Kenseido, donde se cree que entrenaron los legendarios sabios marciales, aunque sus artes verdaderas siguen siendo un misterio"
+],
+[
+"the tranquil gardens of the Lotus Empire, where enlightenment was sought in every breath, now remembered only in faded texts",
+"los jardines tranquilos del Imperio del Loto, donde se buscaba la iluminación en cada aliento y que hoy solo recuerdan textos desvaídos"
+],
+[
+"the ancient halls of the Jade Path, where discipline and balance shaped generations long vanished from the world",
+"los salones antiguos de la Senda de Jade, donde la disciplina y el equilibrio forjaron a generaciones hace mucho desaparecidas del mundo"
+],
+[
+"the silent temples of the Cloud Ascetics, whose mastery of body and spirit is now the subject of speculation among scholars",
+"los templos silenciosos de los Ascetas de la Nube, cuyo dominio del cuerpo y el espíritu es hoy conjetura entre eruditos"
+],
+[
+"the wind carved pagodas of the Sunyata Order, once devoted to the pursuit of emptiness, their rituals now shrouded in legend",
+"las pagodas de la Orden de Sunyata, talladas por el viento, entregadas antaño a la búsqueda del vacío y cuyos ritos envuelve hoy la leyenda"
+],
+[
+"the sacred mountain of Ryūzan, where the Dragon of the East was said to have taught the first breath techniques, though no records remain",
+"la montaña sagrada de Ryūzan, donde se dice que el Dragón del Este enseñó las primeras técnicas del aliento, aunque no quedan testimonios"
+],
+[
+"the hidden valley of Lungjing, where monks are believed to have meditated beneath the gaze of celestial dragons, its location now lost",
+"el valle oculto de Lungjing, donde se cree que los monjes meditaban bajo la mirada de dragones celestiales y cuyo paradero se ha perdido"
+],
+[
+"the jade pagodas of Shoryudo, built in honor of dragon-ancestors who, it is said, shaped the land, though their true influence is debated",
+"las pagodas de jade de Shoryudo, alzadas en honor de los ancestros dragón que, según se cuenta, dieron forma a la tierra, aunque se discute su verdadera influencia"
+],
+[
+"the misty isles of Seiryū, where the Way of the Azure Dragon was first walked, their paths now erased by the tides of history",
+"las islas brumosas de Seiryū, donde se recorrió por primera vez la Vía del Dragón Azur y cuyas sendas borraron las mareas de la historia"
+],
+[
+"the storm wreathed peaks of Fulong, where the Thunder Dragon was believed to have revealed the secrets of ki, now a matter of myth",
+"los picos de Fulong, ceñidos de tormentas, donde se creía que el Dragón del Trueno reveló los secretos del ki, hoy cosa de mito"
+],
+[
+"the tranquil gardens of Suzaku, where the Vermilion Dragon is said to have taught the art of inner fire, though little evidence remains",
+"los jardines tranquilos de Suzaku, donde se dice que el Dragón Bermellón enseñó el arte del fuego interior, aunque quedan pocas pruebas"
+],
+[
+"the moonlit groves of Byakko, where the White Tiger and Dragon were believed to have forged the path of balance, their teachings now obscure",
+"las arboledas de Byakko a la luz de la luna, donde se creía que el Tigre Blanco y el Dragón forjaron la senda del equilibrio y cuyas enseñanzas hoy son oscuras"
+],
+[
+"the ancient shrines of Genbu, where the Black Tortoise Dragon was said to have bestowed wisdom and endurance, now lost beneath centuries of earth",
+"los altares antiguos de Genbu, donde se decía que el Dragón Tortuga Negro otorgaba sabiduría y aguante, hoy perdidos bajo siglos de tierra"
+],
+[
+"the river temples of Longmen, where monks are thought to have sought enlightenment by leaping the Dragon Gate, though the truth is uncertain",
+"los templos fluviales de Longmen, donde se piensa que los monjes buscaban la iluminación saltando la Puerta del Dragón, aunque la verdad es incierta"
+],
+[
+"the wind carved cliffs of Tatsuno Michi, where the Dragon's Way was once inscribed in stone, now weathered and unreadable",
+"los acantilados de Tatsuno Michi, tallados por el viento, donde un día se inscribió en piedra la Vía del Dragón, hoy gastada e ilegible"
+],
+[
+"the silent sanctuaries of Soryu, where the twin dragons of yin and yang were said to have danced in harmony, their meaning now enigmatic",
+"los santuarios silenciosos de Soryu, donde se decía que los dragones gemelos del yin y el yang danzaban en armonía y cuyo sentido es hoy un enigma"
+],
+[
+"the fire scorched ruins of Ryuukoku, where the Dragon King is believed to have fallen and monks vowed to keep his teachings alive, though only fragments endure",
+"las ruinas calcinadas de Ryuukoku, donde se cree que cayó el Rey Dragón y los monjes juraron mantener vivas sus enseñanzas, aunque solo perduran fragmentos"
+],
+[
+"the bamboo forests of Qīnglóng, where the Green Dragon's breath was said to have shaped the martial arts of the east, now a subject of legend",
+"los bosques de bambú de Qīnglóng, donde se decía que el aliento del Dragón Verde dio forma a las artes marciales del este, hoy materia de leyenda"
+],
+[
+"the crystal lakes of Shinryu, where the Water Dragon is believed to have taught the flow of movement and mind, their wisdom now elusive",
+"los lagos de cristal de Shinryu, donde se cree que el Dragón del Agua enseñó el fluir del movimiento y la mente y cuya sabiduría hoy se escapa"
+],
+[
+"the dawn lit terraces of Hoshiryu, where monks are said to have watched dragons ascend to the heavens, though the truth is lost to myth",
+"las terrazas de Hoshiryu a la luz del alba, donde se dice que los monjes veían a los dragones ascender a los cielos, aunque la verdad se perdió en el mito"
+],
+[
+"the sacred caves of Tatsumura, where the Dragon's bones were rumored to grant visions to the worthy, though no evidence remains",
+"las cuevas sagradas de Tatsumura, donde se rumoreaba que los huesos del Dragón concedían visiones a los dignos, aunque no quedan pruebas"
+],
+[
+"the cloud palaces of Tenryu, where the Celestial Dragon was believed to have revealed the Eightfold Path of the Fist, now a mystery to all",
+"los palacios de nubes de Tenryu, donde se creía que el Dragón Celestial reveló la Óctuple Senda del Puño, hoy un misterio para todos"
+],
+[
+"the lotus ponds of Ryūzen, where the Dragon of Serenity was said to have taught the stillness within motion, their teachings now faded",
+"los estanques de loto de Ryūzen, donde se decía que el Dragón de la Serenidad enseñó la quietud dentro del movimiento y cuyas enseñanzas se han desvaído"
+],
+[
+"the echoing halls of the Order of the Five Dragons, where each master was believed to embody a different draconic virtue, though their identities are lost",
+"los salones resonantes de la Orden de los Cinco Dragones, donde se creía que cada maestro encarnaba una virtud dracónica distinta, aunque sus identidades se han perdido"
+],
+[
+"the sun dappled courtyards of the Sintoist Dragon Shrine, where monks are thought to have honored the spirits of wind and storm, now remembered only in legend",
+"los patios moteados de sol del Santuario Sintoísta del Dragón, donde se piensa que los monjes honraban a los espíritus del viento y la tormenta y que hoy solo recuerda la leyenda"
+]
+],
+"natural_virtue": [
+[
+"serendipity",
+"la serendipia"
+],
+[
+"harmony",
+"la armonía"
+],
+[
+"growth",
+"el crecimiento"
+],
+[
+"resilience",
+"la resistencia"
+],
+[
+"adaptability",
+"la capacidad de adaptación"
+],
+[
+"balance",
+"el equilibrio"
+],
+[
+"renewal",
+"la renovación"
+],
+[
+"patience",
+"la paciencia"
+],
+[
+"interconnectedness",
+"la conexión de todas las cosas"
+],
+[
+"fertility",
+"la fertilidad"
+],
+[
+"wildness",
+"el espíritu salvaje"
+],
+[
+"abundance",
+"la abundancia"
+],
+[
+"endurance",
+"el aguante"
+],
+[
+"regeneration",
+"la regeneración"
+],
+[
+"vitality",
+"la vitalidad"
+],
+[
+"nurturing",
+"el amparo nutricio"
+],
+[
+"rootedness",
+"el arraigo"
+],
+[
+"flourishing",
+"el florecimiento"
+],
+[
+"diversity",
+"la diversidad"
+],
+[
+"symbiosis",
+"la simbiosis"
+],
+[
+"providence",
+"la providencia"
+],
+[
+"natural order",
+"el orden natural"
+],
+[
+"sanctuary",
+"el refugio"
+],
+[
+"untamed spirit",
+"el espíritu indómito"
+],
+[
+"cycles",
+"los ciclos"
+],
+[
+"perseverance",
+"la perseverancia"
+],
+[
+"transformation",
+"la transformación"
+],
+[
+"purity",
+"la pureza"
+],
+[
+"gentleness",
+"la dulzura"
+],
+[
+"reverence for life",
+"la reverencia por la vida"
+],
+[
+"wisdom",
+"la sabiduría"
+],
+[
+"grace",
+"la gracia"
+],
+[
+"timelessness",
+"la intemporalidad"
+],
+[
+"kinship",
+"la hermandad"
+],
+[
+"vigor",
+"el vigor"
+],
+[
+"simple contentment",
+"la dicha sencilla"
+],
+[
+"protection",
+"la protección"
+]
+],
+"best": [
+[
+"best",
+"mayor maestría"
+],
+[
+"finest",
+"mayor distinción"
+],
+[
+"bravest",
+"mayor bravura"
+],
+[
+"strongest",
+"mayor fuerza"
+],
+[
+"wisest",
+"mayor sabiduría"
+],
+[
+"most devout",
+"mayor devoción"
+],
+[
+"cleverest",
+"mayor astucia"
+],
+[
+"most renowned",
+"mayor renombre"
+],
+[
+"most attuned",
+"mayor sintonía con lo salvaje"
+],
+[
+"fiercest",
+"mayor fiereza"
+],
+[
+"most righteous",
+"mayor rectitud"
+],
+[
+"keenest",
+"mayor agudeza"
+],
+[
+"most disciplined",
+"mayor disciplina"
+],
+[
+"most enigmatic",
+"más enigma"
+],
+[
+"most gifted",
+"mayor talento"
+],
+[
+"most graceful",
+"mayor gracia"
+],
+[
+"stoutest",
+"mayor entereza"
+],
+[
+"luckiest",
+"mayor fortuna"
+],
+[
+"mightiest",
+"mayor poderío"
+],
+[
+"most inventive",
+"mayor inventiva"
+],
+[
+"most mysterious",
+"más misterio"
+],
+[
+"most ambitious",
+"mayor ambición"
+]
+],
+"magic_weapon": [
+[
+"pact {metal} blade",
+"f hoja del pacto de {metal}"
+],
+[
+"sunblade",
+"f hoja solar"
+],
+[
+"stormcaller greataxe",
+"f gran hacha que invoca tormentas"
+],
+[
+"hexed rifle",
+"m rifle embrujado"
+],
+[
+"enchanted amulet",
+"m amuleto encantado"
+],
+[
+"mystic ring",
+"m anillo místico"
+],
+[
+"cursed blade",
+"f hoja maldita"
+],
+[
+"arcane riffle",
+"m rifle arcano"
+],
+[
+"thunder gauntlet",
+"m guantelete del trueno"
+],
+[
+"spellforged staff",
+"m bastón forjado con conjuros"
+],
+[
+"runeblade",
+"f hoja rúnica"
+],
+[
+"divine mace",
+"f maza divina"
+],
+[
+"sanctified warhammer",
+"m martillo de guerra santificado"
+],
+[
+"{metal} longsword",
+"f espada larga de {metal}"
+],
+[
+"radiant shield",
+"m escudo radiante"
+],
+[
+"shadow dagger",
+"f daga de las sombras"
+],
+[
+"phantom rapier",
+"m estoque fantasma"
+],
+[
+"{metal} greataxe",
+"f gran hacha de {metal}"
+],
+[
+"stormforged halberd",
+"f alabarda forjada en la tormenta"
+],
+[
+"battlebrand sword",
+"f espada marcada por la batalla"
+],
+[
+"eldritch pistol",
+"f pistola sobrenatural"
+],
+[
+"starlight blade",
+"f hoja de luz de estrellas"
+],
+[
+"{metal} blade",
+"f hoja de {metal}"
+],
+[
+"moonbow",
+"m arco lunar"
+],
+[
+"runehammer",
+"m martillo rúnico"
+],
+[
+"earthshaker axe",
+"f hacha que sacude la tierra"
+],
+[
+"luckstone sling",
+"f honda de la piedra de la suerte"
+],
+[
+"nimble shortsword",
+"f espada corta y ágil"
+],
+[
+"hellfire whip",
+"m látigo de fuego infernal"
+],
+[
+"infernal {weapon}",
+"{weapon} del infierno"
+],
+[
+"jeweled {weapon}",
+"{weapon} con joyas engastadas"
+]
+],
+"SuperiorSkill": [
+[
+"a superior intellect to lay elaborate traps for any lawbreakers foolish enough to operate in the {kingdom}",
+"un intelecto superior, capaz de tender trampas elaboradas a cualquier malhechor lo bastante necio como para actuar en {kingdom:the}"
+],
+[
+"an unbreakable will that refuses to yield, no matter the odds",
+"una voluntad inquebrantable que se niega a ceder, por adversa que sea la suerte"
+],
+[
+"a heart full of compassion, able to inspire hope in the darkest times",
+"un corazón lleno de compasión, capaz de inspirar esperanza en las horas más oscuras"
+],
+[
+"a silver tongue, able to turn enemies into allies with but a few words",
+"una lengua de plata, capaz de convertir enemigos en aliados con apenas unas palabras"
+],
+[
+"an uncanny intuition that senses danger before it strikes",
+"una intuición asombrosa que presiente el peligro antes de que golpee"
+],
+[
+"a relentless determination that never falters",
+"una determinación implacable que jamás flaquea"
+],
+[
+"a keen eye for weakness, always striking where it hurts most",
+"un ojo certero para la debilidad, que siempre golpea donde más duele"
+],
+[
+"a boundless curiosity that uncovers secrets others overlook",
+"una curiosidad sin límites que descubre secretos que otros pasan por alto"
+],
+[
+"a sense of justice that burns brighter than any blade",
+"un sentido de la justicia que arde con más brillo que cualquier hoja"
+],
+[
+"a gift for strategy, always three steps ahead of any foe",
+"un don para la estrategia, siempre tres pasos por delante de cualquier enemigo"
+],
+[
+"a laugh that disarms even the most hardened hearts",
+"una risa que desarma hasta a los corazones más endurecidos"
+],
+[
+"a memory for every lesson learned, never repeating the same mistake",
+"una memoria que guarda cada lección aprendida y nunca repite el mismo error"
+],
+[
+"a courage that inspires others to stand and fight",
+"un coraje que inspira a otros a plantarse y luchar"
+],
+[
+"a loyalty that binds friends together through any trial",
+"una lealtad que mantiene unidas las amistades en cualquier prueba"
+],
+[
+"a sense of humor that lightens the heaviest burdens",
+"un sentido del humor que aligera las cargas más pesadas"
+],
+[
+"a vision for a better future, guiding every action",
+"la visión de un futuro mejor, que guía cada uno de sus actos"
+],
+[
+"a knack for improvisation, turning the tide with whatever is at hand",
+"un don para improvisar, que cambia las tornas con lo que haya a mano"
+],
+[
+"a reputation that precedes them, striking fear or awe into all who hear their name",
+"una reputación que le precede y siembra temor o asombro en cuantos oyen su nombre"
+]
+],
+"patron": [
+[
+"Infernal Duke of Chains",
+"m Duque Infernal de las Cadenas"
+],
+[
+"Crimson Marquis",
+"m Marqués Carmesí"
+],
+[
+"Whisperer in Ash",
+"m Susurrador en la Ceniza"
+],
+[
+"Ember Regent",
+"m Regente de las Ascuas"
+],
+[
+"Lord of the Ninth Gate",
+"m Señor de la Novena Puerta"
+],
+[
+"Hellbound Vizier",
+"m Visir del Infierno"
+],
+[
+"Sable Tempter",
+"m Tentador de Negro"
+],
+[
+"Sleeper Beneath the Tides",
+"m Durmiente bajo las Mareas"
+],
+[
+"Maw Beyond Stars",
+"fp Fauces tras las Estrellas"
+],
+[
+"Unblinking Eye",
+"m Ojo que No Parpadea"
+],
+[
+"Dreaming Hunger",
+"f Hambre que Sueña"
+],
+[
+"Spiral That Devours",
+"f Espiral que Devora"
+],
+[
+"Nameless Oracle",
+"m Oráculo sin Nombre"
+],
+[
+"Crawling Prophet",
+"m Profeta Reptante"
+],
+[
+"Queen of Moths",
+"f Reina de las Polillas"
+],
+[
+"Lord of the Verdant Court",
+"m Señor de la Corte Verdeante"
+],
+[
+"Laughing Shadow",
+"f Sombra Risueña"
+],
+[
+"Winter Rose",
+"f Rosa de Invierno"
+],
+[
+"Trickster of the Thorns",
+"m Embaucador de las Espinas"
+],
+[
+"Starlit Minstrel",
+"m Juglar de las Estrellas"
+],
+[
+"Sultan of the Endless Wind",
+"m Sultán del Viento sin Fin"
+],
+[
+"Ruby Efreet",
+"m Ifrit de Rubí"
+],
+[
+"Sapphire Marid",
+"m Marid de Zafiro"
+],
+[
+"Opaline Dao",
+"m Dao Opalino"
+],
+[
+"Gilded Djinni",
+"m Djinn Dorado"
+],
+[
+"Mistress of Bottled Storms",
+"f Señora de las Tormentas Embotelladas"
+],
+[
+"Lich King in Amber",
+"m Rey Liche en Ámbar"
+],
+[
+"Pale Countess",
+"f Condesa Pálida"
+],
+[
+"Whispering Skull",
+"f Calavera Susurrante"
+],
+[
+"Drowned Hierophant",
+"m Hierofante Ahogado"
+],
+[
+"Bonewright",
+"m Artesano de Huesos"
+],
+[
+"Dawn Herald",
+"m Heraldo del Alba"
+],
+[
+"Seraph of the Last Light",
+"m Serafín de la Última Luz"
+],
+[
+"Golden Stag",
+"m Ciervo Dorado"
+],
+[
+"Star-Eyed Watcher",
+"m Vigilante de Ojos de Estrella"
+],
+[
+"Voice of the Sun",
+"f Voz del Sol"
+],
+[
+"Blade in the Mirror",
+"f Hoja en el Espejo"
+],
+[
+"Shard of Night",
+"f Esquirla de la Noche"
+],
+[
+"Iron Oath",
+"m Juramento de Hierro"
+],
+[
+"Sable Edge",
+"m Filo Negro"
+],
+[
+"Whispering Brand",
+"f Marca Susurrante"
+],
+[
+"Forgotten One",
+"m Olvidado"
+],
+[
+"Nameless",
+"m Ser sin Nombre"
+],
+[
+"Veiled Benefactor",
+"m Benefactor Velado"
+],
+[
+"Shadow at the Crossroads",
+"f Sombra de la Encrucijada"
+],
+[
+"Ancient One",
+"m Antiguo"
+],
+[
+"Bound Tempest",
+"f Tempestad Encadenada"
+],
+[
+"Silent Watcher",
+"m Vigilante Silencioso"
+],
+[
+"Keeper of the Lost Souls",
+"m Guardián de las Almas Perdidas"
+],
+[
+"Eclipsed Star",
+"f Estrella Eclipsada"
+],
+[
+"Giver of Secrets",
+"m Dador de Secretos"
+],
+[
+"Chained Godling",
+"m Dios Menor Encadenado"
+],
+[
+"Masked Stranger",
+"m Extraño Enmascarado"
+],
+[
+"Lantern Bearer",
+"m Portador del Farol"
+],
+[
+"Weaver of Fates",
+"f Tejedora de Destinos"
+],
+[
+"Echo in the Void",
+"m Eco en el Vacío"
+]
+],
+"warlock_mark": [
+[
+"a faint, shifting sigil on the palm that glows in moonlight",
+"un sigilo tenue y cambiante en la palma, que brilla a la luz de la luna"
+],
+[
+"a shadow that moves independently of the body",
+"una sombra que se mueve con independencia del cuerpo"
+],
+[
+"eyes that flicker with unnatural colors when angered",
+"unos ojos que centellean con colores antinaturales cuando arde su ira"
+],
+[
+"a voice that sometimes echoes with a second deep voice",
+"una voz en la que a veces resuena una segunda voz, más profunda"
+],
+[
+"veins that shimmer faintly with silver or violet light",
+"unas venas que relucen tenues con luz de plata o violeta"
+],
+[
+"a cold aura that chills the air nearby",
+"un aura fría que hiela el aire a su alrededor"
+],
+[
+"a birthmark in the shape of an ancient rune",
+"una marca de nacimiento con la forma de una runa antigua"
+],
+[
+"hair that occasionally moves as if underwater",
+"un cabello que a veces se mueve como si estuviera bajo el agua"
+],
+[
+"a scar that never heals, shaped like an eye",
+"una cicatriz que nunca sana, con forma de ojo"
+],
+[
+"a faint scent of brimstone that lingers",
+"un leve olor a azufre que no se disipa"
+],
+[
+"a faint scent of ozone that lingers",
+"un leve olor a ozono que no se disipa"
+],
+[
+"fingernails that turn black when casting spells",
+"unas uñas que se vuelven negras al lanzar conjuros"
+],
+[
+"a ring of tiny eldritch script around one iris",
+"un anillo de diminuta escritura sobrenatural en torno a un iris"
+],
+[
+"a whispering sound that follows in silence",
+"un susurro que sigue sus pasos en el silencio"
+],
+[
+"pupils that became catlike vertical slits",
+"unas pupilas convertidas en rendijas verticales, como las de un gato"
+],
+[
+"a faint scent of wildflowers",
+"un leve aroma a flores silvestres"
+],
+[
+"a faint red glowing aura",
+"una tenue aura de resplandor rojo"
+],
+[
+"a subtle golden radiance and a sense of calm in their presence",
+"un sutil resplandor dorado y una sensación de calma en su presencia"
+],
+[
+"skin that is always cool and a faint, ghostly pallor",
+"una piel siempre fría, de tenue palidez fantasmal"
+],
+[
+"a shadowy blade shaped birthmark on the forearm",
+"una marca de nacimiento en el antebrazo, con forma de hoja sombría"
+],
+[
+"a faint breeze surrounds them",
+"una leve brisa que envuelve su figura"
+],
+[
+"a scar over the eye",
+"una cicatriz sobre el ojo"
+],
+[
+"a voice that sometimes speaks in unknown tongues during sleep",
+"una voz que a veces habla en lenguas desconocidas durante el sueño"
+],
+[
+"a flicker of eldritch light in the whites of the eyes",
+"un destello de luz sobrenatural en el blanco de los ojos"
+],
+[
+"a spectral chain tattoo that appears to move around the body",
+"el tatuaje de una cadena espectral que parece moverse por su cuerpo"
+],
+[
+"a subtle shimmer in their reflection",
+"un sutil temblor en su reflejo"
+],
+[
+"a faint, echoing laughter only {name} can hear",
+"una risa tenue y resonante que solo {name} puede oír"
+]
+],
+"Archetype": [
+[
+"Having gained power through an encounter with the long imprisoned {patron}, {name} is marked by {warlock_mark}, a small price for vast power. Channeling the power of the {patron} into an immaterial blade of unparalleled might, {hero} stands defiant against ancient threats long forgotten.",
+"Tras ganar su poder en un encuentro con {patron:the}, en cautiverio desde tiempos remotos, {name} lleva una señal: {warlock_mark}, precio pequeño para un poder tan vasto. {hero} canaliza el poder de {patron:the} en una hoja inmaterial de fuerza sin igual y planta cara a amenazas antiguas, largo tiempo olvidadas."
+],
+[
+"{name} is an ascetic warrior from a distant land, seeking the world's deadliest, most titanic opponents so that they might challenge and destroy them.",
+"{name} ha hecho del combate una ascesis en una tierra lejana, y busca a los adversarios más letales y titánicos del mundo para desafiarlos y destruirlos."
+],
+[
+"{name} is a disciplined martial artist, trained in the ancient ways of the {faction}, who wanders the world to perfect ancient techniques and test their strength against worthy rivals.",
+"{name} domina el arte marcial con disciplina, según las antiguas costumbres de {faction:the}, y recorre el mundo para perfeccionar técnicas ancestrales y medir su fuerza con rivales dignos."
+],
+[
+"Inspired by the legendary fighters of {Ancestors}, {name} has mastered a unique blend of acrobatics and devastating strikes, earning a reputation as the 'Dragon of {hometown}'.",
+"Con la inspiración de los combatientes legendarios de {Ancestors}, {name} domina una mezcla única de acrobacias y golpes devastadores, y se ha ganado el sobrenombre de «Dragón de {hometown}»."
+],
+[
+"Once a street brawler, {name} now channels her fighting spirit through the art of the open hand, seeking redemption and honor in the grand tournaments of the realm.",
+"Antaño {name} peleaba en las calles; hoy encauza su espíritu de lucha con el arte de la mano abierta, y busca redención y honor en los grandes torneos del reino."
+],
+[
+"Known for her fearless resolve and endless ambition, {name} prides herself on recovering buried treasures from the perilous dungeons of {kingdom} for a generous bounty.",
+"Con fama de arrojo sin miedo y ambición sin fin, {name} se precia de recuperar tesoros enterrados en las peligrosas mazmorras de {kingdom:the} a cambio de una generosa recompensa."
+],
+[
+"{name} has crossed nearly all of the {kingdom} on a journey to learn the true nature of their growing powers, though more recently returned to protect {hometown}.",
+"{name} ha cruzado casi por entero {kingdom:the} en un viaje para conocer la verdadera naturaleza de sus poderes crecientes, aunque hace poco regresó para proteger {hometown}."
+],
+[
+"Renowned as the {best} {heroic_class} of {hometown}, {full_name} is also the city's best hope for ridding it of the {faction}. Even though {name} wields a unique {magic_weapon}, {name}'s most powerful weapon is {SuperiorSkill}.",
+"En {hometown} nadie ejerce de {heroic_class} con {best}, y {full_name} es también la mayor esperanza de la ciudad para librarse de {faction:the}. Aunque {name} empuña {magic_weapon:a} sin igual, su arma más poderosa es {SuperiorSkill}."
+],
+[
+"As a warden of the wilds, {hero} channels the {natural_virtue} of the living world, seeking harmony so that all life may flourish amidst nature's untamed will.",
+"En su vigilia sobre las tierras salvajes, {hero} canaliza {natural_virtue} del mundo viviente, en busca de una armonía que permita florecer a toda vida entre la voluntad indómita de la naturaleza."
+],
+[
+"{name} guides and protects {hometown}, as a symbol of hope, and a portent of great change.",
+"{name} guía y protege {hometown}, como símbolo de esperanza y presagio de grandes cambios."
+],
+[
+"Once forced into the brutal life of a gladiator, {name} survived by pure discipline. Now, free from the chains of former masters, {name} fights for the downtrodden and disadvantaged, wielding the {weapon} of the arena with unmatched skill and a strategist's mind.",
+"La brutal vida de los gladiadores se le impuso a la fuerza, y {name} sobrevivió a base de pura disciplina. Ahora, libre de las cadenas de sus antiguos amos, {name} lucha por los oprimidos y los desfavorecidos, y esgrime {weapon:the} de la arena con destreza sin par y mente de estratega."
+],
+[
+"Though {name} was enslaved and thrown into the gladiator's pit, it was a wild, unbreakable will and primal fury that kept {name} from ever truly being a slave. Now, unleashed, {name} fights for the downtrodden and disadvantaged, rage as much a weapon as the {weapon} of the gladiator.",
+"Aunque la esclavitud arrojó a {name} al foso de los gladiadores, una voluntad salvaje e inquebrantable y una furia primigenia impidieron que llegara a poseer su espíritu. Ahora, sin cadenas, {name} lucha por los oprimidos y los desfavorecidos, con la ira por arma tanto como {weapon:the} de la arena."
+],
+[
+"Abandoning the {faction} and adopting the title of {hero}, {name} now strikes alone, ready to be the deadly weapon the {kingdom} needs.",
+"Tras dejar las filas de {faction:the} y adoptar el título de {hero}, {name} golpea ahora en solitario, con la voluntad de ser el arma letal que {kingdom:the} necesita."
+],
+[
+"Innately connected to the magic of the {magic_realm}, {name} is a young {species} who {MagicPower}.",
+"Con un vínculo innato con la magia de {magic_realm:the}, {name}, en plena juventud y de estirpe {species}, {MagicPower}."
+],
+[
+"Now {hero} seeks not glory, but meaning. Their story is just beginning.",
+"Ahora {hero} no busca gloria, sino sentido. Su historia no ha hecho más que empezar."
+],
+[
+"Once a simple {background}, {name} is now traveling the world as {hero}, a well known {heroic_class}. {name} is now in search of remnants of the {Ancestors}.",
+"{name} vivió antaño del humilde oficio de {background}, y ahora recorre el mundo como {hero}, nombre bien conocido en la senda del {heroic_class}. {name} busca ahora los vestigios de {Ancestors}."
+],
+[
+"{Learner}",
+"{Learner}"
+]
+],
+"godlike_entity": [
+[
+"Elder Dragon",
+"m Dragón Ancestral"
+],
+[
+"Primordial Titan",
+"m Titán Primordial"
+],
+[
+"World Serpent",
+"f Serpiente del Mundo"
+],
+[
+"Starforger",
+"m Forjador de Estrellas"
+],
+[
+"Celestial Phoenix",
+"m Fénix Celestial"
+],
+[
+"Ancient Leviathan",
+"m Leviatán Antiguo"
+],
+[
+"First Giant",
+"m Primer Gigante"
+],
+[
+"Cosmic Wyrm",
+"f Sierpe Cósmica"
+],
+[
+"Astral Colossus",
+"m Coloso Astral"
+],
+[
+"Dawnbringer",
+"m Portador del Alba"
+],
+[
+"Nightmare God",
+"m Dios de las Pesadillas"
+],
+[
+"Fateweaver",
+"f Tejedora del Destino"
+],
+[
+"Storm Herald",
+"m Heraldo de la Tormenta"
+],
+[
+"Archon of Light",
+"m Arconte de la Luz"
+],
+[
+"Shadow Sovereign",
+"m Soberano de las Sombras"
+],
+[
+"Source of Magic",
+"f Fuente de la Magia"
+],
+[
+"Genie",
+"m Genio"
+],
+[
+"Fiendlord",
+"m Señor de los Infernales"
+],
+[
+"Archfey",
+"m Archifeérico"
+],
+[
+"Great Old One",
+"m Primigenio"
+],
+[
+"Shadow UnGod",
+"m Antidiós de las Sombras"
+],
+[
+"Solar Archangel",
+"m Arcángel Solar"
+],
+[
+"Empyrean Seraph",
+"m Serafín Empíreo"
+],
+[
+"Stellar Kirin",
+"m Kirin Estelar"
+],
+[
+"Sun Phoenix",
+"m Fénix del Sol"
+],
+[
+"Constellation Warden",
+"m Guardián de las Constelaciones"
+],
+[
+"Undeath Sovereign",
+"m Soberano de la No Muerte"
+],
+[
+"Archlich",
+"m Archiliche"
+],
+[
+"Primarch Oak",
+"m Roble Primarca"
+],
+[
+"Lesser God",
+"m Dios Menor"
+],
+[
+"Grand Arcanum",
+"m Gran Arcano"
+],
+[
+"Forgotten God",
+"m Dios Olvidado"
+],
+[
+"Infernal Lord",
+"m Señor Infernal"
+],
+[
+"Demon of Corruption",
+"m Demonio de la Corrupción"
+],
+[
+"Archdevil of the Hells",
+"m Archidiablo de los Infiernos"
+],
+[
+"Demon Prince of the Abyss",
+"m Príncipe Demonio del Abismo"
+],
+[
+"Fiendish Overlord",
+"m Señor Supremo Infernal"
+],
+[
+"Fallen Seraph",
+"m Serafín Caído"
+],
+[
+"Duke of Hell",
+"m Duque del Infierno"
+],
+[
+"Succubus Monarch",
+"m Monarca de los Súcubos"
+],
+[
+"Pit Fiend Warlord",
+"m Señor de la Guerra de la Sima Infernal"
+],
+[
+"Prince of Deceivers",
+"m Príncipe de los Embusteros"
+],
+[
+"Soul Devourer",
+"m Devorador de Almas"
+],
+[
+"Tempter of Mortals",
+"m Tentador de Mortales"
+],
+[
+"Flame Tyrant",
+"m Tirano de las Llamas"
+],
+[
+"Abyssal Judge",
+"m Juez del Abismo"
+],
+[
+"Lord of Lies",
+"m Señor de las Mentiras"
+],
+[
+"Regent of Torments",
+"m Regente de los Tormentos"
+],
+[
+"Hellfire Sovereign",
+"m Soberano del Fuego Infernal"
+],
+[
+"Despoiler of Worlds",
+"m Expoliador de Mundos"
+],
+[
+"Shadow Corrupter",
+"m Corruptor de las Sombras"
+],
+[
+"Master of Chains",
+"m Amo de las Cadenas"
+],
+[
+"Ancient Dragon",
+"m Dragón Antiguo"
+],
+[
+"Primal Draconic",
+"m Dragón Primigenio"
+],
+[
+"Cosmic Serpent",
+"f Serpiente Cósmica"
+],
+[
+"Serpent God",
+"m Dios Serpiente"
+],
+[
+"Eclipse Sovereign",
+"m Soberano del Eclipse"
+],
+[
+"Breathforger of Worlds",
+"m Forjador del Aliento de los Mundos"
+],
+[
+"Celestial Dragon Imperator",
+"m Dragón Imperator Celestial"
+],
+[
+"Celestial Imperator",
+"m Imperator Celestial"
+],
+[
+"Aurora of Flame",
+"f Aurora de Llamas"
+],
+[
+"Worldshaper of the First Brood",
+"m Moldeador de Mundos de la Primera Nidada"
+],
+[
+"Infinite Monarch",
+"m Monarca Infinito"
+],
+[
+"Original of Dragons",
+"m Origen de los Dragones"
+],
+[
+"Draconic Demiurge",
+"m Demiurgo Dracónico"
+],
+[
+"First Archfey",
+"m Primer Archifeérico"
+],
+[
+"Eldar Lord",
+"m Señor de los Eldar"
+],
+[
+"Fey Sovereign",
+"m Soberano Feérico"
+],
+[
+"Elder Archfey",
+"m Archifeérico Ancestral"
+],
+[
+"High Fey Monarch",
+"m Alto Monarca Feérico"
+],
+[
+"Forgotten Court Monarch",
+"m Monarca de la Corte Olvidada"
+],
+[
+"Starweaver",
+"f Tejedora de Estrellas"
+],
+[
+"Dream Warden",
+"m Guardián de los Sueños"
+],
+[
+"Twilight Enchanter",
+"m Encantador del Crepúsculo"
+],
+[
+"Sidhe King",
+"m Rey de los Sidhe"
+],
+[
+"Sidhe Queen",
+"f Reina de los Sidhe"
+],
+[
+"Archmagus Eldar",
+"m Archimago Eldar"
+],
+[
+"Feywild Weaver",
+"f Tejedora de los Parajes Feéricos"
+],
+[
+"Stardust Soul",
+"f Alma de Polvo de Estrellas"
+],
+[
+"Darkest Shadow",
+"f Sombra Más Oscura"
+],
+[
+"Mythic Monarch",
+"m Monarca Mítico"
+],
+[
+"First Elf",
+"m Primer Elfo"
+],
+[
+"Sempiternal Elf",
+"m Elfo Sempiterno"
+],
+[
+"Stonefate",
+"m Destino de Piedra"
+],
+[
+"Mithril Saint of the Seven Forges",
+"m Santo de Mithril de las Siete Forjas"
+],
+[
+"Aurean Soulsmith",
+"m Herrero Áureo de Almas"
+],
+[
+"Soul Anvil Bearer",
+"m Portador del Yunque de las Almas"
+],
+[
+"Imperial Lifemetal Forger",
+"m Forjador Imperial del Metal de la Vida"
+],
+[
+"Custodian of Life Ore",
+"m Custodio de la Mena de la Vida"
+],
+[
+"Goldsaint",
+"m Santo de Oro"
+],
+[
+"Silversaint",
+"m Santo de Plata"
+],
+[
+"Coppersaint",
+"m Santo de Cobre"
+],
+[
+"Ironsaint",
+"m Santo de Hierro"
+],
+[
+"Bronzesaint",
+"m Santo de Bronce"
+],
+[
+"Steelsaint",
+"m Santo de Acero"
+],
+[
+"Holy Forger",
+"m Forjador Sagrado"
+],
+[
+"First of the First Dwarfs",
+"m Primero de los Primeros Enanos"
+],
+[
+"Eternal Thunderbird",
+"f Ave del Trueno Eterna"
+],
+[
+"Thunderbird fenix",
+"m Fénix del Trueno"
+],
+[
+"Stormrider",
+"m Jinete de la Tormenta"
+],
+[
+"Skybrand Lawgiver",
+"m Legislador de la Marca del Cielo"
+],
+[
+"Spirit of the Wild Frontier",
+"m Espíritu de la Frontera Salvaje"
+],
+[
+"Thunderspirit",
+"m Espíritu del Trueno"
+],
+[
+"Moonless Rider",
+"m Jinete sin Luna"
+],
+[
+"Ghost Town Prophet",
+"m Profeta del Pueblo Fantasma"
+],
+[
+"Windwalker",
+"m Caminante del Viento"
+],
+[
+"Gunsmoke Warden",
+"m Guardián del Humo de Pólvora"
+],
+[
+"Hordespirit",
+"m Espíritu de la Horda"
+],
+[
+"Trickster God",
+"m Dios Embaucador"
+]
+],
+"hometown": [
+[
+"Hamlet of {fantasy_name}ford",
+"la aldea de {fantasy_name}ford"
+],
+[
+"Docks of {fantasy_name} Port",
+"los muelles de Puerto {fantasy_name}"
+],
+[
+"Circle of {fantasy_name} Groove",
+"el círculo de la arboleda de {fantasy_name}"
+],
+[
+"Wind{town}",
+null
+],
+[
+"Rock{town}",
+null
+],
+[
+"Rain{town}",
+null
+],
+[
+"Salt{town}",
+null
+],
+[
+"Storm{town}",
+null
+],
+[
+"Old{town}",
+null
+],
+[
+"Black{town}",
+null
+],
+[
+"{fantasy_name}{town}",
+null
+],
+[
+"{season}{town}",
+null
+],
+[
+"{fantasy_name} Clan",
+"el clan {fantasy_name}"
+],
+[
+"{fantasy_name} Khan",
+"el kanato de {fantasy_name}"
+]
+],
+"town": [
+[
+"town",
+null
+],
+[
+"ton",
+null
+],
+[
+"ham",
+null
+],
+[
+"tower",
+null
+],
+[
+"fane",
+null
+],
+[
+"vale",
+null
+],
+[
+"ville",
+null
+],
+[
+"hamlet",
+null
+],
+[
+"green",
+null
+],
+[
+"mount",
+null
+],
+[
+"peak",
+null
+],
+[
+"hold",
+null
+],
+[
+"hill",
+null
+],
+[
+"crag",
+null
+],
+[
+"ridge",
+null
+],
+[
+"camp",
+null
+],
+[
+"warrens",
+null
+],
+[
+"stead",
+null
+],
+[
+"tree",
+null
+],
+[
+"glade",
+null
+],
+[
+"warren",
+null
+],
+[
+"troupe",
+null
+],
+[
+"ward",
+null
+],
+[
+"close",
+null
+],
+[
+"ruin",
+null
+],
+[
+"spire",
+null
+],
+[
+"horn",
+null
+],
+[
+"minster",
+null
+],
+[
+"church",
+null
+],
+[
+"kirk",
+null
+],
+[
+"ford",
+null
+],
+[
+"haven",
+null
+],
+[
+"castle",
+null
+],
+[
+"burgh",
+null
+],
+[
+"bury",
+null
+],
+[
+"gate",
+null
+],
+[
+"chester",
+null
+],
+[
+"fort",
+null
+],
+[
+"march",
+null
+],
+[
+"guard",
+null
+],
+[
+"port",
+null
+],
+[
+"harbor",
+null
+],
+[
+"watch",
+null
+],
+[
+"caster",
+null
+],
+[
+"hall",
+null
+],
+[
+"faro",
+null
+],
+[
+"park",
+null
+],
+[
+"stow",
+null
+],
+[
+"fair",
+null
+],
+[
+"fount",
+null
+],
+[
+"well",
+null
+],
+[
+"spring",
+null
+],
+[
+"path",
+null
+],
+[
+"shrine",
+null
+],
+[
+"basil",
+null
+],
+[
+"abbey",
+null
+],
+[
+"grove",
+null
+],
+[
+"wood",
+null
+],
+[
+"lea",
+null
+],
+[
+"barrow",
+null
+],
+[
+"tor",
+null
+],
+[
+"howe",
+null
+],
+[
+"moor",
+null
+],
+[
+"plains",
+null
+],
+[
+"sands",
+null
+],
+[
+"run",
+null
+],
+[
+"road",
+null
+],
+[
+"lands",
+null
+],
+[
+"reach",
+null
+],
+[
+"field",
+null
+],
+[
+"cross",
+null
+]
+],
+"Outro": [
+[
+"With ancient forces stirring the very bones of {kingdom}, {name} finds fate torn between conflicting destinies.",
+"Con fuerzas antiguas que remueven los mismísimos huesos de {kingdom:the}, {name} siente su suerte dividida entre destinos contrarios."
+],
+[
+"As the old powers awaken beneath {kingdom}'s soil, {name} stands at the crossroads of fate, pulled by destinies both wondrous and dire.",
+"Mientras los viejos poderes despiertan bajo el suelo de {kingdom:the}, {name} se halla en la encrucijada del destino, entre sinos tan maravillosos como atroces."
+],
+[
+"When the land itself begins to tremble with forgotten magic, {name} must choose which path to walk, knowing each step shapes the fate of all.",
+"Cuando la propia tierra empieza a temblar con magia olvidada, {name} debe elegir qué senda recorrer, sabiendo que cada paso da forma a la suerte de todos."
+],
+[
+"The echoes of ancient gods rumble through {kingdom}, and {name} feels destiny's weight settle on their shoulders.",
+"Los ecos de dioses antiguos retumban por {kingdom:the}, y {name} siente el peso del destino sobre los hombros."
+],
+[
+"As ley lines flare and shadows lengthen, {name} realizes her story is bound to the very heart of the {kingdom} awakening.",
+"Mientras las líneas ley arden y las sombras se alargan, {name} comprende que su historia está unida al corazón mismo del despertar de {kingdom:the}."
+],
+[
+"Some have mistaken {name}'s compassion for weakness and paid the ultimate price, for beneath the youthful demeanor is a will strong enough to move mountains, and a spirit fierce enough to make the earth itself tremble.",
+"Hubo quien tomó por debilidad la compasión de {name} y pagó el precio más alto, pues bajo esa apariencia juvenil hay una voluntad capaz de mover montañas y un espíritu tan fiero que hace temblar la tierra misma."
+],
+[
+"Those who saw only kindness in {name} never glimpsed the steel beneath; when the world demanded strength, {hero} answered with a fury that shook the very ground.",
+"Quienes solo vieron bondad en {name} nunca atisbaron el acero que había debajo; cuando el mundo exigió fuerza, {hero} respondió con una furia que sacudió el suelo."
+],
+[
+"Many underestimated {name}, mistaking gentleness for frailty, but when the storm broke, it was {hero} who stood unyielding, a force of nature in mortal form.",
+"Muchos subestimaron a {name} y tomaron su dulzura por fragilidad, pero cuando estalló la tormenta fue {hero} quien se mantuvo en pie sin ceder, una fuerza de la naturaleza en forma mortal."
+],
+[
+"Behind every soft word and gentle smile, {name} harbored a resolve that could not be broken. When the time comes, {hero} will rise, and the world will see the true cost of underestimating a quiet heart.",
+"Tras cada palabra suave y cada sonrisa amable, {name} guardaba una determinación imposible de quebrar. Cuando llegue la hora, {hero} se alzará, y el mundo verá el verdadero precio de subestimar un corazón callado."
+],
+[
+"Let them call {name} soft or naive. When the earth trembled and the sky split, {hero} will stand alone, unbowed, and turn the tide.",
+"Que hablen de la blandura o la ingenuidad de {name}. Cuando la tierra tiemble y el cielo se parta, {hero} resistirá a solas, sin doblegarse, y cambiará el curso de la marea."
+],
+[
+"{name} fights with every breath, knowing that through sacrifice, a higher cause will endure, and bring a new tomorrow.",
+"{name} lucha con cada aliento, sabiendo que, por el sacrificio, una causa más alta perdurará y traerá un nuevo mañana."
+],
+[
+"{name} may strike in silence, but the message will be heard loud and clear: fear {hero}",
+"Puede que {name} golpee en silencio, pero el mensaje se oirá alto y claro: temed a {hero}."
+],
+[
+"But whatever happens, {name} is sure to find adventures.",
+"Pero, pase lo que pase, a {name} no le faltarán aventuras."
+],
+[
+"Nothing can stop {name} now, and anything can happen.",
+"Nada puede detener ya a {name}, y cualquier cosa puede suceder."
+],
+[
+"{name} feels small in a vast world, but hopes to find allies... and maybe friends.",
+"{name} siente su pequeñez en un mundo inmenso, pero espera encontrar aliados... y quizá amigos."
+],
+[
+"{name} will have to seek their future. Only one thing lacks: gold for a meal and bed.",
+"{name} tendrá que buscar su futuro. Solo falta una cosa: oro para una comida y una cama."
+],
+[
+"This is just the first step; destiny waits on the road ahead.",
+"Este es solo el primer paso; el destino aguarda más adelante en el camino."
+],
+[
+"The road bends into a valley of shadows, and {hero} must choose whether to walk through.",
+"El camino se adentra en un valle de sombras, y {hero} debe decidir si lo atraviesa."
+],
+[
+"A new prophecy whispers that {name}'s tale is far from over.",
+"Una nueva profecía susurra que la historia de {name} está lejos de terminar."
+],
+[
+"The gods stir. Whether in favor or fury, {hero} will learn soon.",
+"Los dioses se agitan. Si es con favor o con furia, {hero} lo sabrá pronto."
+],
+[
+"New adventures and artifacts lie beyond the next sunset, and {hero} has never been more ready.",
+"Nuevas aventuras y artefactos aguardan más allá del próximo ocaso, y {hero} nunca ha tenido mejor ocasión."
+],
+[
+"Dungeons, treasure, and peril await... {name} only needs to step forward.",
+"Mazmorras, tesoros y peligros aguardan... {name} solo tiene que dar un paso al frente."
+],
+[
+"The dice of fate are about to be cast. It is time for {hero} to play their part.",
+"Los dados del destino están a punto de rodar. Es hora de que {hero} cumpla su papel."
+],
+[
+"Every choice will shape the legend of {hero}. The story begins now.",
+"Cada decisión dará forma a la leyenda de {hero}. La historia empieza ahora."
+],
+[
+"Thus the tale begins: what do you want to do now?",
+"Así comienza el relato: ¿qué quieres hacer ahora?"
+],
+[
+"The fire burns low, and in its glow the legend of {hero} begins.",
+"El fuego arde bajo, y en su resplandor comienza la leyenda de {hero}."
+],
+[
+"All that remains is finding a decent tavern to start in.",
+"Solo queda encontrar una taberna decente donde empezar."
+],
+[
+"First quest: survive the tavern without spending all the coin.",
+"Primera misión: sobrevivir a la taberna sin gastar todas las monedas."
+],
+[
+"Adventure awaits. Probably behind the next suspiciously glowing door.",
+"La aventura aguarda. Seguramente tras la próxima puerta de brillo sospechoso."
+],
+[
+"The world is wide, dangerous, and utterly unprepared for {name}.",
+"El mundo es ancho, peligroso y no está en absoluto preparado para {name}."
+]
+],
+"MagicPower": [
+[
+"can manipulate emotions and consume their essence",
+"sabe manipular las emociones y consumir su esencia"
+],
+[
+"weaves illusions that bend sight and sound",
+"teje ilusiones que doblegan la vista y el oído"
+],
+[
+"commands shadows to move and whisper at will",
+"ordena a las sombras moverse y susurrar a voluntad"
+],
+[
+"summons fire from breath and fingertip",
+"invoca el fuego con el aliento y la yema de los dedos"
+],
+[
+"draws strength from the bones of the earth",
+"extrae su fuerza de los huesos de la tierra"
+],
+[
+"chants words that still storms and calm seas",
+"entona palabras que aquietan las tormentas y calman los mares"
+],
+[
+"can manipulate emotions and drink memories like wine",
+"sabe manipular las emociones y beber recuerdos como si fueran vino"
+],
+[
+"traces runes that bind spirits into service",
+"traza runas que atan a los espíritus a su servicio"
+],
+[
+"shapes dreams, twisting them into visions or nightmares",
+"da forma a los sueños y los trueca en visiones o pesadillas"
+],
+[
+"channels pure light to blind, heal, or reveal",
+"canaliza luz pura para cegar, sanar o revelar"
+],
+[
+"sings in forgotten tongues, coaxing power from the air",
+"canta en lenguas olvidadas y arranca poder del aire"
+],
+[
+"channels divine grace to heal or hurt",
+"canaliza la gracia divina para sanar o herir"
+],
+[
+"wields sigils that unmake and rewrite reality",
+"esgrime sigilos que deshacen y reescriben la realidad"
+],
+[
+"lets their patron’s whispers pour through, warping flesh and fate alike",
+"deja que los susurros de su patrón fluyan por su voz y tuerzan por igual la carne y el destino"
+],
+[
+"erupts with chaotic energy when emotions surge",
+"estalla con energía caótica cuando se desbordan sus emociones"
+],
+[
+"commands roots, rain, and wild beasts with ease",
+"gobierna con soltura las raíces, la lluvia y las bestias salvajes"
+],
+[
+"turns melody into a spell, voice into weapon",
+"convierte la melodía en conjuro y la voz en arma"
+],
+[
+"brands foes with radiant judgment",
+"marca a sus enemigos con un juicio radiante"
+],
+[
+"slips through shadow as if it were a second skin",
+"se desliza por la sombra como si fuera una segunda piel"
+],
+[
+"calls shades from the underworld with libations of blood",
+"convoca sombras del inframundo con libaciones de sangre"
+],
+[
+"reads the future in the smoke of burnt laurel leaves",
+"lee el futuro en el humo de las hojas de laurel quemadas"
+],
+[
+"binds oaths with unbreakable threads of fate",
+"sella juramentos con hilos irrompibles del destino"
+],
+[
+"chants runes that bend destiny itself",
+"entona runas que doblegan el destino mismo"
+],
+[
+"enters a trance, weaving storms and visions",
+"entra en trance y teje tormentas y visiones"
+],
+[
+"draws strength from the well beneath The World Tree",
+"extrae su fuerza del pozo que hay bajo el Árbol del Mundo"
+],
+[
+"sings spells, binding others with inescapable vows",
+"canta conjuros que atan a otros con votos ineludibles"
+],
+[
+"crosses into the Otherworld in dream and song",
+"cruza al Otro Mundo en sueños y canciones"
+],
+[
+"chants the names of rivers, and waters rise at their call",
+"entona los nombres de los ríos, y las aguas se alzan a su llamada"
+],
+[
+"inscribes clay tablets to command spirits",
+"inscribe tablillas de arcilla para gobernar espíritus"
+],
+[
+"summons guardians of ancient wisdom",
+"invoca a guardianes de la sabiduría antigua"
+],
+[
+"channels the seven Winds of Chaos",
+"canaliza los siete Vientos del Caos"
+],
+[
+"rides the wind between realms",
+"cabalga el viento entre los reinos"
+],
+[
+"wears the skin of beasts and takes their power",
+"viste la piel de las bestias y toma su poder"
+],
+[
+"speaks with the dead in rhythms",
+"habla con los muertos en ritmos"
+]
+],
+"magic_realm": [
+[
+"spirit realm",
+"m reino de los espíritus"
+],
+[
+"Astral Plane",
+"m Plano Astral"
+],
+[
+"Ethereal Plane",
+"m Plano Etéreo"
+],
+[
+"Arcadia",
+"Arcadia"
+],
+[
+"Feywild",
+"mp Parajes Feéricos"
+],
+[
+"Arborea",
+"Arbórea"
+],
+[
+"Beastlands",
+"fp Tierras de las Bestias"
+],
+[
+"Celestia",
+"Celestia"
+],
+[
+"Elysium",
+"m Elíseo"
+],
+[
+"Abyss",
+"m Abismo"
+],
+[
+"Acheron",
+"Aqueronte"
+],
+[
+"Nine Hells",
+"mp Nueve Infiernos"
+],
+[
+"Hades",
+"Hades"
+],
+[
+"Limbo",
+"m Limbo"
+],
+[
+"Chaos",
+"m Caos"
+],
+[
+"Ysgard",
+"Ysgard"
+],
+[
+"Elemental Planes",
+"mp Planos Elementales"
+],
+[
+"Library of Eternity",
+"f Biblioteca de la Eternidad"
+],
+[
+"Green Beyond",
+"m Más Allá Verde"
+],
+[
+"Green Force",
+"f Fuerza Verde"
+],
+[
+"Will of Life",
+"f Voluntad de la Vida"
+],
+[
+"High Heavens",
+"mp Altos Cielos"
+],
+[
+"Twilight Veil",
+"m Velo del Crepúsculo"
+],
+[
+"Shadowfell",
+"m Páramo Sombrío"
+],
+[
+"Wild Arcane",
+"m Arcano Salvaje"
+],
+[
+"Infinity",
+"m Infinito"
+],
+[
+"Mount Olympus",
+"m monte Olimpo"
+],
+[
+"Delphic",
+"m reino de Delfos"
+],
+[
+"Asgard, realm of the gods",
+"Asgard, reino de los dioses"
+],
+[
+"Jotunheim, the land of giants",
+"Jotunheim, la tierra de los gigantes"
+],
+[
+"Otherworld of spirits",
+"m Otro Mundo de los espíritus"
+],
+[
+"Upper World",
+"m Mundo Superior"
+],
+[
+"Lower World",
+"m Mundo Inferior"
+],
+[
+"Great Tree",
+"m Gran Árbol"
+]
+],
+"DiscoveryConsequences": [
+[
+"furthered the division between {kingdom} and {faction}",
+"ha ahondado la división entre {kingdom:the} y {faction:the}"
+],
+[
+"has empowered the evil acts of The {faction}",
+"ha dado alas a las fechorías de {faction:the}"
+],
+[
+"have inspired Dr. {fantasy_full_name} to use this discovery for evil, and corrupted its original purpose",
+"ha inspirado a la eminencia {fantasy_full_name} para usarlo con maldad y corromper su propósito original"
+],
+[
+"allowed the {faction} to sell empowered weapons",
+"ha permitido a {faction:the} vender armas potenciadas"
+],
+[
+"awoken the {cosmic_threat}",
+"ha despertado a {cosmic_threat:the}"
+],
+[
+"armed the army of the {villain}",
+"ha armado al ejército de {villain:the}"
+],
+[
+"angried a furious {monster} race",
+"ha desatado la ira de toda la estirpe de {monster:the}"
+],
+[
+"provoked the envy of the {Academia}",
+"ha provocado la envidia de {Academia:the}"
+]
+],
+"faction": [
+[
+"Dauntless {organization}",
+"{organization} ~Impávido~"
+],
+[
+"Kingdom's {organization}",
+"{organization} del Reino"
+],
+[
+"{kingdom}'s {organization}",
+"{organization} de {kingdom:the}"
+],
+[
+"Radiant {organization}",
+"{organization} ~Radiante~"
+],
+[
+"Night{organization}",
+"{organization} de la Noche"
+],
+[
+"Crimson {organization}",
+"{organization} ~Carmesí~"
+],
+[
+"Arcanum {organization}",
+"{organization} del Arcano"
+],
+[
+"Black {organization}",
+"{organization} ~Negro~"
+],
+[
+"Lightbound {organization}",
+"{organization} de la Luz"
+],
+[
+"Howling {organization}",
+"{organization} del Aullido"
+],
+[
+"Raging {organization}",
+"{organization} de la Ira"
+],
+[
+"Veil {organization}",
+"{organization} del Velo"
+],
+[
+"Dusk {organization}",
+"{organization} del Ocaso"
+],
+[
+"Quiet {organization}",
+"{organization} ~Silencioso~"
+],
+[
+"Umbral {organization}",
+"{organization} ~Umbrío~"
+],
+[
+"Secret {organization}",
+"{organization} ~Oculto~"
+],
+[
+"Iron Fist {organization}",
+"{organization} del Puño de Hierro"
+]
+],
+"organization": [
+[
+"Organization",
+"f Organización"
+],
+[
+"Veil",
+"m Velo"
+],
+[
+"Circle",
+"m Círculo"
+],
+[
+"Path",
+"f Senda"
+],
+[
+"Hand",
+"f Mano"
+],
+[
+"Secret Organization",
+"f Organización Secreta"
+],
+[
+"Subnation",
+"f Subnación"
+],
+[
+"Protectors",
+"mp Protectores"
+],
+[
+"Defenders",
+"mp Defensores"
+],
+[
+"Custodians",
+"mp Custodios"
+],
+[
+"Keepers",
+"mp Guardianes"
+],
+[
+"Watchers",
+"mp Vigilantes"
+],
+[
+"Sentinels",
+"mp Centinelas"
+],
+[
+"Wardens",
+"mp Celadores"
+],
+[
+"Guard",
+"f Guardia"
+],
+[
+"Gatekeepers",
+"mp Guardianes de la Puerta"
+],
+[
+"Vanguard",
+"f Vanguardia"
+],
+[
+"Regiment",
+"m Regimiento"
+],
+[
+"Guardianship",
+"f Tutela"
+],
+[
+"Blades",
+"fp Hojas"
+],
+[
+"Cabal",
+"f Cábala"
+],
+[
+"Collegium",
+"m Colegio"
+],
+[
+"Order",
+"f Orden"
+],
+[
+"Temple",
+"m Templo"
+]
+],
+"PersonalityTrait": [
+[
+"Celebrated across {hometown}, {name} tries to live up to their reputation as ''{hero}'', but often struggles with the expectations placed upon them.",
+"Su fama se celebra en todo {hometown}, y {name} procura estar a la altura de su sobrenombre, «{hero}», aunque a menudo le pesan las expectativas que otros le han puesto encima."
+],
+[
+"{name} is quick-witted and always ready with a clever remark, but sometimes their sharp tongue gets them into trouble.",
+"{name} tiene el ingenio rápido y siempre un comentario agudo a punto, pero a veces esa lengua afilada le mete en líos."
+],
+[
+"Known for an unshakable optimism, {name} can find a silver lining in even the darkest situations.",
+"Con fama de optimismo inquebrantable, {name} encuentra un rayo de luz hasta en las horas más oscuras."
+],
+[
+"{name} is fiercely loyal to friends and allies, willing to risk everything for those they care about.",
+"{name} guarda una lealtad feroz a sus amistades y aliados, y lo arriesgaría todo por quienes le importan."
+],
+[
+"A natural leader, {name} inspires others with confidence and determination, even when feeling uncertain inside.",
+"Con dotes naturales de mando, {name} inspira a otros con confianza y determinación, incluso cuando le corroe la duda por dentro."
+],
+[
+"{name} is haunted by a past mistake, driving them to prove their worth at every opportunity.",
+"A {name} le persigue un error del pasado, que le empuja a demostrar su valía a la menor ocasión."
+],
+[
+"With a restless curiosity, {name} is always eager to learn new things, sometimes to the point of recklessness.",
+"Con curiosidad inquieta, {name} siempre está a punto de aprender algo nuevo, a veces hasta rozar la temeridad."
+],
+[
+"{name} has a mischievous streak, delighting in harmless pranks and clever tricks.",
+"{name} tiene una vena traviesa, y se deleita con bromas inofensivas y tretas ingeniosas."
+],
+[
+"Despite a stoic exterior, {name} is deeply compassionate and moved by the suffering of others.",
+"A pesar de su semblante estoico, {name} siente una honda compasión y le conmueve el sufrimiento ajeno."
+],
+[
+"{name} is stubborn and refuses to back down from a challenge, no matter the odds.",
+"{name} tiene una terquedad de roca y no retrocede ante un desafío, por adversa que sea la suerte."
+],
+[
+"A lover of stories, {name} often quotes ancient tales and legends, seeking wisdom in the past.",
+"Con amor por los relatos, {name} cita a menudo cuentos y leyendas antiguas, en busca de la sabiduría del pasado."
+],
+[
+"{name} is driven by a desire for justice, unwilling to tolerate cruelty or unfairness.",
+"A {name} le mueve el deseo de justicia, y no tolera la crueldad ni la iniquidad."
+],
+[
+"Though {name} is brave in battle, they secretly fear letting down those who depend on them.",
+"Aunque {name} muestra valor en la batalla, teme en secreto fallar a quienes cuentan con su ayuda."
+],
+[
+"{name} is meticulous and detail-oriented, sometimes frustrating companions with their perfectionism.",
+"{name} cuida cada detalle con esmero, y a veces su perfeccionismo exaspera a quienes viajan a su lado."
+],
+[
+"A free spirit, {name} resists authority and prefers to follow their own path.",
+"De espíritu libre, {name} se resiste a la autoridad y prefiere seguir su propia senda."
+],
+[
+"{name} is generous to a fault, often giving away what little they have to help others.",
+"{name} peca de generosidad, y a menudo regala lo poco que tiene para ayudar a los demás."
+],
+[
+"With a dry sense of humor, {name} can lighten the mood even in dire circumstances.",
+"Con un humor seco, {name} sabe aligerar el ánimo hasta en las peores circunstancias."
+],
+[
+"{name} is slow to trust, but once a friend is made, that bond is unbreakable.",
+"A {name} le cuesta confiar, pero, una vez trabada la amistad, ese lazo es irrompible."
+],
+[
+"Driven by ambition, {name} dreams of achieving greatness and leaving a lasting legacy.",
+"Con la ambición por motor, {name} sueña con alcanzar la grandeza y dejar un legado duradero."
+],
+[
+"{name} is patient and thoughtful, preferring to observe before acting.",
+"{name} tiene paciencia y reflexión, y prefiere observar antes de actuar."
+]
+],
+"Discovery": [
+[
+"made a great discovery in the field of {technology}",
+"hizo un gran descubrimiento en el campo de {technology:the}"
+]
+],
+"technology": [
+[
+"hextex",
+"f hexatecnia"
+],
+[
+"aethertech",
+"f etertecnia"
+],
+[
+"runic {tech}",
+"{tech} ~rúnico~"
+],
+[
+"hellish {tech}",
+"{tech} ~infernal~"
+],
+[
+"magnetic {tech}",
+"{tech} ~magnético~"
+],
+[
+"electric {tech}",
+"{tech} ~eléctrico~"
+],
+[
+"ectoplasmic {tech}",
+"{tech} ~ectoplásmico~"
+],
+[
+"magic {tech}",
+"{tech} ~mágico~"
+],
+[
+"positronic {tech}",
+"{tech} ~positrónico~"
+],
+[
+"angelic {tech}",
+"{tech} ~angelical~"
+]
+],
+"tech": [
+[
+"engines",
+"mp motores"
+],
+[
+"power",
+"f energía"
+],
+[
+"flight",
+"m vuelo"
+],
+[
+"teletransporters",
+"mp teletransportadores"
+],
+[
+"levitators",
+"mp levitadores"
+],
+[
+"rays",
+"mp rayos"
+],
+[
+"lasers",
+"mp láseres"
+],
+[
+"weapons",
+"fp armas"
+],
+[
+"automaton",
+"mp autómatas"
+],
+[
+"robotic",
+"f robótica"
+]
+],
+"MerchantOrigin": [
+[
+"{Moto} is something {name} learned on the roads of {kingdom} , where the best tutors were traveling adventurers. Fascinated by {heroic_class}s specially, {name} would join them just to have a chance to learn their art. {Archetype}",
+"{Moto} es algo que {name} aprendió en los caminos de {kingdom:the}, donde los mejores maestros eran aventureros de paso. Con especial fascinación por el oficio de {heroic_class}, {name} se unía a ellos solo por tener ocasión de aprender su arte. {Archetype}"
+],
+[
+"{full_name} was an urchin raised by the streets. But {name} persevered through thick and thin. Finally, {name} made the first gold coin, and also made a quiet vow: never be the poorest person in the room again. {Archetype}",
+"{full_name} creció en las calles, sin más familia que ellas. Pero {name} perseveró contra viento y marea. Por fin, {name} ganó su primera moneda de oro e hizo también un voto callado: no volver a ser jamás la persona más pobre de la sala. {Archetype}"
+],
+[
+"If you would describe {full_name}, the first word would be 'astute'. {name} can smell watered wine and filled purses, and will find an angle to use it. But you may also notice {name} {Quirk}. {Archetype}",
+"Si hubiera que describir a {full_name}, la primera palabra sería «astucia». {name} huele el vino aguado y las bolsas llenas, y siempre encuentra el modo de aprovecharlo. Pero quizá notes también que {name} {Quirk}. {Archetype}"
+]
+],
+"NobleOrigin": [
+[
+"A proud and noble {heroic_class}, {name} fights as one of the heirs of the House of {noble_house}.",
+"De estirpe noble y orgullosa y con la senda del {heroic_class} por oficio, {name} lucha en nombre de la casa de {noble_house}, a cuya herencia tiene derecho."
+],
+[
+"{full_name} of the House of {noble_house} was raised not to reign but to keep the borders. {Archetype}",
+"A {full_name}, de la casa de {noble_house}, no se le crio para reinar, sino para guardar las fronteras. {Archetype}"
+],
+[
+"{name} was a the last heir of the {ruler} of the {kingdom}. With so many siblings, {name} was just happy to {hobby} {Archetype}.}",
+"{name} ocupaba el último lugar en la línea sucesoria de {ruler:the} de {kingdom:the}. Con tantos hermanos por delante, a {name} le bastaba con {hobby}. {Archetype}"
+],
+[
+"A proud and noble {heroic_class}, {name} fights as one of the heirs of the House of {noble_house}. {Archetype}",
+"De estirpe noble y orgullosa y con la senda del {heroic_class} por oficio, {name} lucha en nombre de la casa de {noble_house}, a cuya herencia tiene derecho. {Archetype}"
+],
+[
+"Born to gold and brass, every night {full_name} would read Journals from Adventurers. The very favorite: {mentor} . Inspiration turned to obsession, and {name} run from home to become {hero}, the greatest {heroic_class} of all time. {name} dreams about filling a Journal with even greater adventures. {name} is full of confidence: Everything needed was learnt in the books!. {Archetype}",
+"Nacer entre oro y latón no le bastaba: cada noche {full_name} leía diarios de aventureros. Su predilecto: el de {mentor}. La inspiración se tornó obsesión, y {name} huyó de casa para convertirse en {hero}, la mayor leyenda de todos los tiempos en la senda del {heroic_class}. {name} sueña con llenar un diario de aventuras aún más grandes. A {name} le sobra confianza: ¡todo lo necesario lo aprendió en los libros! {Archetype}"
+]
+],
+"SoldierOrigin": [
+[
+"The first campaign taught {name} which way to hold a shield. The second taught {hero} what it was worth shielding. {Archetype}",
+"La primera campaña enseñó a {name} por qué lado se sujeta un escudo. La segunda enseñó a {hero} qué merecía la pena proteger con él. {Archetype}"
+],
+[
+"Barracks' life suited {name}. Early runs. Hot meals. Letters from home pinned above the bunk. The {kingdom} needed steady hands, and {name} had them. {Incident}",
+"La vida de cuartel le sentaba bien a {name}. Carreras al alba. Comidas calientes. Cartas de casa clavadas sobre el catre. {kingdom:the} necesitaba manos firmes, y {name} las tenía. {Incident}"
+],
+[
+"Tracks threaded the outskirts of {hometown}, where {name} kept the night watch. It was a calm {season} night, starry but moonless, when {name} dozed. A wild {monster} slipped into town, and at the end of the night a child had died. Disgraced and discharged from duty, {name} seeks redemption as {hero}. {Archetype}",
+"Unas huellas cosían las afueras de {hometown}, donde {name} hacía la guardia de noche. Era una noche tranquila de {season}, estrellada pero sin luna, cuando a {name} le venció el sueño. Una bestia salvaje, {monster:a}, se coló en la villa, y al acabar la noche había muerto una criatura. Con la deshonra a cuestas y fuera del servicio, {name} busca la redención como {hero}. {Archetype}"
+],
+[
+"A banner, a bowl, a bedroll. That was enough. {name} learned to stand where told and to march when ordered. But ovedience comes at a cost. {Incident}",
+"Un estandarte, un cuenco, un petate. Con eso bastaba. {name} aprendió a plantarse donde le mandaban y a marchar cuando se lo ordenaban. Pero la obediencia tiene un precio. {Incident}"
+],
+[
+"The gates of {hometown} taught many things. {name} learned foreign words talking with travelers, and the excitement of catching rogues who keep to night time. Stories come about dangers on the roads. {name} decided {hometown} was safe enough, but help was needed out there... the help of {hero}! {Archetype}",
+"Las puertas de {hometown} enseñaron muchas cosas. {name} aprendió palabras extranjeras charlando con los viajeros, y la emoción de atrapar a los granujas que se amparan en la noche. Llegaban historias de peligros en los caminos. {name} decidió que {hometown} estaba a salvo, pero que ahí fuera hacía falta ayuda... ¡la ayuda de {hero}! {Archetype}"
+]
+],
+"Learner": [
+[
+"Though {name} holds onto what was learned from {Academia}, now {name} has pledged to defend {kingdom} from its enemies, one victory at a time.",
+"Aunque {name} conserva lo aprendido en {Academia:the}, ahora ha jurado defender {kingdom:the} de sus enemigos, victoria a victoria."
+],
+[
+"{name} joined the {Academia} to {AcademicGoal}. The tests were difficult, but {name} learned from every failure.",
+"{name} ingresó en {Academia:the} para {AcademicGoal}. Las pruebas fueron difíciles, pero {name} aprendió de cada fracaso."
+],
+[
+"{name} was always curious, but it was at the {Academia} that curiosity became purpose. Now, {name} seeks to use that knowledge for the good of all.",
+"{name} siempre tuvo curiosidad, pero fue en {Academia:the} donde esa curiosidad se volvió propósito. Ahora {name} busca usar ese saber por el bien de todos."
+],
+[
+"At the {Academia}, {name} found both rivals and mentors. Each challenge shaped {name} into {hero} they are today.",
+"En {Academia:the}, {name} halló tanto rivales como mentores. Cada desafío fue forjando a {name} hasta hacer de su persona {hero}, el nombre que hoy lleva."
+],
+[
+"Books and scrolls were the first companions of {name} at the {Academia}, but now the world itself is the greatest teacher.",
+"Los libros y pergaminos fueron la primera compañía de {name} en {Academia:the}, pero ahora el mundo mismo es su mayor maestro."
+],
+[
+"Though {name} once doubted their place among the expert heroes of {Academia}, a single invention using {technology} changed everything. Now, {name} is determined to prove this technology's worth.",
+"Aunque {name} dudó un día de su lugar entre los héroes expertos de {Academia:the}, un solo invento basado en {technology:the} lo cambió todo. Ahora {name} tiene el firme empeño de demostrar el valor de esa tecnología."
+]
+],
+"AcademicGoal": [
+[
+"find a way to protect the kingdom",
+"encontrar el modo de proteger el reino"
+],
+[
+"understand the hieroglyphs of an ancient civilization found in {hometown}",
+"comprender los jeroglíficos de una civilización antigua hallados en {hometown}"
+],
+[
+"find the Philosopher's Stone",
+"encontrar la piedra filosofal"
+],
+[
+"find a way out of the Warlock Pact",
+"encontrar una salida al pacto de brujo"
+],
+[
+"become more useful to the Pact's Patron",
+"ser de mayor utilidad al patrón del pacto"
+],
+[
+"uncover the lost myths of the First Faith",
+"desvelar los mitos perdidos de la Primera Fe"
+],
+[
+"write a catalogue with every magical plant in the wilds",
+"escribir un catálogo de todas las plantas mágicas de las tierras salvajes"
+],
+[
+"compose an epic that will be sung for centuries",
+"componer una epopeya que se cante durante siglos"
+],
+[
+"decode the secret ciphers of the Ancients",
+"descifrar las claves secretas de los Antiguos"
+],
+[
+"prove the existence of a legendary relic",
+"demostrar la existencia de una reliquia legendaria"
+],
+[
+"earn the respect of the famous professor {fantasy_full_name}",
+"ganarse el respeto de {fantasy_full_name}, eminencia de renombre"
+],
+[
+"find the the Vanished Library, and a specific tome it contains.",
+"encontrar la Biblioteca Desaparecida y cierto tomo que contiene"
+]
+],
+"Incident": [
+[
+"One moment changed everything. {name} had to choose: turn back or step forward and act on ideals. There was hesitation, but nothing could have stopped {hero}.",
+"Un instante lo cambió todo. {name} tuvo que elegir: dar la vuelta, o dar un paso al frente y obrar según sus ideales. Hubo un momento de duda, pero nada habría podido detener a {hero}."
+],
+[
+"One evening the waves brought a {heroic_class} in need. {name} helped the stranger recover. Guided by this admirable hero, {mentor}, the young {name} set out to become a {heroic_class} too. {Archetype}",
+"Una tarde, las olas trajeron a alguien en apuros que seguía la senda del {heroic_class}. {name} ayudó a aquella persona extraña a recobrarse. Con la guía de esa figura admirable, {mentor}, {name} partió en plena juventud para seguir también esa senda. {Archetype}"
+]
+],
+"fantasy_full_name": [
+[
+"{fantasy_name} Moriarty",
+null
+],
+[
+"{fantasy_name} Ambrose",
+null
+],
+[
+"{fantasy_name} Belladonna",
+null
+],
+[
+"{fantasy_name} Machina",
+null
+],
+[
+"{fantasy_name} Emberfall",
+null
+],
+[
+"{fantasy_name} Sternwolf",
+null
+],
+[
+"{fantasy_name} Clervaux",
+null
+],
+[
+"{fantasy_name} Pendragon",
+null
+],
+[
+"{fantasy_name} Mortesen",
+null
+]
+],
+"season": [
+[
+"Spring",
+"primavera"
+],
+[
+"Summer",
+"verano"
+],
+[
+"Autumn",
+"otoño"
+],
+[
+"Winter",
+"invierno"
+]
+],
+"inventor": [
+[
+"valiant explorer",
+"de espíritu explorador y valiente"
+],
+[
+"{adjective_clever} inventor",
+"mente {adjective_clever} de la invención"
+],
+[
+"{adjective_clever} investigator",
+"mente {adjective_clever} de la investigación"
+],
+[
+"{adjective_clever} professor",
+"mente {adjective_clever} de la cátedra"
+],
+[
+"{adjective_clever} Doctor",
+"mente {adjective_clever} de la medicina"
+]
+],
+"adjective_clever": [
+[
+"brilliant",
+"brillante"
+],
+[
+"clever",
+"ingeniosa"
+],
+[
+"magnificent",
+"magnífica"
+]
+],
+"hobby": [
+[
+"train under moonlight",
+"entrenar a la luz de la luna"
+],
+[
+"shoot and hunt",
+"tirar con arco y cazar"
+],
+[
+"read ancient tomes",
+"leer tomos antiguos"
+],
+[
+"read adventure books",
+"leer libros de aventuras"
+],
+[
+"relax",
+"descansar"
+],
+[
+"paint landscapes of battles",
+"pintar paisajes de batallas"
+],
+[
+"eavesdrop on tavern gossip",
+"escuchar a hurtadillas los chismes de la taberna"
+]
+],
+"kingdom": [
+[
+"Veloria",
+"Veloria"
+],
+[
+"Last {nation}",
+"~Último~ {nation}"
+],
+[
+"Sword {nation}",
+"{nation} de la Espada"
+],
+[
+"Shattered {nation}",
+"{nation} ~Quebrado~"
+],
+[
+"Old {nation}",
+"~Viejo~ {nation}"
+],
+[
+"{nation} League",
+"f Liga de {nation:the}"
+],
+[
+"United {nation}",
+"{nation} ~Unido~"
+],
+[
+"Free {nation}",
+"{nation} ~Libre~"
+],
+[
+"Supreme {nation}",
+"{nation} ~Supremo~"
+],
+[
+"Glorious {nation}",
+"{nation} ~Glorioso~"
+],
+[
+"High {nation}",
+"~Alto~ {nation}"
+],
+[
+"Sun {nation}",
+"{nation} del Sol"
+],
+[
+"Hallowed {nation}",
+"{nation} ~Santificado~"
+],
+[
+"Hollow {nation}",
+"{nation} ~Hueco~"
+],
+[
+"Light {nation}",
+"{nation} de la Luz"
+],
+[
+"Green {nation}",
+"{nation} ~Verde~"
+],
+[
+"Greenwood {nation}",
+"{nation} del Bosque Verde"
+],
+[
+"Marble {nation}",
+"{nation} de Mármol"
+],
+[
+"Autumn {nation}",
+"{nation} del Otoño"
+],
+[
+"Winter {nation}",
+"{nation} del Invierno"
+],
+[
+"Moon {nation}",
+"{nation} de la Luna"
+],
+[
+"Silver {nation}",
+"{nation} de Plata"
+],
+[
+"{metal} {nation}",
+"{nation} de {metal}"
+],
+[
+"Great {nation}",
+"~Gran~ {nation}"
+],
+[
+"Ancient {nation}",
+"~Antiguo~ {nation}"
+],
+[
+"Stone {nation}",
+"{nation} de Piedra"
+],
+[
+"Deep {nation}",
+"{nation} ~Profundo~"
+],
+[
+"Forge {nation}",
+"{nation} de la Forja"
+],
+[
+"Wild {nation}",
+"{nation} ~Salvaje~"
+],
+[
+"Border {nation}",
+"{nation} de la Marca"
+]
+],
+"nation": [
+[
+"Coast",
+"f Costa"
+],
+[
+"Island",
+"f Isla"
+],
+[
+"Isles",
+"fp Islas"
+],
+[
+"Civilizations",
+"fp Civilizaciones"
+],
+[
+"Civilization",
+"f Civilización"
+],
+[
+"Nation",
+"f Nación"
+],
+[
+"Kingdoms",
+"mp Reinos"
+],
+[
+"Crown",
+"f Corona"
+],
+[
+"Prefecture",
+"f Prefectura"
+],
+[
+"Clan",
+"m Clan"
+],
+[
+"Clans",
+"mp Clanes"
+],
+[
+"Horde",
+"f Horda"
+],
+[
+"Imperium",
+"m Imperio"
+],
+[
+"Realm",
+"m Reino"
+],
+[
+"Citadel",
+"f Ciudadela"
+],
+[
+"Federation",
+"f Federación"
+],
+[
+"Confederation",
+"f Confederación"
+],
+[
+"Tribe",
+"f Tribu"
+],
+[
+"Tribes",
+"fp Tribus"
+],
+[
+"Monarchy",
+"f Monarquía"
+],
+[
+"Khan",
+"m Kanato"
+],
+[
+"Kingdom",
+"m Reino"
+],
+[
+"Principality",
+"m Principado"
+],
+[
+"Principate",
+"m Principado"
+],
+[
+"Empire",
+"m Imperio"
+],
+[
+"Republic",
+"f República"
+],
+[
+"Protectorate",
+"m Protectorado"
+],
+[
+"Commune",
+"f Comuna"
+],
+[
+"Confederacy",
+"f Confederación"
+],
+[
+"State",
+"m Estado"
+],
+[
+"Dominion",
+"m Dominio"
+],
+[
+"Province",
+"f Provincia"
+],
+[
+"Lands",
+"fp Tierras"
+],
+[
+"Throne",
+"m Trono"
+],
+[
+"Spire",
+"f Aguja"
+],
+[
+"Woods",
+"mp Bosques"
+],
+[
+"City",
+"f Ciudad"
+],
+[
+"Tower",
+"f Torre"
+],
+[
+"Court",
+"f Corte"
+],
+[
+"Holds",
+"fp Fortalezas"
+],
+[
+"Magocracy",
+"f Magocracia"
+],
+[
+"Free Polis",
+"f Polis Libre"
+],
+[
+"Koinon",
+"m Koinón"
+],
+[
+"Decapolis",
+"f Decápolis"
+],
+[
+"Octopolis",
+"f Octópolis"
+],
+[
+"Tripolis",
+"f Trípolis"
+],
+[
+"Hexapolis",
+"f Hexápolis"
+],
+[
+"Free Cities",
+"fp Ciudades Libres"
+],
+[
+"Free City",
+"f Ciudad Libre"
+],
+[
+"League of Cities",
+"f Liga de Ciudades"
+],
+[
+"League",
+"f Liga"
+],
+[
+"Symmachia",
+"f Simaquia"
+],
+[
+"Community",
+"f Comunidad"
+]
+],
+"ruler": [
+[
+"Ruler",
+"m soberano"
+],
+[
+"Emperor",
+"m emperador"
+],
+[
+"King",
+"m rey"
+],
+[
+"Queen",
+"f reina"
+],
+[
+"Regent",
+"m regente"
+],
+[
+"Oldfather",
+"m Viejo Padre"
+],
+[
+"Oldmother",
+"f Vieja Madre"
+],
+[
+"Oldparent",
+"m Viejo Progenitor"
+],
+[
+"Keystone",
+"f Piedra Angular"
+],
+[
+"Kingstone Bearer",
+"m Portador de la Piedra Real"
+],
+[
+"Kingpin",
+"m gran jefe"
+],
+[
+"Queenpin",
+"f gran jefa"
+],
+[
+"Duchess",
+"f duquesa"
+],
+[
+"Viscount",
+"m vizconde"
+],
+[
+"High Arcanist",
+"m Alto Arcanista"
+]
+],
+"cosmic_threat": [
+[
+"Outer Hunger",
+"f Hambre Exterior"
+],
+[
+"Hollow Deep",
+"m Abismo Hueco"
+],
+[
+"Omnipresent Shadow",
+"f Sombra Omnipresente"
+],
+[
+"Unmaking",
+"f Aniquilación"
+],
+[
+"Night Below",
+"f Noche Inferior"
+],
+[
+"Chaos",
+"m Caos"
+],
+[
+"Void",
+"m Vacío"
+],
+[
+"Shadow",
+"f Sombra"
+],
+[
+"All Knowing Eye",
+"m Ojo que Todo lo Sabe"
+],
+[
+"Seventh Hell",
+"m Séptimo Infierno"
+],
+[
+"Nameless Hunger",
+"f Hambre sin Nombre"
+],
+[
+"Waiting One",
+"m Ser que Aguarda"
+],
+[
+"Echo Behind the Veil",
+"m Eco tras el Velo"
+],
+[
+"Flame That Consumes",
+"f Llama que Consume"
+]
+],
+"summoning": [
+[
+"a circle of chalk",
+"un círculo de tiza"
+],
+[
+"a cursed prayer",
+"una plegaria maldita"
+],
+[
+"a primal profound cry",
+"un grito hondo y primigenio"
+],
+[
+"a blood sacrifice",
+"un sacrificio de sangre"
+],
+[
+"a cut that dropped blood",
+"un corte que goteaba sangre"
+],
+[
+"an animal sacrifice",
+"un sacrificio animal"
+],
+[
+"a dark altar",
+"un altar oscuro"
+],
+[
+"a solemn promise",
+"una promesa solemne"
+],
+[
+"a cried vow",
+"un voto a gritos"
+]
+],
+"Moto": [
+[
+"'Measure twice, cut once, charge first'",
+"«Mide dos veces, corta una y cobra primero»"
+],
+[
+"'Never trust an elf. Never trust a human. Never trust an orc. And whatever you do: never ever trust a dwarf!'",
+"«Nunca te fíes de un elfo. Nunca te fíes de un humano. Nunca te fíes de un orco. Y hagas lo que hagas: ¡jamás de los jamases te fíes de un enano!»"
+],
+[
+"'Expect the worst, but do your best.'",
+"«Espera lo peor, pero da lo mejor de ti»"
+],
+[
+"`People lie, coins do not.´",
+"«La gente miente, las monedas no»"
+],
+[
+"\"The only tool sharper than a blade is a clever mind\"",
+"«La única herramienta más afilada que una hoja es una mente ingeniosa»"
+],
+[
+"\"No risk, no fun.\"",
+"«Sin riesgo no hay diversión»"
+],
+[
+"\"If it was worth doing, it’s worth fixing.\"",
+"«Si valió la pena hacerlo, vale la pena arreglarlo»"
+],
+[
+"\"Art is a lie that makes us realize truth.\"",
+"«El arte es una mentira que nos hace comprender la verdad»"
+],
+[
+"\"For every complex problem there is an answer that is clear, simple, and wrong.\"",
+"«Para todo problema complejo hay una respuesta clara, sencilla y equivocada»"
+],
+[
+"\"To improve is to change, so to be perfect is to have changed often.\"",
+"«Mejorar es cambiar; así que ser perfecto es haber cambiado a menudo»"
+],
+[
+"\"Logic will get you from A to B. Imagination will take you everywhere.\"",
+"«La lógica te llevará de un punto a otro. La imaginación te llevará a cualquier parte»"
+],
+[
+"\"Don't talk unless you can improve on the silence.\"",
+"«No hables si no puedes mejorar el silencio»"
+],
+[
+"\"Never let your morals prevent you from doing the right thing.\"",
+"«Nunca dejes que tu moral te impida hacer lo correcto»"
+],
+[
+"\"Normal is an illusion. What is normal for the spider is chaos for the fly.\"",
+"«Lo normal es una ilusión. Lo que es normal para la araña es el caos para la mosca»"
+],
+[
+"\"When the sun comes up, I have morals again.\"",
+"«Cuando sale el sol, vuelvo a tener moral»"
+],
+[
+"\"Looking for the good on our mates we find it on our own.\"",
+"«Buscando lo bueno en nuestros compañeros, lo encontramos en nosotros»"
+],
+[
+"\"Men and books share their enemies: Fire, water, time, and their own contents.\"",
+"«Los hombres y los libros comparten enemigos: el fuego, el agua, el tiempo y su propio contenido»"
+],
+[
+"\"Different in life, all men are equal on death.\"",
+"«Distintos en la vida, todos los hombres son iguales en la muerte»"
+],
+[
+"\"In nature, there are neither rewards nor punishments, only consequences.\"",
+"«En la naturaleza no hay premios ni castigos, solo consecuencias»"
+],
+[
+"\"The snow goose need not bathe to make itself white. Neither need you do anything but be yourself.\"",
+"«El ganso de las nieves no necesita bañarse para ser blanco. Tampoco tú necesitas hacer nada más que ser tú»"
+],
+[
+"\"True independence and freedom can only exist in doing what’s right.\"",
+"«La verdadera independencia y la libertad solo existen en hacer lo correcto»"
+],
+[
+"\"Law is order, and good law is good order.\"",
+"«La ley es orden, y la buena ley es buen orden»"
+],
+[
+"\"If the world feels cold, set it on fire.\"",
+"«Si sientes que el mundo está frío, préndele fuego»"
+],
+[
+"\"The question isn’t who is going to let me; it’s who is going to stop me.\"",
+"«La pregunta no es quién me va a dejar, sino quién me va a detener»"
+],
+[
+"\"Freedom is never given, it is won. \"",
+"«La libertad nunca se regala, se conquista»"
+],
+[
+"\"The more laws, the less justice.\"",
+"«Cuantas más leyes, menos justicia»"
+],
+[
+"\"Bad laws were made to be broken.\"",
+"«Las malas leyes se hicieron para quebrantarlas»"
+],
+[
+"\"The world is divided into people who think they are right.\"",
+"«El mundo se divide entre quienes creen tener razón»"
+],
+[
+"\"If you’re good at something, never do it for free.\"",
+"«Si se te da bien algo, nunca lo hagas gratis»"
+],
+[
+"\"It’s kind of fun to do the impossible.\"",
+"«Tiene su gracia hacer lo imposible»"
+],
+[
+"\"If you can’t be a good example, then you’ll just have to serve as a horrible warning.\"",
+"«Si no puedes ser un buen ejemplo, tendrás que servir de terrible advertencia»"
+],
+[
+"\"Never interrupt an enemy making a mistake.\"",
+"«Nunca interrumpas a un enemigo mientras comete un error»"
+],
+[
+"\"A long dispute means that both parties are wrong.\"",
+"«Una disputa larga significa que ambas partes se equivocan»"
+],
+[
+"\"It’s not what happens to you, but how you react to it that matters.\"",
+"«No importa lo que te sucede, sino cómo respondes a ello»"
+],
+[
+"\"No one saves us but ourselves. No one can, and no one may.\"",
+"«Nadie nos salva salvo nosotros mismos. Nadie puede y nadie debe»"
+],
+[
+"\"It is easier to receive forgiveness than permission.\"",
+"«Es más fácil recibir perdón que permiso»"
+],
+[
+"\"Of a small spark a great fire.\"",
+"«De una pequeña chispa, un gran fuego»"
+],
+[
+"\"Talent hits a target no one else can hit. Genius hits a target no one else can see.\"",
+"«El talento acierta en un blanco que nadie más alcanza. El genio acierta en un blanco que nadie más ve»"
+],
+[
+"\"The night hides a world, but reveals a universe.\"",
+"«La noche oculta un mundo, pero revela un universo»"
+],
+[
+"\"Be honest. Be kind. Be honorable. Work hard. And always be awesome.\"",
+"«Sé honesto. Sé amable. Sé honorable. Trabaja duro. Y sé siempre asombroso»"
+],
+[
+"\"The person who masters himself through self-control and discipline is ultimately undefeatable.\"",
+"«Quien se domina a sí mismo con templanza y disciplina es, al fin, invencible»"
+],
+[
+"\"What you see depends on where you stand.\"",
+"«Lo que ves depende de dónde estés»"
+]
+],
+"mentor": [
+[
+"Master Hunter",
+"el Maestro Cazador"
+],
+[
+"Grove's Archdruid",
+"la voz mayor de los druidas de la Arboleda"
+],
+[
+"Weary Adventurer",
+"una leyenda cansada de mil aventuras"
+],
+[
+"Master Shenzo",
+"el Maestro Shenzo"
+],
+[
+"Sora the Still",
+"Sora, de paso inmóvil"
+],
+[
+"Iri of the Quiet Step",
+"Iri, la del Paso Callado"
+],
+[
+"Jin, the Tao Walker",
+"Jin, Caminante del Tao"
+],
+[
+"Jera, the Fire {heroic_class}",
+"Jera, {heroic_class} del Fuego"
+],
+[
+"Roco, the Winter {heroic_class}",
+"Roco, {heroic_class} del Invierno"
+],
+[
+"Meral, the Great {heroic_class}",
+"Meral, {heroic_class} de gran renombre"
+],
+[
+"Murok, the Sun {heroic_class}",
+"Murok, {heroic_class} del Sol"
+],
+[
+"Lores, the Moon {heroic_class}",
+"Lores, {heroic_class} de la Luna"
+]
+],
+"artisan_job": [
+[
+"artisan",
+"artesano"
+],
+[
+"jeweler",
+"joyero"
+],
+[
+"tailor",
+"sastre"
+],
+[
+"alchemist",
+"alquimista"
+],
+[
+"blacksmith",
+"herrero"
+],
+[
+"runesmith",
+"herrero de runas"
+],
+[
+"glassblower",
+"soplador de vidrio"
+],
+[
+"wandwright",
+"tallador de varitas"
+]
+],
+"Quirk": [
+[
+"keeps a hand on the cup and a back to the wall",
+"tiene una mano en la copa y la espalda contra la pared"
+],
+[
+"knots a small charm into every strap before setting out",
+"anuda un pequeño amuleto en cada correa antes de partir"
+],
+[
+"counts old scars like beads before sleep",
+"cuenta viejas cicatrices como cuentas de un rosario antes de dormir"
+],
+[
+"tests the weight of a stone before any bargain",
+"sopesa una piedra antes de cualquier trato"
+],
+[
+"refuses to drink until the fire takes",
+"se niega a beber hasta que prende el fuego"
+],
+[
+"tests the wind on the back of a glove",
+"tantea el viento con el dorso del guante"
+],
+[
+"touches the earth before decisions",
+"toca la tierra antes de decidir"
+],
+[
+"counts arrow fletchings when thinking",
+"cuenta las plumas de las flechas cuando piensa"
+],
+[
+"evaluates every bargain against the worst case scenario",
+"compara cada trato con el peor de los casos"
+],
+[
+"before handshakes, {hero} checks for calluses",
+"busca callos en la otra mano antes de estrecharla"
+],
+[
+"counts lines in a circle before speaking",
+"cuenta las líneas de un círculo antes de hablar"
+],
+[
+"won’t open a door without learning who locked it",
+"evita abrir una puerta sin averiguar quién la cerró"
+],
+[
+"recites the oath backward when afraid",
+"recita el juramento al revés cuando siente miedo"
+],
+[
+"names every wind they meet",
+"pone nombre a cada viento que encuentra"
+],
+[
+"taps arrow fletchings when thinking",
+"tamborilea sobre las plumas de las flechas cuando piensa"
+],
+[
+"tunes three times; plays once",
+"afina tres veces y toca una"
+],
+[
+"drinks water before answering",
+"bebe agua antes de responder"
+],
+[
+"ties bracers left-first, always",
+"se ata los brazales empezando por el izquierdo"
+],
+[
+"hums the note that steadies the surge",
+"tararea la nota que apacigua la oleada"
+],
+[
+"breaks bread before bargaining",
+"parte el pan antes de regatear"
+],
+[
+"traces a blessing in spilled salt",
+"traza una bendición en la sal derramada"
+],
+[
+"tests the weight of a thing before trusting it",
+"sopesa las cosas antes de fiarse de ellas"
+],
+[
+"keeps lists on scraps of paper",
+"hace listas en trozos de papel"
+],
+[
+"counts steps in prime numbers",
+"cuenta los pasos en números primos"
+],
+[
+"never sits with back to a door",
+"evita sentarse de espaldas a una puerta"
+],
+[
+"refuses to eat with silver cutlery",
+"se niega a comer con cubiertos de plata"
+],
+[
+"keeps a feather from a bird that never was",
+"guarda la pluma de un ave que nunca existió"
+]
+],
+"villain": [
+[
+"Evil King",
+"m Rey Malvado"
+],
+[
+"Evil Queen",
+"f Reina Malvada"
+],
+[
+"Evil Regent",
+"m Regente Malvado"
+],
+[
+"Necromancer",
+"m Nigromante"
+],
+[
+"Inquisitor",
+"m Inquisidor"
+],
+[
+"Governor",
+"m Gobernador"
+],
+[
+"Sheriff",
+"m Alguacil"
+],
+[
+"Stranger",
+"m Extraño"
+]
+],
+"book": [
+[
+"Manuscript",
+"m Manuscrito"
+],
+[
+"Tome",
+"m Tomo"
+],
+[
+"Codex",
+"m Códice"
+],
+[
+"Parchment Roll",
+"m Rollo de Pergamino"
+],
+[
+"Scroll",
+"m Pergamino"
+],
+[
+"Ledger",
+"m Libro Mayor"
+],
+[
+"'Parchment'",
+"m Pergamino"
+],
+[
+"'Papyrus'",
+"m Papiro"
+],
+[
+"'Roll'",
+"m Rollo"
+],
+[
+"'Compendium'",
+"m Compendio"
+],
+[
+"Journal",
+"m Diario"
+],
+[
+"Saga Scroll",
+"m Pergamino de las Sagas"
+],
+[
+"BestialChronicle",
+"f Crónica Bestial"
+],
+[
+"War Chant",
+"m Canto de Guerra"
+],
+[
+"Songbook",
+"m Cancionero"
+],
+[
+"Balladry",
+"m Romancero"
+],
+[
+"Anthology",
+"f Antología"
+],
+[
+"Theatric Script",
+"m Libreto Teatral"
+],
+[
+"Playfolio",
+"m Cuaderno de Comedias"
+],
+[
+"Breviary",
+"m Breviario"
+],
+[
+"Psalter",
+"m Salterio"
+],
+[
+"Catechism",
+"m Catecismo"
+],
+[
+"Hagiography",
+"f Hagiografía"
+],
+[
+"Liturgical",
+"m Libro Litúrgico"
+],
+[
+"Prayer Book",
+"m Devocionario"
+],
+[
+"Herbarium",
+"m Herbario"
+],
+[
+"Herbal",
+"m Libro de Hierbas"
+],
+[
+"Almanac of Seasons",
+"m Almanaque de las Estaciones"
+],
+[
+"Bestiary",
+"m Bestiario"
+],
+[
+"Rites",
+"m Libro de los Ritos"
+],
+[
+"Fencing Manual",
+"m Manual de Esgrima"
+],
+[
+"Drillbook",
+"m Manual de Instrucción"
+],
+[
+"Treatise on Military Tactics",
+"m Tratado de Táctica Militar"
+],
+[
+"Treatise on Battle Strategy",
+"m Tratado de Estrategia de Batalla"
+],
+[
+"Field Manual",
+"m Manual de Campaña"
+],
+[
+"Sutra",
+"m Sutra"
+],
+[
+"Meditations",
+"fp Meditaciones"
+],
+[
+"Martial Forms",
+"fp Formas Marciales"
+],
+[
+"Katas",
+"mp Katas"
+],
+[
+"Knightly Code",
+"m Código de Caballería"
+],
+[
+"Bushido",
+"m Bushidō"
+],
+[
+"Meditations of a Philosopher",
+"fp Meditaciones de un Filósofo"
+],
+[
+"Political Manifesto",
+"m Manifiesto Político"
+],
+[
+"Oathbook",
+"m Libro de los Juramentos"
+],
+[
+"Rule of the Order",
+"f Regla de la Orden"
+],
+[
+"Hymnal of War",
+"m Himnario de Guerra"
+],
+[
+"Track Ledger",
+"m Registro de Rastros"
+],
+[
+"Wayfinder’s Log",
+"m Cuaderno del Guía"
+],
+[
+"Atlas",
+"m Atlas"
+],
+[
+"Trail Almanac",
+"m Almanaque de los Senderos"
+],
+[
+"Bestiary of the Marches",
+"m Bestiario de las Marcas"
+],
+[
+"Atlas of the Wild",
+"m Atlas de las Tierras Salvajes"
+],
+[
+"Atlas of the Feywild",
+"m Atlas de los Parajes Feéricos"
+],
+[
+"Diary of Secrets",
+"m Diario de los Secretos"
+],
+[
+"Secrets' Diary",
+"m Diario de los Secretos"
+],
+[
+"Thieves’ Ledger",
+"m Libro de Cuentas de los Ladrones"
+],
+[
+"Ciphers and Locks",
+"m Tratado de Cifras y Cerrojos"
+],
+[
+"Fencer’s Notebook",
+"m Cuaderno del Esgrimista"
+],
+[
+"Bloodline Chronicle",
+"f Crónica del Linaje"
+],
+[
+"Bloodlines Compendium",
+"m Compendio de los Linajes"
+],
+[
+"Draconic Primer",
+"f Cartilla Dracónica"
+],
+[
+"Wild Notes",
+"fp Notas Salvajes"
+],
+[
+"Palimpsest",
+"m Palimpsesto"
+],
+[
+"Necronomicon",
+"m Necronomicón"
+],
+[
+"Grimoire",
+"m Grimorio"
+],
+[
+"Ars Goetia",
+"m Ars Goetia"
+],
+[
+"Hellish Law",
+"f Ley del Averno"
+],
+[
+"Diabolical Law",
+"f Ley Diabólica"
+],
+[
+"Fiendish Law",
+"f Ley de los Demonios"
+],
+[
+"Infernal Law",
+"f Ley Infernal"
+],
+[
+"Infernal Lexicon",
+"m Léxico Infernal"
+],
+[
+"Demonology",
+"f Demonología"
+],
+[
+"Witchcraft",
+"m Libro de Brujería"
+],
+[
+"Dark Arts",
+"m Libro de las Artes Oscuras"
+],
+[
+"Lemegeton",
+"m Lemegeton"
+],
+[
+"Steganographia",
+"f Steganographia"
+],
+[
+"Binding",
+"m Libro de las Ataduras"
+],
+[
+"Minor Key of Asmodeus",
+"f Clavícula Menor de Asmodeo"
+],
+[
+"Ars Theurgia",
+"m Ars Theurgia"
+],
+[
+"Ars Paulina",
+"m Ars Paulina"
+],
+[
+"Ars Armadel",
+"m Ars Armadel"
+],
+[
+"Ars Notoria",
+"m Ars Notoria"
+],
+[
+"Angeology",
+"f Angelología"
+],
+[
+"Angelology",
+"f Angelología"
+],
+[
+"Theurgy",
+"f Teúrgia"
+],
+[
+"Occult Arts",
+"m Libro de las Artes Ocultas"
+],
+[
+"Monarchia Daemonum",
+"f Monarchia Daemonum"
+],
+[
+"Heptameron",
+"m Heptamerón"
+],
+[
+"Spellbook",
+"m Libro de Conjuros"
+],
+[
+"Arcane Codex",
+"m Códice Arcano"
+],
+[
+"Arcanum Formulae",
+"m Formulario del Arcano"
+],
+[
+"Sigil Compendium",
+"m Compendio de Sigilos"
+],
+[
+"Arcanum Codex",
+"m Códice del Arcano"
+],
+[
+"Homiliary",
+"m Homiliario"
+],
+[
+"Book of Prayers",
+"m Libro de Plegarias"
+],
+[
+"Campaign Journal",
+"m Diario de Campaña"
+],
+[
+"Order of Battle",
+"m Orden de Batalla"
+],
+[
+"Logbook",
+"m Cuaderno de Bitácora"
+],
+[
+"Book Lodge",
+"m Libro de a Bordo"
+],
+[
+"Captain’s Log",
+"m Diario del Capitán"
+],
+[
+"Account Book",
+"m Libro de Cuentas"
+],
+[
+"Trade Routes Gazetteer",
+"m Nomenclátor de las Rutas Comerciales"
+],
+[
+"Statute Codex",
+"m Código de los Estatutos"
+],
+[
+"Manifesto",
+"m Manifiesto"
+],
+[
+"Fable",
+"f Fábula"
+],
+[
+"{metal} Damascron",
+"m Damascrón de {metal}"
+],
+[
+"Stone Grudges",
+"m Libro de los Agravios de Piedra"
+],
+[
+"Cookbook",
+"m Recetario"
+],
+[
+"Tinker’s Notebook",
+"m Cuaderno del Inventor"
+],
+[
+"War Tablets",
+"fp Tablillas de Guerra"
+],
+[
+"Runerecord",
+"m Registro de Runas"
+],
+[
+"Homilies",
+"fp Homilías"
+],
+[
+"Dark Biblion",
+"m Biblion Oscuro"
+],
+[
+"Byblos",
+"m Byblos"
+],
+[
+"Biblion",
+"m Biblion"
+]
+],
+"noble_house": [
+[
+"Galatil",
+null
+],
+[
+"Vaelor",
+null
+],
+[
+"Celetar",
+null
+],
+[
+"Thalorien",
+null
+],
+[
+"Elarindor",
+null
+],
+[
+"Mythalas",
+null
+],
+[
+"Vaerilion",
+null
+],
+[
+"Calenmir",
+null
+],
+[
+"Silmaran",
+null
+],
+[
+"Ilthariel",
+null
+],
+[
+"Oloraneth",
+null
+],
+[
+"Nimrothae",
+null
+],
+[
+"Aeliryel",
+null
+],
+[
+"Crownguard",
+null
+],
+[
+"Highfield",
+null
+],
+[
+"Stoneward",
+null
+],
+[
+"Brightmere",
+null
+]
+],
+"prophet": [
+[
+"Fate Weaver",
+"f Tejedora del Destino"
+],
+[
+"Foreseer",
+"m Augur"
+],
+[
+"Visionary",
+"m Visionario"
+],
+[
+"Wandering Seer",
+"m Vidente Errante"
+],
+[
+"Oracle",
+"m Oráculo"
+],
+[
+"Oracle of Dawn",
+"m Oráculo del Alba"
+],
+[
+"Elder Song",
+"f Voz del Canto Ancestral"
+],
+[
+"Tree Listener",
+"m Oidor de los Árboles"
+],
+[
+"Card Teller",
+"f Lectora de Cartas"
+],
+[
+"Weather Watcher",
+"m Vigía del Tiempo"
+],
+[
+"Court Augur",
+"m Augur de la Corte"
+],
+[
+"Star Reader",
+"m Lector de Estrellas"
+],
+[
+"Green Oracle",
+"m Oráculo Verde"
+],
+[
+"Tides Oracle",
+"m Oráculo de las Mareas"
+]
+],
+"Prophecy": [
+[
+"'One life broken will mend a thousand more'",
+"Una vida rota sanará mil más"
+],
+[
+"'The blade you carry will cut your fate in two'",
+"La hoja que empuñas partirá en dos tu destino"
+],
+[
+"When the elder sands turns to dust, the scales will fall, and break the pact. Beware the Magician, for lies hide in charm.",
+"Cuando las arenas ancestrales se hagan polvo, las escamas caerán y quebrarán el pacto. Guárdate del Mago, pues en el encanto se ocultan mentiras"
+],
+[
+"The city you forgot will need you most. One hour before dawn you shall find the orb. Find its secret and you may save your soul.",
+"La ciudad que olvidaste será la que más te necesite. Una hora antes del alba hallarás el orbe. Descubre su secreto y quizá salves tu alma"
+],
+[
+"The crown is cursed with sorrow for those who search the throne. One choice. A kingdom. A friend. Or peace. Choose wisely, for only one may remain.",
+"La corona está maldita con pesar para quienes buscan el trono. Una elección. Un reino. Una amistad. O la paz. Elige con sabiduría, pues solo una cosa puede quedar"
+],
+[
+"A wedding veil will hides a burial shroud. Wine will be tainted with blood. One house will fall. But peace will be no more.",
+"Un velo de boda ocultará una mortaja. El vino se manchará de sangre. Una casa caerá. Pero la paz dejará de existir"
+],
+[
+"Your house will stand if your pride falls. Walk a mile towards the setting sun. Your victory awaits after the fall.",
+"Tu casa seguirá en pie si cae tu orgullo. Camina una milla hacia el sol poniente. Tu victoria aguarda tras la caída"
+],
+[
+"Silver swords will cut when clocks don't tick no more, and blood will run in the moonlit hall.",
+"Las espadas de plata cortarán cuando los relojes ya no marquen las horas, y correrá la sangre en el salón bañado por la luna"
+],
+[
+"Guard the borders no longer. The true trespasser waits within. To save {kingdom}, the ranger and the stranger must become friends.",
+"No guardes más las fronteras. El verdadero intruso aguarda dentro. Para salvar a {kingdom:the}, quien explora y quien llega de fuera han de trabar amistad"
+],
+[
+"Bow to no banner that kneels to cruelty, even if it bears your father’s seal. Your choice will mark the twilight and the dawn.",
+"No te inclines ante estandarte que se arrodille ante la crueldad, aunque lleve el sello de tu padre. Tu elección marcará el ocaso y el alba"
+],
+[
+"Steal the key and free the jailer. Only then will the cells open.",
+"Roba la llave y libera al carcelero. Solo entonces se abrirán las celdas"
+],
+[
+"When the {season} sun sets twice upon the {kingdom}, the ancient relic will awaken.",
+"Cuando el sol de {season} se ponga dos veces sobre {kingdom:the}, la antigua reliquia despertará"
+],
+[
+"A door without hinges will open in the dark, and only {name} will know it for a path.",
+"Una puerta sin goznes se abrirá en la oscuridad, y solo {name} sabrá que es un camino"
+],
+[
+"Between the first bell and the last breath, mercy will cost more than gold.",
+"Entre la primera campanada y el último aliento, la clemencia costará más que el oro"
+],
+[
+"Three choices, one regret—choose the regret you can live with.",
+"Tres elecciones, un pesar: escoge el pesar con el que puedas vivir"
+],
+[
+"What you refuse today will rule you tomorrow, unless you break the circle now.",
+"Lo que hoy rechaces te gobernará mañana, a menos que rompas el círculo ahora"
+],
+[
+"The road will end at water; speak and the river will answer.",
+"El camino acabará en el agua; habla y el río responderá"
+],
+[
+"A crown will be offered twice; accept neither, or drown the land in sorrow.",
+"Se ofrecerá una corona dos veces; no aceptes ninguna, o ahogarás la tierra en pesar"
+],
+[
+"What you save will betray you, and what you spare will save you.",
+"Lo que salves te traicionará, y lo que perdones te salvará"
+],
+[
+"The wound in the world will open where no map admits a border.",
+"La herida del mundo se abrirá donde ningún mapa admite frontera"
+],
+[
+"Order will crack like ice; bind it, or be buried beneath it.",
+"El orden se resquebrajará como el hielo; átalo, o quedarás sepultado bajo él"
+],
+[
+"Write the law anew, or watch it be weapon and no shield.",
+"Escribe la ley de nuevo, o mira cómo se vuelve arma y no escudo"
+],
+[
+"Break the chain or wear it; there is no third path.",
+"Rompe la cadena o llévala; no hay tercera senda"
+],
+[
+"The unlocked gate is a lie; kick down the wall behind it.",
+"La puerta sin cerrojo es una mentira; derriba el muro que hay detrás"
+],
+[
+"Shield the stranger, and the road itself will rise to meet you.",
+"Ampara a quien no conoces, y el camino mismo se alzará a tu encuentro"
+],
+[
+"Give the light away; you cannot keep what must be shared.",
+"Regala la luz; no puedes guardar lo que ha de compartirse"
+],
+[
+"Spare no witness; fear is the quickest ship.",
+"No perdones a ningún testigo; el miedo es la nave más veloz"
+],
+[
+"A kindness now will cost you a kingdom later.",
+"Una bondad de hoy te costará un reino mañana"
+],
+[
+"Steel will fail where resolve does not; lay down the banner to win the war.",
+"El acero fallará donde no falla la entereza; abate el estandarte para ganar la guerra"
+],
+[
+"Swear the oath anew, or your light will blind your friends first.",
+"Renueva el juramento, o tu luz cegará primero a los tuyos"
+],
+[
+"At the border stones, choose the wolf or the watchfire.",
+"En los mojones de la frontera, elige el lobo o la hoguera de guardia"
+],
+[
+"Trust the locked door; what opens easily is the trap.",
+"Fíate de la puerta cerrada; la que se abre fácil es la trampa"
+],
+[
+"Your god will fall silent; listen to the quiet between prayers.",
+"Tu dios callará; escucha el silencio entre las plegarias"
+],
+[
+"In the thirteenth diagram, erase your own name.",
+"En el decimotercer diagrama, borra tu propio nombre"
+],
+[
+"Blood remembers—refuse and be forgotten, accept and be consumed.",
+"La sangre recuerda: niégate y te olvidarán, acepta y te consumirá"
+],
+[
+"A debt comes due; the hand that granted power will reach at midnight.",
+"Vence una deuda; la mano que otorgó el poder se tenderá a medianoche"
+],
+[
+"The last seed in the last ash will buy you one winter.",
+"La última semilla del último fresno te comprará un invierno"
+],
+[
+"When the drum stops, the earth will answer.",
+"Cuando el tambor calle, la tierra responderá"
+],
+[
+"Sing the song backward to recall the dead.",
+"Canta la canción al revés para llamar a los muertos"
+],
+[
+"When your breath counts ten thousand, lay down the blade.",
+"Cuando tu aliento cuente diez mil, depón la hoja"
+],
+[
+"Leaves will whisper your name, child of {noble_house}; follow the stag where moonlight fails.",
+"Las hojas susurrarán tu nombre, hija o hijo de {noble_house}; sigue al ciervo donde falla la luz de la luna"
+],
+[
+"When the {metal} bell tolls in the green court, take the path no bird will fly.",
+"Cuando la campana de {metal} doble en la corte verde, toma la senda que ningún ave sobrevolará"
+],
+[
+"Beneath the mountain, a vein of {metal} will sing a war-song only you can hear.",
+"Bajo la montaña, una veta de {metal} cantará una canción de guerra que solo tú oirás"
+],
+[
+"Seal the seventh gate, or let the deep remember your name in hunger.",
+"Sella la séptima puerta, o deja que el abismo recuerde tu nombre con hambre"
+],
+[
+"The small road hides the long war; carry bread, not steel.",
+"El camino pequeño oculta la guerra larga; lleva pan, no acero"
+],
+[
+"The clock with no hands will ring at dawn; be there with oil and fire.",
+"El reloj sin manecillas sonará al alba; acude con aceite y fuego"
+],
+[
+"Carve your name higher than the storm, and still the wind will test it.",
+"Talla tu nombre más alto que la tormenta, y aun así el viento lo pondrá a prueba"
+],
+[
+"Fire will not harm you, but its light will reveal you.",
+"El fuego no te hará daño, pero su luz te revelará"
+],
+[
+"A feather will blacken; choose mercy before dawn.",
+"Una pluma se ennegrecerá; elige la clemencia antes del alba"
+]
+],
+"monster": [
+[
+"sphynx",
+"f esfinge"
+],
+[
+"dragon",
+"m dragón"
+],
+[
+"hydra",
+"f hidra"
+],
+[
+"kraken",
+"m kraken"
+],
+[
+"leviathan",
+"m leviatán"
+],
+[
+"basilisk",
+"m basilisco"
+],
+[
+"chimera",
+"f quimera"
+],
+[
+"manticore",
+"f mantícora"
+],
+[
+"wyvern",
+"m guiverno"
+],
+[
+"phoenix",
+"m fénix"
+],
+[
+"lich",
+"m liche"
+],
+[
+"vampire lord",
+"m señor de los vampiros"
+],
+[
+"death knight",
+"m caballero de la muerte"
+],
+[
+"sphinx",
+"f esfinge"
+],
+[
+"gorgon",
+"f gorgona"
+],
+[
+"behemoth",
+"m behemot"
+],
+[
+"titan",
+"m titán"
+],
+[
+"colossus",
+"m coloso"
+],
+[
+"storm giant",
+"m gigante de la tormenta"
+],
+[
+"frost giant",
+"m gigante de la escarcha"
+],
+[
+"fire giant",
+"m gigante de fuego"
+],
+[
+"shadow fiend",
+"m demonio de las sombras"
+]
+],
+"metal": [
+[
+"steel",
+"acero"
+],
+[
+"silver",
+"plata"
+],
+[
+"iron",
+"hierro"
+],
+[
+"bronze",
+"bronce"
+],
+[
+"blackbronze",
+"bronce negro"
+],
+[
+"blacksteel",
+"acero negro"
+],
+[
+"red steel",
+"acero rojo"
+],
+[
+"red iron",
+"hierro rojo"
+],
+[
+"black iron",
+"hierro negro"
+],
+[
+"copper",
+"cobre"
+],
+[
+"oricum",
+"oricalco"
+],
+[
+"bloodsteel",
+"acero de sangre"
+],
+[
+"bloodiron",
+"hierro de sangre"
+],
+[
+"redsilver",
+"plata roja"
+],
+[
+"blacksilver",
+"plata negra"
+],
+[
+"blackgold",
+"oro negro"
+],
+[
+"quicksilver",
+"azogue"
+],
+[
+"slowsilver",
+"plata lenta"
+],
+[
+"firesilver",
+"plata de fuego"
+],
+[
+"firegold",
+"oro de fuego"
+],
+[
+"solsilver",
+"plata solar"
+],
+[
+"moonsilver",
+"plata lunar"
+],
+[
+"whitesilver",
+"plata blanca"
+],
+[
+"whitegold",
+"oro blanco"
+],
+[
+"greengold",
+"oro verde"
+],
+[
+"adamantine",
+"adamantina"
+],
+[
+"vibranite",
+"vibranita"
+],
+[
+"Auranium",
+"auranio"
+],
+[
+"Mithrilx",
+"mithril"
+],
+[
+"Mitril",
+"mithril"
+],
+[
+"Duranium",
+"duranio"
+],
+[
+"Crystal",
+"cristal"
+],
+[
+"Silex",
+"sílex"
+],
+[
+"Flint",
+"pedernal"
+],
+[
+"Silica",
+"sílice"
+],
+[
+"Stone",
+"piedra"
+],
+[
+"Quartz",
+"cuarzo"
+],
+[
+"Adamantine",
+"adamantina"
+],
+[
+"Platinum",
+"platino"
+],
+[
+"Amarantine",
+"amarantina"
+],
+[
+"Aetherentine",
+"eterentina"
+],
+[
+"Chromium",
+"cromo"
+],
+[
+"Chronium",
+"cronio"
+],
+[
+"Titanium",
+"titanio"
+]
+],
+"weapon": [
+[
+"sword",
+"f espada"
+],
+[
+"longsword",
+"f espada larga"
+],
+[
+"greataxe",
+"f gran hacha"
+],
+[
+"hammer",
+"m martillo"
+],
+[
+"crossblade",
+"f hoja en cruz"
+],
+[
+"dagger",
+"f daga"
+],
+[
+"axe",
+"f hacha"
+],
+[
+"spear",
+"f lanza"
+],
+[
+"mace",
+"f maza"
+],
+[
+"warhammer",
+"m martillo de guerra"
+],
+[
+"halberd",
+"f alabarda"
+],
+[
+"scimitar",
+"f cimitarra"
+],
+[
+"rapier",
+"m estoque"
+],
+[
+"shortsword",
+"f espada corta"
+],
+[
+"greatsword",
+"m espadón"
+],
+[
+"glaive",
+"f guja"
+],
+[
+"flail",
+"m mangual"
+],
+[
+"trident",
+"m tridente"
+],
+[
+"whip",
+"m látigo"
+],
+[
+"quarterstaff",
+"m bastón"
+],
+[
+"bo staff",
+"m bastón bo"
+],
+[
+"club",
+"m garrote"
+],
+[
+"morningstar",
+"m lucero del alba"
+],
+[
+"sling",
+"f honda"
+],
+[
+"bow",
+"m arco"
+],
+[
+"longbow",
+"m arco largo"
+],
+[
+"shortbow",
+"m arco corto"
+],
+[
+"crossbow",
+"f ballesta"
+],
+[
+"hand crossbow",
+"f ballesta de mano"
+],
+[
+"blowgun",
+"f cerbatana"
+],
+[
+"chakram",
+"m chakram"
+],
+[
+"sickle",
+"f hoz"
+],
+[
+"scythe",
+"f guadaña"
+],
+[
+"katana",
+"f katana"
+],
+[
+"naginata",
+"f naginata"
+],
+[
+"sai",
+"m sai"
+],
+[
+"shuriken",
+"m shuriken"
+],
+[
+"throwing knife",
+"m cuchillo arrojadizo"
+],
+[
+"throwing axe",
+"f hacha arrojadiza"
+],
+[
+"net",
+"f red"
+],
+[
+"spiked chain",
+"f cadena de púas"
+],
+[
+"lance",
+"f lanza de caballería"
+],
+[
+"pike",
+"f pica"
+],
+[
+"javelin",
+"f jabalina"
+],
+[
+"harpoon",
+"m arpón"
+],
+[
+"spiked gauntlet",
+"m guantelete de púas"
+],
+[
+"brass knuckles",
+"m puño de latón"
+],
+[
+"knuckle dusters",
+"m puño de hierro"
+],
+[
+"battleaxe",
+"f hacha de batalla"
+],
+[
+"handaxe",
+"f hacha de mano"
+],
+[
+"sabre",
+"m sable"
+],
+[
+"cutlass",
+"m alfanje"
+],
+[
+"falchion",
+"m bracamante"
+],
+[
+"estoc",
+"m verduguillo"
+],
+[
+"parrying dagger",
+"f daga de parada"
+],
+[
+"dirk",
+"f daga escocesa"
+],
+[
+"stiletto",
+"m estilete"
+],
+[
+"main gauche",
+"f daga de mano izquierda"
+],
+[
+"tanto",
+"m tantō"
+],
+[
+"wakizashi",
+"m wakizashi"
+],
+[
+"war pick",
+"m pico de guerra"
+],
+[
+"pickaxe",
+"f piqueta"
+],
+[
+"maul",
+"m mazo"
+],
+[
+"spiked club",
+"m garrote de púas"
+],
+[
+"blade",
+"f hoja"
+],
+[
+"crystal sword",
+"f espada de cristal"
+],
+[
+"jeweled dagger",
+"f daga enjoyada"
+],
+[
+"serrated blade",
+"f hoja dentada"
+],
+[
+"hooked sword",
+"f espada de gancho"
+],
+[
+"double-bladed sword",
+"f espada de doble hoja"
+],
+[
+"double-ended spear",
+"f lanza de dos puntas"
+],
+[
+"boomerang",
+"m bumerán"
+],
+[
+"staff-sling",
+"f honda de vara"
+],
+[
+"meteor hammer",
+"m martillo meteoro"
+],
+[
+"rope dart",
+"m dardo de cuerda"
+],
+[
+"iron fan",
+"m abanico de hierro"
+],
+[
+"war fan",
+"m abanico de guerra"
+],
+[
+"bladed fan",
+"m abanico de cuchillas"
+],
+[
+"swordbreaker",
+"f daga rompeespadas"
+],
+[
+"manriki-gusari",
+"m manriki-gusari"
+],
+[
+"kusarigama",
+"m kusarigama"
+],
+[
+"tetsubo",
+"m tetsubō"
+],
+[
+"kanabo",
+"m kanabō"
+],
+[
+"spiked shield",
+"m escudo de púas"
+],
+[
+"tower shield",
+"m escudo pavés"
+],
+[
+"buckler",
+"m broquel"
+],
+[
+"heater shield",
+"m escudo de blasón"
+],
+[
+"round shield",
+"m escudo redondo"
+],
+[
+"greatclub",
+"m gran garrote"
+],
+[
+"stone axe",
+"f hacha de piedra"
+],
+[
+"iron club",
+"m garrote de hierro"
+],
+[
+"shield",
+"m escudo"
+],
+[
+"boar spear",
+"f lanza jabalinera"
+],
+[
+"sap",
+"f cachiporra"
+],
+[
+"garrote",
+"m lazo de estrangular"
+],
+[
+"poisoned dagger",
+"f daga envenenada"
+],
+[
+"hidden blade",
+"f hoja oculta"
+],
+[
+"cane sword",
+"m bastón estoque"
+],
+[
+"wand",
+"f varita"
+],
+[
+"orb",
+"m orbe"
+],
+[
+"crystal staff",
+"m bastón de cristal"
+],
+[
+"arcane focus",
+"m canalizador arcano"
+],
+[
+"spellbook",
+"m libro de conjuros"
+],
+[
+"wand of fire",
+"f varita de fuego"
+],
+[
+"wand of ice",
+"f varita de hielo"
+],
+[
+"wand of lightning",
+"f varita de relámpagos"
+],
+[
+"wand of magic missiles",
+"f varita de proyectiles mágicos"
+],
+[
+"wand of polymorph",
+"f varita de polimorfar"
+],
+[
+"wand of illusions",
+"f varita de ilusiones"
+],
+[
+"wand of necromancy",
+"f varita de nigromancia"
+],
+[
+"wand of transmutation",
+"f varita de transmutación"
+],
+[
+"wand of abjuration",
+"f varita de abjuración"
+],
+[
+"wand of conjuration",
+"f varita de conjuración"
+],
+[
+"wand of divination",
+"f varita de adivinación"
+],
+[
+"wand of enchantment",
+"f varita de encantamiento"
+],
+[
+"wand of evocation",
+"f varita de evocación"
+],
+[
+"wand of summoning",
+"f varita de invocación"
+],
+[
+"wand of teleportation",
+"f varita de teletransporte"
+],
+[
+"wand of time",
+"f varita del tiempo"
+],
+[
+"wand of stars",
+"f varita de estrellas"
+],
+[
+"wand of the void",
+"f varita del vacío"
+],
+[
+"wand of the moon",
+"f varita de la luna"
+],
+[
+"wand of the sun",
+"f varita del sol"
+],
+[
+"wand of the storm",
+"f varita de la tormenta"
+],
+[
+"wand of the earth",
+"f varita de la tierra"
+],
+[
+"wand of the sea",
+"f varita del mar"
+],
+[
+"wand of the sky",
+"f varita del cielo"
+],
+[
+"wand of the mind",
+"f varita de la mente"
+],
+[
+"wand of the soul",
+"f varita del alma"
+],
+[
+"wand of the heart",
+"f varita del corazón"
+],
+[
+"wand of the spirit",
+"f varita del espíritu"
+],
+[
+"wand of the elements",
+"f varita de los elementos"
+],
+[
+"wand of the planes",
+"f varita de los planos"
+],
+[
+"wand of the gods",
+"f varita de los dioses"
+],
+[
+"wand of the ancients",
+"f varita de los antiguos"
+],
+[
+"wand of the fey",
+"f varita de los feéricos"
+],
+[
+"wand of the fiends",
+"f varita de los infernales"
+],
+[
+"wand of the dragons",
+"f varita de los dragones"
+],
+[
+"wand of the giants",
+"f varita de los gigantes"
+],
+[
+"wand of the titans",
+"f varita de los titanes"
+],
+[
+"wand of the stars",
+"f varita de las estrellas"
+],
+[
+"crystal orb",
+"m orbe de cristal"
+],
+[
+"arcane orb",
+"m orbe arcano"
+],
+[
+"focus crystal",
+"m cristal canalizador"
+],
+[
+"focus gem",
+"f gema canalizadora"
+],
+[
+"focus stone",
+"f piedra canalizadora"
+],
+[
+"focus rod",
+"f vara canalizadora"
+],
+[
+"focus staff",
+"m bastón canalizador"
+],
+[
+"focus wand",
+"f varita canalizadora"
+],
+[
+"focus ring",
+"m anillo canalizador"
+],
+[
+"focus amulet",
+"m amuleto canalizador"
+],
+[
+"focus pendant",
+"m colgante canalizador"
+],
+[
+"focus bracelet",
+"m brazalete canalizador"
+],
+[
+"focus circlet",
+"f diadema canalizadora"
+],
+[
+"focus crown",
+"f corona canalizadora"
+],
+[
+"focus scepter",
+"m cetro canalizador"
+],
+[
+"focus orb",
+"m orbe canalizador"
+]
+],
+"Academia": [
+[
+"{heroic_class} {academia}",
+"{academia} de {heroic_class:pl}"
+],
+[
+"{background} {academia}",
+"{academia} de {background:pl}"
+],
+[
+"Gladiator {academia}",
+"{academia} de Gladiadores"
+],
+[
+"Blood {academia}",
+"{academia} de la Sangre"
+],
+[
+"Barbaric {academia}",
+"{academia} ~Bárbaro~"
+],
+[
+"{academia} of Arts",
+"{academia} de las Artes"
+],
+[
+"{academia} Troupe",
+"f Compañía de {academia:the}"
+],
+[
+"Bardic {academia}",
+"{academia} de Trovadores"
+],
+[
+"Sacred {academia}",
+"{academia} ~Sagrado~"
+],
+[
+"Clerical {academia}",
+"{academia} ~Clerical~"
+],
+[
+"{academia} of Light and Darkness",
+"{academia} de la Luz y la Oscuridad"
+],
+[
+"{academia} of Good and Evil",
+"{academia} del Bien y del Mal"
+],
+[
+"Living {academia}",
+"{academia} ~Viviente~"
+],
+[
+"Druidic {academia}",
+"{academia} ~Druídico~"
+],
+[
+"Battle {academia}",
+"{academia} de la Batalla"
+],
+[
+"War {academia}",
+"{academia} de la Guerra"
+],
+[
+"Iron {academia}",
+"{academia} de Hierro"
+],
+[
+"Fight {academia}",
+"{academia} del Combate"
+],
+[
+"Shield {academia}",
+"{academia} del Escudo"
+],
+[
+"Monastic {academia}",
+"{academia} ~Monástico~"
+],
+[
+"Way {academia}",
+"{academia} de la Vía"
+],
+[
+"Martial {academia}",
+"{academia} ~Marcial~"
+],
+[
+"{academia} of Martial Arts",
+"{academia} de Artes Marciales"
+],
+[
+"Meditation {academia}",
+"{academia} de la Meditación"
+],
+[
+"Balance {academia}",
+"{academia} de la Balanza"
+],
+[
+"{academia} of Equilibrium",
+"{academia} del Equilibrio"
+],
+[
+"{academia} of Silence",
+"{academia} del Silencio"
+],
+[
+"Spiritual {academia}",
+"{academia} ~Espiritual~"
+],
+[
+"Guardian {academia}",
+"{academia} de Guardianes"
+],
+[
+"Knight {academia}",
+"{academia} de Caballería"
+],
+[
+"Chivalrous {academia}",
+"{academia} ~Caballeresco~"
+],
+[
+"Valiant {academia}",
+"{academia} ~Valeroso~"
+],
+[
+"Arthurian {academia}",
+"{academia} ~Artúrico~"
+],
+[
+"Defender {academia}",
+"{academia} de Defensores"
+],
+[
+"{academia} of the Righteous",
+"{academia} de los Justos"
+],
+[
+"{academia} of Champions",
+"{academia} de Campeones"
+],
+[
+"Hunter {academia}",
+"{academia} de Cazadores"
+],
+[
+"Tracker {academia}",
+"{academia} de Rastreadores"
+],
+[
+"Witcher {academia}",
+"{academia} de Cazadores de Monstruos"
+],
+[
+"Wildcraft {academia}",
+"{academia} de las Artes Salvajes"
+],
+[
+"Shadow {academia}",
+"{academia} de las Sombras"
+],
+[
+"Veil {academia}",
+"{academia} del Velo"
+],
+[
+"Assassin {academia}",
+"{academia} de Asesinos"
+],
+[
+"Thieves' {academia}",
+"{academia} de Ladrones"
+],
+[
+"{academia} of Extraordinary Skills",
+"{academia} de Talentos Extraordinarios"
+],
+[
+"Bloodline {academia}",
+"{academia} del Linaje"
+],
+[
+"Magic {academia}",
+"{academia} de la Magia"
+],
+[
+"Mystic {academia}",
+"{academia} ~Místico~"
+],
+[
+"Mystical {academia}",
+"{academia} de la Mística"
+],
+[
+"Sorcerous {academia}",
+"{academia} de la Hechicería"
+],
+[
+"{academia} of the Lineages",
+"{academia} de los Linajes"
+],
+[
+"{academia} of the Pacts",
+"{academia} de los Pactos"
+],
+[
+"{academia} of Fiend Law",
+"{academia} de la Ley Infernal"
+],
+[
+"{academia} of Obscurantism",
+"{academia} del Oscurantismo"
+],
+[
+"{academia} of Occult Arts",
+"{academia} de las Artes Ocultas"
+],
+[
+"Infernal {academia}",
+"{academia} ~Infernal~"
+],
+[
+"Obscurant {academia}",
+"{academia} ~Oscurantista~"
+],
+[
+"Occult {academia}",
+"{academia} ~Oculto~"
+],
+[
+"Lex Goatia {academia}",
+"{academia} de la Lex Goatia"
+],
+[
+"Jura Goatia {academia}",
+"{academia} de la Jura Goatia"
+],
+[
+"Lex Talionis {academia}",
+"{academia} de la Lex Talionis"
+],
+[
+"Lex Draconis {academia}",
+"{academia} de la Lex Draconis"
+],
+[
+"Eldritch {academia}",
+"{academia} ~Sobrenatural~"
+],
+[
+"{academia} Preternatural",
+"{academia} ~Preternatural~"
+],
+[
+"Arcane {academia}",
+"{academia} ~Arcano~"
+],
+[
+"Arcanum {academia}",
+"{academia} del Arcano"
+],
+[
+"{academia} of Magic",
+"{academia} de la Magia"
+],
+[
+"Spellcraft {academia}",
+"{academia} del Arte de los Conjuros"
+],
+[
+"Temple {academia}",
+"{academia} del Templo"
+],
+[
+"Workshop {academia}",
+"{academia} del Taller"
+],
+[
+"Masquerade {academia}",
+"{academia} de la Mascarada"
+],
+[
+"Black {academia}",
+"{academia} ~Negro~"
+],
+[
+"Underhand {academia}",
+"{academia} del Juego Sucio"
+],
+[
+"Night {academia}",
+"{academia} de la Noche"
+],
+[
+"Underground {academia}",
+"{academia} ~Clandestino~"
+],
+[
+"Theatrical {academia}",
+"{academia} ~Teatral~"
+],
+[
+"Stage {academia}",
+"{academia} de las Tablas"
+],
+[
+"Watchers {academia}",
+"{academia} de Vigilantes"
+],
+[
+"High {academia}",
+"~Alto~ {academia}"
+],
+[
+"Heraldic {academia}",
+"{academia} ~Heráldico~"
+],
+[
+"Scholar {academia}",
+"{academia} de Eruditos"
+],
+[
+"Naval {academia}",
+"{academia} ~Naval~"
+],
+[
+"Officer {academia}",
+"{academia} de Oficiales"
+],
+[
+"Army {academia}",
+"{academia} del Ejército"
+],
+[
+"Military {academia}",
+"{academia} ~Militar~"
+],
+[
+"Moonlit {academia}",
+"{academia} del Claro de Luna"
+],
+[
+"Silverleaf {academia}",
+"{academia} de la Hoja de Plata"
+],
+[
+"Whiteleaf {academia}",
+"{academia} de la Hoja Blanca"
+],
+[
+"Forge {academia}",
+"{academia} de la Forja"
+],
+[
+"Stone {academia}",
+"{academia} de Piedra"
+],
+[
+"Golden {academia}",
+"{academia} ~Dorado~"
+],
+[
+"Tinker {academia}",
+"{academia} de Inventores"
+],
+[
+"Clockwork {academia}",
+"{academia} de la Relojería"
+],
+[
+"Warren {academia}",
+"{academia} de la Madriguera"
+],
+[
+"Roaming {academia}",
+"{academia} ~Errante~"
+],
+[
+"Ash {academia}",
+"{academia} de la Ceniza"
+],
+[
+"Cinder {academia}",
+"{academia} del Rescoldo"
+],
+[
+"Wyrmguard {academia}",
+"{academia} de la Guardia de la Sierpe"
+],
+[
+"Drake {academia}",
+"{academia} del Draco"
+],
+[
+"Scalewing {academia}",
+"{academia} del Ala Escamosa"
+],
+[
+"Peak {academia}",
+"{academia} de la Cumbre"
+],
+[
+"Crag {academia}",
+"{academia} del Risco"
+],
+[
+"Sky {academia}",
+"{academia} del Cielo"
+],
+[
+"Seraphic {academia}",
+"{academia} ~Seráfico~"
+],
+[
+"Radiant {academia}",
+"{academia} ~Radiante~"
+],
+[
+"Halo {academia}",
+"{academia} del Halo"
+],
+[
+"Civic {academia}",
+"{academia} ~Cívico~"
+],
+[
+"Royal {academia}",
+"{academia} ~Real~"
+],
+[
+"Commons {academia}",
+"{academia} de los Comunes"
+],
+[
+"Community {academia}",
+"{academia} de la Comunidad"
+],
+[
+"Kingdom {academia}",
+"{academia} del Reino"
+],
+[
+"Nocturnal {academia}",
+"{academia} ~Nocturno~"
+],
+[
+"Sanguine {academia}",
+"{academia} ~Sanguíneo~"
+],
+[
+"Midnight {academia}",
+"{academia} de Medianoche"
+]
+],
+"academia": [
+[
+"Academia",
+"f Academia"
+],
+[
+"University",
+"f Universidad"
+],
+[
+"Lyceum",
+"m Liceo"
+],
+[
+"College",
+"m Colegio"
+],
+[
+"School",
+"f Escuela"
+],
+[
+"Academy",
+"f Academia"
+],
+[
+"Institute",
+"m Instituto"
+],
+[
+"Institution",
+"f Institución"
+],
+[
+"Union",
+"f Unión"
+],
+[
+"Hall",
+"m Salón"
+],
+[
+"Halls",
+"mp Salones"
+],
+[
+"Guild",
+"m Gremio"
+],
+[
+"Order",
+"f Orden"
+],
+[
+"Chamber",
+"f Cámara"
+],
+[
+"Brotherhood",
+"f Hermandad"
+],
+[
+"Fraternity",
+"f Fraternidad"
+],
+[
+"Sorority",
+"f Sororidad"
+],
+[
+"Conservatory",
+"m Conservatorio"
+],
+[
+"Archive",
+"m Archivo"
+],
+[
+"Warhall",
+"m Salón de Guerra"
+],
+[
+"Gymnasium",
+"m Gimnasio"
+],
+[
+"Agora",
+"f Ágora"
+],
+[
+"Path",
+"f Senda"
+],
+[
+"Council",
+"m Consejo"
+],
+[
+"Pack",
+"f Manada"
+],
+[
+"Cloister",
+"m Claustro"
+],
+[
+"Scriptorium",
+"m Scriptorium"
+],
+[
+"Seminary",
+"m Seminario"
+],
+[
+"Temple",
+"m Templo"
+],
+[
+"Sanctum",
+"m Sanctasanctórum"
+],
+[
+"Monastery",
+"m Monasterio"
+],
+[
+"Sanctuary",
+"m Santuario"
+],
+[
+"Abbey",
+"f Abadía"
+],
+[
+"Grove",
+"f Arboleda"
+],
+[
+"Circle",
+"m Círculo"
+],
+[
+"Army",
+"m Ejército"
+],
+[
+"Bootcamp",
+"m Campamento de Instrucción"
+],
+[
+"Dojo",
+"m Dojo"
+],
+[
+"Garden",
+"m Jardín"
+],
+[
+"Way",
+"f Vía"
+],
+[
+"Preceptorate",
+"m Preceptorado"
+],
+[
+"Commandment",
+"f Encomienda"
+],
+[
+"Templars",
+"mp Templarios"
+],
+[
+"Watch",
+"f Guardia"
+],
+[
+"Conclave",
+"m Cónclave"
+],
+[
+"Syndicate",
+"m Sindicato"
+],
+[
+"Cloak",
+"f Capa"
+],
+[
+"Network",
+"f Red"
+],
+[
+"Faculty",
+"f Facultad"
+],
+[
+"Collegium",
+"m Colegio Mayor"
+],
+[
+"Covenant",
+"f Alianza"
+],
+[
+"Coven",
+"m Aquelarre"
+],
+[
+"Akelarre",
+"m Akelarre"
+],
+[
+"Sinisterium",
+"m Sinisterium"
+],
+[
+"Mysterium",
+"m Mysterium"
+],
+[
+"Arcanum",
+"m Arcano"
+],
+[
+"Tower",
+"f Torre"
+],
+[
+"Library",
+"f Biblioteca"
+],
+[
+"Observatory",
+"m Observatorio"
+],
+[
+"Shrine",
+"m Altar"
+],
+[
+"Church",
+"f Iglesia"
+],
+[
+"Workshop",
+"m Taller"
+],
+[
+"Foundry",
+"f Fundición"
+],
+[
+"Studio",
+"m Estudio"
+],
+[
+"Society",
+"f Sociedad"
+],
+[
+"Front",
+"f Tapadera"
+],
+[
+"Backroom",
+"f Trastienda"
+],
+[
+"Den",
+"f Guarida"
+],
+[
+"Ring",
+"m Círculo Secreto"
+],
+[
+"Hideout",
+"m Escondite"
+],
+[
+"Troupe",
+"f Compañía"
+],
+[
+"Cooperative",
+"f Cooperativa"
+],
+[
+"Watchhouse",
+"m Puesto de Guardia"
+],
+[
+"Gatehouse",
+"f Casa de la Puerta"
+],
+[
+"Wardens",
+"mp Celadores"
+],
+[
+"Hermite",
+"f Ermita"
+],
+[
+"Courthouse",
+"m Palacio de Justicia"
+],
+[
+"Athenaeum",
+"m Ateneo"
+],
+[
+"Scholia",
+"f Scholia"
+],
+[
+"Archivum",
+"m Archivum"
+],
+[
+"Navy School",
+"f Escuela de la Armada"
+],
+[
+"Memorial",
+"m Memorial"
+],
+[
+"Military College",
+"m Colegio Militar"
+],
+[
+"Officer School",
+"f Escuela de Oficiales"
+],
+[
+"Spire",
+"f Aguja"
+],
+[
+"Glade",
+"m Claro"
+],
+[
+"Fane",
+"m Templo Antiguo"
+],
+[
+"Forge",
+"f Forja"
+],
+[
+"Hold",
+"f Fortaleza"
+],
+[
+"Delve",
+"f Excavación"
+],
+[
+"Warren",
+"f Madriguera"
+],
+[
+"Stronghold",
+"m Bastión"
+],
+[
+"Ward",
+"f Salvaguarda"
+],
+[
+"Necropolis",
+"f Necrópolis"
+],
+[
+"Sepulchral",
+"m Sepulcro"
+],
+[
+"Drakehall",
+"m Salón de los Dracos"
+],
+[
+"Basilica",
+"f Basílica"
+],
+[
+"Luminarium",
+"m Luminarium"
+],
+[
+"Civic Hall",
+"m Ayuntamiento"
+],
+[
+"Vault",
+"f Cripta"
+],
+[
+"Cryptarium",
+"m Cryptarium"
+],
+[
+"Noctuary",
+"m Noctuario"
+],
+[
+"Catacomb",
+"f Catacumba"
+]
+],
+"Block": [
+[
+"The story of {hero}",
+"La historia de {hero}"
+],
+[
+"All {name} knows is a name. One day, barely clothed or conscious, {name} just appeared at {hometown}, with no memories of a life that must have happen. But soon, some skills and knowledge surfaced. The skills of a {heroic_class}! And the knowledge of a {background}!",
+"{name} solo conoce su nombre. Un día, sin apenas ropa ni conciencia, {name} apareció sin más en {hometown}, sin recuerdo alguno de una vida que tuvo que existir. Pero pronto afloraron ciertas destrezas y saberes. ¡Las destrezas de la senda del {heroic_class}! ¡Y los saberes del oficio de {background}!"
+],
+[
+"{Archetype} But {name} is also trying to replace the stolen memories with ones of new making. {Outro}",
+"{Archetype} Pero {name} también intenta reemplazar los recuerdos robados con otros de nuevo cuño. {Outro}"
+],
+[
+"{Origin}{Outro}",
+"{Origin} {Outro}"
+]
+]
+}
