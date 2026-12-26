@@ -30,6 +30,7 @@ from typing import Any
 from TopKit import Imprint, Pre, Tag
 
 from AtlasActorLudi.CharactersKit import Report_Of
+from AtlasActorLudi.Map_of_Scores import Modifier
 
 from AtlasActorLudi.CharactersKit import Character
 from AtlasVenustas import Chip
@@ -450,6 +451,39 @@ def _resolve(
 				char
 				)
 	return value
+
+
+def Wisdom_Check_Bonus(
+		char,
+		) -> int:
+	"""What a Thaumaturge or a Magician adds to their Intelligence checks."""
+	return max(
+			1,
+			Modifier(
+					char.AS.WIS
+					),
+			)
+
+
+def Settle_Wisdom_Checks(
+		char,
+		) -> None:
+	"""
+	Add the Wisdom bonus to the skills in ``char.wisdom_checks``.
+
+	Called once, after every increase, so the bonus follows the final Wisdom.
+	"""
+	for skill_name in getattr(
+			char,
+			"wisdom_checks",
+			(),
+			):
+		getattr(
+				char.skills,
+				skill_name,
+				).flat_bonus += Wisdom_Check_Bonus(
+				char
+				)
 
 
 OFF_SHEET_TRAININGS = frozenset(
