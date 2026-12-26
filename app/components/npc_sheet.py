@@ -1,17 +1,18 @@
-"""Reusable Shiny rendering for generated non-player-character sheets."""
+"""Reusable rendering for generated non-player-character sheets."""
 
 from __future__ import annotations
 
 from collections.abc import Callable
 from typing import Any
 
-from shiny import ui
+import htmltools as ui
 
 from AtlasActorLudi.AtlasAlusoris.Map_of_NonPlayer_Projections import Resolve_Legacy_Attribute
 from AtlasActorLudi.AtlasAlusoris.Map_of_NonPlayer_Projections import Resolve_Legacy_Section
 from AtlasVenustas import Chip
 from app.components.shared import feature_item
 from app.components.shared import html_prose
+from app.components.shared import medallions
 from app.components.shared import prose
 from app.components.shared import prose_section
 from app.components.shared import safe_int
@@ -38,14 +39,6 @@ _CREATURE_TYPE_RACES = frozenset(
             "Aberration",
             }
         )
-_SCORE_EMOJIS = {
-        "STR": "🦾",
-        "DEX": "🥢",
-        "CON": "🫀",
-        "INT": "🧩",
-        "WIS": "🦉",
-        "CHA": "🎭",
-        }
 
 
 def _creature_type_label(
@@ -148,51 +141,12 @@ def _score(
             )
 
 
-def _score_row(
-        ability_scores: Any,
-        name: str,
-        emoji: str,
-        ) -> ui.Tag:
-    value = _score(
-            ability_scores,
-            name,
-            )
-    modifier = (value - 10) // 2
-    return ui.div(
-            {
-                "class": "npc-box",
-                "style": "text-align: right;",
-                },
-            ui.div(
-                    {"class": "symbol"},
-                    emoji,
-                    ),
-            ui.h2(
-                    f"{name}: {value} {modifier:+d}"
-                    ),
-            )
-
-
 def _scores_box(
         ability_scores: Any,
         ) -> ui.Tag:
-    return ui.div(
-            {"class": "npc-box npc-scores"},
-            *[
-                    _score_row(
-                            ability_scores,
-                            name,
-                            _SCORE_EMOJIS[name],
-                            )
-                    for name in (
-                            "STR",
-                            "DEX",
-                            "CON",
-                            "INT",
-                            "WIS",
-                            "CHA",
-                            )
-                    ],
+    return medallions(
+            (name, _score(ability_scores, name))
+            for name in ("STR", "DEX", "CON", "INT", "WIS", "CHA")
             )
 
 
@@ -784,19 +738,17 @@ def build_npc_sheet(
                             f"{guild} · {background}"
                             ),
                     ),
+            _scores_box(
+                    ability_scores
+                    ),
             ui.div(
-                    {"class": "sheet-body"},
+                    {"class": "stat-flow"},
+                    *_npc_stat_chips(
+                            npc
+                            ),
+                    ),
                     ui.div(
-                            {"class": "sheet-rail"},
-                            ui.div(
-                                    {"class": "stat-flow"},
-                                    *_npc_stat_chips(
-                                            npc
-                                            ),
-                                    ),
-                            _scores_box(
-                                    ability_scores
-                                    ),
+                            {"class": "sheet-ledger"},
                             _skills_box(
                                     npc,
                                     ability_scores,
@@ -856,7 +808,6 @@ def build_npc_sheet(
                                     region,
                                     ),
                             ),
-                    ),
             )
 
 

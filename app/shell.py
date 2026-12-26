@@ -1,216 +1,125 @@
-"""Shared Shiny chrome surrounding every Atlas frontline."""
+"""The document surrounding every Atlas frontline."""
 
 from __future__ import annotations
 
-from shiny import ui
+from pathlib import Path
 
-from app.components import (
-    eldritch_head_tags,
-    loader_head_tags,
-    loader_panel,
-    masonry_head_tags,
-    number_input_head_tags,
-    shareable_links_head_tags,
-    style_tag,
-    tablet_head_tags,
-    )
-from app.publish_scope import fantasy_button_class
+from htmltools import Tag
+from htmltools import tags
+
+from app.components.loader import loader_panel
+from app.publish_scope import PLAYER_ONLY_PUBLISH
 
 
-_FONT_STYLESHEETS = (
-    "https://fonts.googleapis.com/css2?family=Cinzel:ital@0;1&display=swap",
-    "https://fonts.googleapis.com/css2?family=Cinzel+Decorative",
-    "https://fonts.googleapis.com/css2?family=IM+Fell+English",
-    "https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica",
-    "https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica+SC",
-    "https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer:ital@0;1",
-    "https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer+SC",
-    "https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1",
-    "https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica+SC",
-    "https://fonts.googleapis.com/css2?family=IM+Fell+English+SC",
-    "https://fonts.googleapis.com/css2?family=Spectral+SC:wght@400;600;700",
-    "https://fonts.googleapis.com/css2?family=Eagle+Lake",
-    "https://fonts.googleapis.com/css2?family=Italianno",
-    "https://fonts.googleapis.com/css2?family=Beau+Rivage",
-    "https://fonts.googleapis.com/css2?family=Fleur+De+Leah",
-    "https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon+SC",
-    "https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700",
-    "https://fonts.googleapis.com/css2?family=Manufacturing+Consent",
-    "https://fonts.googleapis.com/css2?family=UnifrakturMaguntia",
-    )
+STATIC_PATH = Path(__file__).resolve().parent / "static"
 
-
-def _head() -> ui.Tag:
-    font_links = [
-        ui.tags.link(
-                href=font_url,
-                rel="stylesheet",
-                )
-        for font_url in _FONT_STYLESHEETS
-        ]
-
-    return ui.tags.head(
-            ui.tags.meta(
-                    charset="utf-8"
-                    ),
-            ui.tags.meta(
-                    name="viewport",
-                    content="width=device-width, initial-scale=1",
-                    ),
-            ui.tags.title(
-                    "Gen Legend (Shiny)"
-                    ),
-            ui.tags.link(
-                    rel="preconnect",
-                    href="https://fonts.googleapis.com",
-                    ),
-            ui.tags.link(
-                    rel="preconnect",
-                    href="https://fonts.gstatic.com",
-                    crossorigin="",
-                    ),
-            *font_links,
-            style_tag(),
-            *tablet_head_tags(),
-            *number_input_head_tags(),
-            *loader_head_tags(),
-            *masonry_head_tags(),
-            *shareable_links_head_tags(),
-            *eldritch_head_tags(),
+FONTS_URL = "https://fonts.googleapis.com/css2?" + "&".join(
+        f"family={family}"
+        for family in (
+            "Cinzel:wght@600",
+            "Eagle+Lake",
+            "IM+Fell+DW+Pica:ital@0;1",
+            "IM+Fell+DW+Pica+SC",
+            "IM+Fell+Double+Pica+SC",
+            "IM+Fell+English+SC",
+            "IM+Fell+French+Canon+SC",
+            "IM+Fell+Great+Primer:ital@0;1",
+            "IM+Fell+Great+Primer+SC",
+            "Grenze+Gotisch:wght@500",
+            "Manufacturing+Consent",
+            "Spectral+SC:wght@400;600;700",
+            "UnifrakturMaguntia",
             )
+        ) + "&display=swap"
 
+#-- The Fell types' old-style 1 reads as a capital I, so "12" looks like "I2".
+#-- This face carries figures only and stands first in their stacks.
+FIGURES_URL = "https://fonts.googleapis.com/css2?family=Spectral:ital@0;1&text=0123456789%2B&display=swap"
 
-def _header() -> ui.Tag:
-    return ui.tags.header(
-            ui.h1(
-                    ui.tags.a(
-                            {
-                                "href": "#",
-                                "style": (
-                                    "color: inherit; "
-                                    "text-decoration: none;"
-                                    ),
-                                },
-                            "Gen Legend",
-                            )
-                    ),
-            ui.tags.div(
-                    {"class": "header-actions"},
-                    ui.input_action_button(
-                            "go_home",
-                            "Home",
-                            class_=fantasy_button_class(),
-                            ),
-                    ui.input_action_button(
-                            "go_character",
-                            "Character",
-                            class_=fantasy_button_class(),
-                            ),
-                    ui.input_action_button(
-                            "go_npc",
-                            "NPC",
-                            class_=fantasy_button_class(
-                                    parked=True
-                                    ),
-                            ),
-                    ui.input_action_button(
-                            "go_npclist",
-                            "NPC List",
-                            class_=fantasy_button_class(
-                                    parked=True
-                                    ),
-                            ),
-                    ui.input_action_button(
-                            "go_dm",
-                            "DM",
-                            class_=fantasy_button_class(
-                                    parked=True
-                                    ),
-                            ),
-                    ),
-            )
-
-
-def _footer() -> ui.Tag:
-    link_style = (
-        "color: #f6d67c; "
-        "text-decoration: none; "
-        "font-weight: bold; "
-        "margin: 0 1.5em;"
+NAVIGATION = (
+        ("Home", "/"),
+        ("Character", "/character"),
+        )
+PARKED_NAVIGATION = (
+        ("NPC", "/npc"),
+        ("NPC List", "/npc-list"),
+        ("DM", "/dm"),
         )
 
-    return ui.tags.footer(
-            {
-                "style": (
-                    "background: #231c27; "
-                    "color: #f6d67c; "
-                    "padding: 1.15em 0; "
-                    "text-align: center; "
-                    "font-size: 1.03em; "
-                    "margin-top: 2em; "
-                    "border-top: 3px solid #786110; "
-                    "letter-spacing: 0.01em;"
-                    ),
-                },
-            ui.tags.a(
-                    "About Us",
-                    href="https://github.com/JulTob/DnD#readme",
-                    target="_blank",
-                    rel="noopener",
-                    style=link_style,
-                    ),
-            ui.tags.span(
-                    "|",
-                    style="margin: 0 1.5em;",
-                    ),
-            ui.tags.a(
-                    "Lore Wiki",
-                    href="https://github.com/JulTob/DnD/wiki",
-                    target="_blank",
-                    rel="noopener",
-                    style=link_style,
-                    ),
-            ui.tags.span(
-                    "|",
-                    style="margin: 0 1.5em;",
-                    ),
-            ui.tags.span(
-                    "By ",
-                    ui.tags.a(
-                            "Julio Toboso",
-                            href="https://github.com/JulTob",
-                            target="_blank",
-                            rel="noopener",
-                            style=(
-                                "color: #f6d67c; "
-                                "text-decoration: underline dashed; "
-                                "font-weight: bold;"
-                                ),
-                            ),
-                    style="color: #f6d67c;",
+SCRIPTS = (
+        "js/frontline.js",
+        "js/masonry.js",
+        "js/eldritch.js",
+        )
+
+
+def static_url(name: str) -> str:
+    """A static address that changes whenever the file does."""
+    return f"/static/{name}?v={int((STATIC_PATH / name).stat().st_mtime)}"
+
+
+def _head(title: str) -> Tag:
+    return tags.head(
+            tags.meta(charset="utf-8"),
+            tags.meta(name="viewport", content="width=device-width, initial-scale=1"),
+            tags.title(title),
+            tags.link(rel="icon", type="image/svg+xml", href=static_url("img/wax.svg")),
+            tags.link(rel="preconnect", href="https://fonts.googleapis.com"),
+            tags.link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin=""),
+            tags.link(rel="stylesheet", href=FONTS_URL),
+            tags.link(rel="stylesheet", href=FIGURES_URL),
+            tags.link(rel="stylesheet", href=static_url("style.css")),
+            *(tags.script(src=static_url(name), defer="") for name in SCRIPTS),
+            )
+
+
+def _header() -> Tag:
+    links = NAVIGATION if PLAYER_ONLY_PUBLISH else NAVIGATION + PARKED_NAVIGATION
+    return tags.header(
+            {"class": "masthead"},
+            tags.a({"class": "wordmark", "href": "/"}, "Gen Legend"),
+            tags.nav(
+                    {"aria-label": "Main"},
+                    *(
+                        tags.a(
+                                {"href": path},
+                                {} if path == "/" else {"data-summons": ""},
+                                label,
+                                )
+                        for label, path in links
+                        ),
                     ),
             )
 
 
-def app_ui() -> ui.Tag:
-    """Build the shared shell; the active page is session-rendered."""
-    return ui.page_fluid(
-            _head(),
-            loader_panel(),
-            _header(),
-            ui.div(
-                    {"class": "main-wrap"},
-                    ui.div(
-                            {"class": "container"},
-                            ui.output_ui(
-                                    "active_page"
-                                    ),
-                            ),
-                    ),
-            _footer(),
+def _footer() -> Tag:
+    def away(label: str, address: str) -> Tag:
+        return tags.a(label, href=address, target="_blank", rel="noopener")
+
+    return tags.footer(
+            {"class": "colophon"},
+            away("About Us", "https://github.com/JulTob/DnD#readme"),
+            away("Lore Wiki", "https://github.com/JulTob/DnD/wiki"),
+            tags.span("By", " ", away("Julio Toboso", "https://github.com/JulTob")),
             )
+
+
+def render_page(title: str, *content) -> str:
+    """The whole document for one page."""
+    document = tags.html(
+            {"lang": "en"},
+            _head(f"{title} · Gen Legend"),
+            tags.body(
+                    loader_panel(),
+                    _header(),
+                    tags.main({"class": "leaf"}, *content),
+                    _footer(),
+                    ),
+            )
+    return f"<!DOCTYPE html>\n{document}"
 
 
 __all__ = (
-    "app_ui",
-    )
+        "render_page",
+        "static_url",
+        )

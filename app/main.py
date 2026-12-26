@@ -1,204 +1,71 @@
-"""Compose the Shiny frontline from pages, components, and Atlas APIs."""
+"""Compose the web frontline from pages, components, and Atlas APIs.
+
+Every generated sheet is a pure function of its address, so the server keeps
+no session. A generation request draws a seed, then redirects to the address
+that replays it.
+
+Handlers that generate are `async def` without awaiting, on purpose: the
+Atlases draw from process-wide generators (`random`, `app.random`), and running
+on the event loop keeps two requests from interleaving their draws. Do not move
+them to threads.
+"""
 
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
 
-from shiny import App
-from shiny import reactive
-from shiny import render
-from shiny import ui
+from starlette.applications import Starlette
+from starlette.middleware import Middleware
+from starlette.middleware.gzip import GZipMiddleware
+from starlette.routing import Mount
+from starlette.routing import Route
+from starlette.staticfiles import StaticFiles
 
-from AtlasActorLudi import character_choices
-from AtlasActorLudi import summon_player
-from AtlasActorLudi.AtlasAlusoris import nonplayer_choices
-from AtlasActorLudi.AtlasAlusoris import summon_nonplayer
-from AtlasActorLudi.AtlasAlusoris import summon_nonplayer_list
-from AtlasPugna.Map_of_Legendary_Actions import Lair
-from AtlasPugna.Map_of_Legendary_Actions import Legendary
-from AtlasPugna.Map_of_Legendary_Actions import Region
-from app.client import Client_Messages
-from app.components.shared import safe_int
-from app.navigation import Navigator
-from app.navigation import Page
-from app.pages import alusoris_list_page_ui
-from app.pages import alusoris_page_ui
-from app.pages import home_page_ui
-from app.pages import magistratum_page_ui
-from app.pages import mount_alusoris_list_page
-from app.pages import mount_alusoris_page
-from app.pages import mount_magistratum_page
-from app.pages import mount_player_page
-from app.pages import player_page_ui
-from app.routing import Shareable_Path_Redirect
-from app.session import Session_State
-from app.shell import app_ui
+from app.pages import alusoris
+from app.pages import alusoris_list
+from app.pages import home
+from app.pages import magistratum
+from app.pages import player
+from app.publish_scope import PLAYER_ONLY_PUBLISH
+from app.web import go_home
 
 
-_character_choices = character_choices()
-_nonplayer_choices = nonplayer_choices()
-SPECIES_CHOICES = (
-        "Random",
-        *_character_choices.species,
-        )
-GUILD_CHOICES = (
-        "Random",
-        *_character_choices.guilds,
-        )
-BACKGROUND_CHOICES = (
-        "Random",
-        *_character_choices.backgrounds,
-        )
-RACE_CHOICES = (
-        "Random",
-        *_nonplayer_choices.races,
-        )
-NONPLAYER_GUILD_CHOICES = (
-        "Random",
-        *_nonplayer_choices.guilds,
-        )
-NONPLAYER_BACKGROUND_CHOICES = (
-        "Random",
-        *_nonplayer_choices.backgrounds,
-        )
-_PAGE_VIEWS = {
-        Page.HOME: home_page_ui(
-                SPECIES_CHOICES,
-                GUILD_CHOICES,
-                BACKGROUND_CHOICES,
-                RACE_CHOICES,
-                NONPLAYER_GUILD_CHOICES,
-                NONPLAYER_BACKGROUND_CHOICES,
-                ),
-        Page.ACTOR_LUDI_PLAYER: player_page_ui(
-                SPECIES_CHOICES,
-                GUILD_CHOICES,
-                BACKGROUND_CHOICES,
-                ),
-        Page.ACTOR_LUDI_ALUSORIS: alusoris_page_ui(
-                RACE_CHOICES,
-                NONPLAYER_BACKGROUND_CHOICES,
-                ),
-        Page.ACTOR_LUDI_ALUSORIS_LIST: alusoris_list_page_ui(),
-        Page.MAGISTRATUM: magistratum_page_ui(),
-        }
+STATIC_PATH = Path(__file__).resolve().parent / "static"
 
 
-def server(
-        input,
-        output,
-        session,
-        ) -> None:
-    state = Session_State.create()
-    navigator = Navigator.create()
-    client = Client_Messages(
-            session
-            )
+class Fresh_Static_Files(StaticFiles):
+    """Static files a browser may keep, but asks about before reusing.
 
-    def open_nonplayer(
-            character: Any,
-            ) -> None:
-        state.nonplayer.set(
-                character
-                )
-        state.nonplayer_error.set(
-                None
-                )
-        navigator.show(
-                Page.ACTOR_LUDI_ALUSORIS
-                )
+    Images named inside `style.css` carry no version, so without this a
+    changed one would not be seen for a while.
+    """
 
-    def send_url_hash(
-            url_hash: str,
-            ) -> None:
-        client.send(
-                "update_character_url",
-                {
-                    "hash": url_hash,
-                    },
-                )
-
-    mount_player_page(
-            input,
-            output,
-            session,
-            state=state,
-            navigator=navigator,
-            client=client,
-            summon_player=summon_player,
-            species_choices=SPECIES_CHOICES,
-            guild_choices=GUILD_CHOICES,
-            specialization_choices=_character_choices.specializations,
-            background_choices=BACKGROUND_CHOICES,
-            )
-    mount_alusoris_page(
-            input,
-            output,
-            session,
-            state=state,
-            navigator=navigator,
-            client=client,
-            summon_nonplayer=summon_nonplayer,
-            legendary_renderer=Legendary,
-            lair_renderer=Lair,
-            region_renderer=Region,
-            )
-    mount_alusoris_list_page(
-            input,
-            output,
-            state=state,
-            navigator=navigator,
-            client=client,
-            summon_nonplayer_list=summon_nonplayer_list,
-            open_nonplayer=open_nonplayer,
-            )
-    mount_magistratum_page(
-            input,
-            output,
-            session,
-            show_page=navigator.show,
-            set_loader=client.set_loader,
-            send_url_hash=send_url_hash,
-            summon_nonplayer=summon_nonplayer,
-            open_nonplayer=open_nonplayer,
-            safe_int=safe_int,
-            )
-
-    @reactive.effect
-    @reactive.event(
-            input.go_home
-            )
-    def open_home(
-            ) -> None:
-        navigator.show(
-                Page.HOME
-                )
-
-    @output
-    @render.ui
-    def active_page(
-            ):
-        return _PAGE_VIEWS.get(
-                navigator.current(),
-                _PAGE_VIEWS[Page.HOME],
-                )
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        response.headers["cache-control"] = "no-cache"
+        return response
 
 
-_shiny_app = App(
-        app_ui(),
-        server,
-        static_assets={
-            "/static": Path(
-                    __file__
-                    ).resolve().parent / "static",
-            },
-        )
-app = Shareable_Path_Redirect(
-        _shiny_app
+def published(endpoint, *, player_only: bool = PLAYER_ONLY_PUBLISH):
+    """Send parked destinations home until Decree 0004 is lifted."""
+    return go_home if player_only else endpoint
+
+
+app = Starlette(
+        routes=[
+            Route("/", home.show),
+            Route("/character", player.summon),
+            Route("/character/{address:path}", player.show),
+            Route("/npc", published(alusoris.summon)),
+            Route("/npc/{address:path}", published(alusoris.show)),
+            Route("/npc-list", published(alusoris_list.show)),
+            Route("/dm", published(magistratum.summon)),
+            Route("/dm/{address:path}", published(magistratum.show)),
+            Mount("/static", Fresh_Static_Files(directory=STATIC_PATH)),
+            ],
+        middleware=[
+            Middleware(GZipMiddleware, minimum_size=1024),
+            ],
         )
 
-__all__ = (
-        "app",
-        "server",
-        )
+__all__ = ("app",)

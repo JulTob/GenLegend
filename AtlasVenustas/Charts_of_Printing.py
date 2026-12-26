@@ -12,7 +12,7 @@ Thought pattern (read this before the code)
 	       plain    f"{entry:plain}"      tooltips, logs
 
 	2. Text is Markdown. HTML is made from it by ``markdown-it-py`` (the
-	   library Shiny already installs), never by hand. While older text
+	   library requirements.txt pins), never by hand. While older text
 	   still carries HTML tags, the HTML printer lets them through; the
 	   QST-0142 stations remove them family by family.
 	3. The HTML keeps the markup the sheet has always used for an Entry
@@ -361,9 +361,6 @@ def Chip_As_Html(
 				chip.kind
 				)
 		style = f"{style} {kind}-chip"
-	symbol = Escaped(
-			chip.symbol
-			)
 	label = Escaped(
 			chip.label
 			)
@@ -375,7 +372,6 @@ def Chip_As_Html(
 		#-- plain text (QST-0142; found by the PR #94 review).
 	return (
 			f'<div class="{style}">'
-			f'<div class="symbol">{symbol}</div>'
 			f'<div class="record">{label}</div>'
 			f'<div class="value">{value}</div>'
 			"</div>"
@@ -560,7 +556,6 @@ def _self_test() -> None:
 			kind='x" onload="y',
 			)
 	safe = f"{sharp:html}"
-	assert '<div class="symbol">&lt;</div>' in safe, safe
 	assert "AC &amp; more" in safe, safe
 	assert 'onload="y"' not in safe, safe
 	assert f"{Entry( 'A & B', '+1' ):html}".startswith( "<b>A &amp; B" )

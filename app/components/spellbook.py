@@ -1,4 +1,4 @@
-"""Reusable Shiny rendering for spellcasting summaries and spell cards."""
+"""Reusable rendering for spellcasting summaries and spell cards."""
 
 from __future__ import annotations
 
@@ -6,9 +6,9 @@ from dataclasses import dataclass
 from html import escape
 from typing import Any
 
-from shiny import ui
+import htmltools as ui
 
-from AtlasVenustas import Chip, ornament_for
+from AtlasVenustas import Chip
 
 from app.components.shared import safe_str
 
@@ -569,65 +569,6 @@ def known_spells_rail_box(
             )
 
 
-def _character_ornament(
-        caster: Any,
-        class_name: str,
-        ) -> str:
-    """One stable separator mark for this Character's spell list."""
-    character = getattr(
-            caster,
-            "character",
-            None,
-            )
-    guild = (
-        safe_str(
-                getattr(
-                        character,
-                        "char_class",
-                        None,
-                        ),
-                "",
-                ).strip()
-        or class_name
-        or None
-        )
-    species = safe_str(
-            getattr(
-                    character,
-                    "species",
-                    None,
-                    ),
-            "",
-            ).strip() or None
-    background = safe_str(
-            getattr(
-                    character,
-                    "background",
-                    None,
-                    ),
-            "",
-            ).strip() or None
-    seed = (
-        getattr(
-                character,
-                "seed",
-                None,
-                )
-        or getattr(
-                character,
-                "name",
-                None,
-                )
-        or class_name
-        or "spell"
-        )
-    return ornament_for(
-            seed,
-            guild=guild,
-            species=species,
-            background=background,
-            )
-
 
 def spellbook_html(
         caster: Any,
@@ -676,10 +617,6 @@ def spellbook_html(
                     ),
             "",
             ).strip()
-    separator = _character_ornament(
-            caster,
-            class_name,
-            )
 
     if ability:
         class_phrase = (
@@ -721,14 +658,10 @@ def spellbook_html(
                     "</b></div>"
                     )
 
-        if ability and "⦔" in card:
+        if ability:
             card = card.replace(
-                    "⦔</i>",
-                    (
-                        "⦔</i><br><i>"
-                        f"[{ability.capitalize()}]"
-                        "</i>"
-                        ),
+                    "</dl>",
+                    f"<div><dt>Ability</dt><dd>{escape(ability.capitalize())}</dd></div></dl>",
                     1,
                     )
 
@@ -738,11 +671,7 @@ def spellbook_html(
 
         if index < last_index:
             parts.append(
-                    (
-                        '<div class="spell-separator" aria-hidden="true">'
-                        f"{escape(separator)}"
-                        "</div>"
-                        )
+                    '<div class="spell-separator" aria-hidden="true"></div>'
                     )
 
     return "\n".join(parts)

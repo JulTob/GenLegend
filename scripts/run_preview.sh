@@ -1,5 +1,5 @@
 #!/bin/bash
-# Launches the Shiny app for the preview pane from whichever checkout this
+# Launches the web app for the preview pane from whichever checkout this
 # script lives in (main checkout or a worktree), so the sandbox never has to
 # reach outside it. The interpreter runs with -S (no automatic site
 # processing, which would read .venv/pyvenv.cfg and trip the sandbox's
@@ -15,4 +15,4 @@ fi
 SITE="$(ls -d "${VENV}"/lib/python3.*/site-packages 2>/dev/null | head -1)"
 cd "${ROOT}"
 export PYTHONPATH="${ROOT}:${SITE}"
-exec "${VENV}/bin/python3" -S -m shiny run app.main:app --port "${PORT:-8000}"
+exec "${VENV}/bin/python3" -S -m uvicorn app.main:app --port "${PORT:-8000}"

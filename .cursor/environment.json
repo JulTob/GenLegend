@@ -1,5 +1,5 @@
 {
-  "name": "DnD Shiny Toolkit",
+  "name": "DnD Toolkit",
   "user": "ubuntu",
   "build": {
     "dockerfile": "Dockerfile"
@@ -7,14 +7,14 @@
   "install": "bash .cursor/install.sh",
   "terminals": [
     {
-      "name": "shiny-app",
+      "name": "web-app",
       "command": "make run PORT=8080",
-      "description": "Serves the D&D Shiny web app on http://localhost:8080"
+      "description": "Serves the D&D web app on http://localhost:8080"
     }
   ],
   "ports": [
     {
-      "name": "shiny",
+      "name": "web",
       "port": 8080
     }
   ]
