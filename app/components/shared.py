@@ -11,6 +11,7 @@ from AtlasVenustas import Chip
 import htmltools as ui
 from markdown_it import MarkdownIt
 
+from app.i18n import t
 
 
 #-- Older generator text still carries tags, so HTML passes through.
@@ -62,7 +63,7 @@ def _proficiency_mark(level: int) -> ui.Tag:
             {
                 "class": f"mark mark--{level}",
                 "role": "img",
-                "aria-label": ("Not proficient", "Proficient", "Expertise")[level],
+                "aria-label": t(("Not proficient", "Proficient", "Expertise")[level]),
                 },
             )
 

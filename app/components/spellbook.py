@@ -11,6 +11,7 @@ import htmltools as ui
 from AtlasVenustas import Chip
 
 from app.components.shared import safe_str
+from app.i18n import t
 
 
 # The sheet spells abilities out; the caster objects speak in three-letter keys.
@@ -402,10 +403,10 @@ def spellcasting_chips(
     if arcanums:
         try:
             names = [
-                (
-                    f"L{getattr(spell, 'level', '?')}: "
-                    f"{getattr(spell, 'name', spell)}"
-                    )
+                t(
+                        f"L{getattr(spell, 'level', '?')}: "
+                        f"{getattr(spell, 'name', spell)}"
+                        )
                 for spell in arcanums
                 ]
 
@@ -416,7 +417,8 @@ def spellcasting_chips(
                                 "Mystic Arcanum",
                                 (
                                     "\n".join(names)
-                                    + "\n(Once each per long rest.)"
+                                    + "\n"
+                                    + t("(Once each per long rest.)")
                                     ),
                                 )
                         )

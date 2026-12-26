@@ -21,6 +21,7 @@ from starlette.routing import Mount
 from starlette.routing import Route
 from starlette.staticfiles import StaticFiles
 
+from app.i18n import Language_Prefix
 from app.pages import alusoris
 from app.pages import alusoris_list
 from app.pages import home
@@ -65,6 +66,7 @@ app = Starlette(
             ],
         middleware=[
             Middleware(GZipMiddleware, minimum_size=1024),
+            Middleware(Language_Prefix),
             ],
         )
 

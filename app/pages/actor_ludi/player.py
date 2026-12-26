@@ -19,10 +19,14 @@ from app.choices import GUILD_CHOICES
 from app.choices import SPECIALIZATIONS
 from app.choices import SPECIES_CHOICES
 from app.components import build_character_sheet
+from app.components.forms import by_label
 from app.components.forms import choice
 from app.components.forms import level_stepper
 from app.components.forms import notice
 from app.components.forms import seal_button
+from app.i18n import local
+from app.i18n import localized
+from app.i18n import t
 from app.web import chosen
 from app.web import go_home
 from app.web import go_to
@@ -77,40 +81,40 @@ def _controls(parameters: dict[str, Any]) -> Tag:
     return tags.form(
             {
                 "class": "invocation",
-                "action": "/character",
+                "action": local("/character"),
                 "data-summons": "",
-                "data-gained": "New at level",
+                "data-gained": t("New at level"),
                 "data-specializations": json.dumps(
                         {
-                            name: [(specialization, specialization) for specialization in names]
+                            name: by_label(names)
                             for name, names in SPECIALIZATIONS.items()
                             }
                         ),
                 },
             tags.p(
-                    "Of", " ", choice("species", "Species", SPECIES_CHOICES, parameters.get("species")),
-                    " ", "blood, on the", " ", choice("char_class", "Class", GUILD_CHOICES, guild),
-                    " ", "path of the", " ", choice(
+                    t("Of"), " ", choice("species", "Species", SPECIES_CHOICES, parameters.get("species")),
+                    " ", t("blood, on the"), " ", choice("char_class", "Class", GUILD_CHOICES, guild),
+                    " ", t("path of the"), " ", choice(
                             "specialization",
                             "Specialization",
                             ("Random", *SPECIALIZATIONS.get(guild, ())),
                             parameters.get("specialization"),
                             ),
-                    ", ", "once", " ", choice("background", "Background", BACKGROUND_CHOICES, parameters.get("background")),
-                    ", ", "risen to", " ", level_stepper(parameters["level"], at_level),
+                    ", ", t("once"), " ", choice("background", "Background", BACKGROUND_CHOICES, parameters.get("background")),
+                    ", ", t("risen to"), " ", level_stepper(parameters["level"], at_level),
                     ),
             tags.input(type="hidden", name="level", value=parameters["level"]),
             tags.input(type="hidden", name="gender", value=parameters.get("gender") or ""),
             seal_button("Summon anew"),
             tags.p(
                     {"class": "share"},
-                    tags.button({"class": "quill", "type": "button", "data-share": "Link copied."}, "Share this legend"),
+                    tags.button({"class": "quill", "type": "button", "data-share": t("Link copied.")}, t("Share this legend")),
                     tags.span(
                             {"class": "print-choice"},
-                            "Print:", " ",
-                            tags.button({"class": "quill", "type": "button", "data-print": "original"}, "original"),
-                            " ", "or", " ",
-                            tags.button({"class": "quill", "type": "button", "data-print": "plain"}, "printer-friendly"),
+                            t("Print:"), " ",
+                            tags.button({"class": "quill", "type": "button", "data-print": "original"}, t("original")),
+                            " ", t("or"), " ",
+                            tags.button({"class": "quill", "type": "button", "data-print": "plain"}, t("printer-friendly")),
                             ),
                     tags.span({"class": "share-status", "aria-live": "polite"}),
                     ),
@@ -119,7 +123,7 @@ def _controls(parameters: dict[str, Any]) -> Tag:
 
 def _failure(parameters: dict[str, Any], error: Exception) -> Response:
     return page(
-            "Character",
+            t("Character"),
             _controls(parameters),
             notice("Character generation failed", str(error)),
             status=500,
@@ -173,7 +177,7 @@ async def show(request: Request) -> Response:
     return page(
             str(data["name"]),
             _controls(resolved),
-            build_character_sheet(data),
+            localized(build_character_sheet(data)),
             guild=resolved["char_class"],
             )
 

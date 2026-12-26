@@ -23,6 +23,9 @@ from app.components.forms import choice
 from app.components.forms import level_stepper
 from app.components.forms import notice
 from app.components.forms import seal_button
+from app.i18n import local
+from app.i18n import localized
+from app.i18n import t
 from app.web import chosen
 from app.web import go_home
 from app.web import go_to
@@ -59,12 +62,12 @@ def summon_from(parameters: dict[str, Any]) -> Any:
 
 def _controls(race: str | None, guild: str | None, background: str | None, level: int, stepper: Tag | None = None) -> Tag:
     return tags.form(
-            {"class": "invocation", "action": "/npc", "data-summons": ""},
+            {"class": "invocation", "action": local("/npc"), "data-summons": ""},
             tags.p(
-                    "Of", " ", choice("race", "Creature Type", RACE_CHOICES, race),
-                    " ", "blood, on the", " ", choice("guild", "Class", NONPLAYER_GUILD_CHOICES, guild),
-                    " ", "path, once", " ", choice("npc_background", "Background", NONPLAYER_BACKGROUND_CHOICES, background),
-                    *((", ", "risen to", " ", stepper) if stepper else ()),
+                    t("Of"), " ", choice("race", "Creature Type", RACE_CHOICES, race),
+                    " ", t("blood, on the"), " ", choice("guild", "Class", NONPLAYER_GUILD_CHOICES, guild),
+                    " ", t("path, once"), " ", choice("npc_background", "Background", NONPLAYER_BACKGROUND_CHOICES, background),
+                    *((", ", t("risen to"), " ", stepper) if stepper else ()),
                     ),
             tags.input(type="hidden", name="level", value=level),
             seal_button("Reroll NPC"),
@@ -121,12 +124,12 @@ async def show(request: Request) -> Response:
                             lambda level: nonplayer_path(character, level=level),
                             ),
                     ),
-            build_npc_sheet(
+            localized(build_npc_sheet(
                     character,
                     legendary_renderer=Legendary,
                     lair_renderer=Lair,
                     region_renderer=Region,
-                    ),
+                    )),
             guild=character.char_class,
             )
 

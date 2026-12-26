@@ -23,6 +23,9 @@ from AtlasMagistratum import draw_inspiration
 from AtlasMagistratum import parse_npc_or_dm_path
 from app.components.forms import notice
 from app.components.forms import seal_button
+from app.i18n import local
+from app.i18n import localized
+from app.i18n import t
 from app.pages.actor_ludi.alusoris import nonplayer_path
 from app.pages.actor_ludi.alusoris import summon_from
 from app.web import go_to
@@ -43,23 +46,23 @@ LEDE = (
 
 def _controls(level: int = DEFAULT_LEVEL) -> Tag:
     return div(
-            tags.h1("Dungeon Master Companion"),
-            tags.p({"class": "lede"}, LEDE),
+            tags.h1(t("Dungeon Master Companion")),
+            tags.p({"class": "lede"}, t(LEDE)),
             tags.form(
-                    {"class": "inscription", "action": "/dm", "data-summons": ""},
+                    {"class": "inscription", "action": local("/dm"), "data-summons": ""},
                     tags.input(type="hidden", name="new", value="1"),
                     div(
                             {"class": "field"},
-                            tags.label("DM Character level", for_="level"),
+                            tags.label(t("DM Character level"), for_="level"),
                             tags.input(id="level", name="level", type="number", min=1, max=20, value=level),
                             ),
                     seal_button("Summon DM Character"),
                     ),
             tags.form(
-                    {"class": "inscription", "action": "/dm", "data-summons": ""},
+                    {"class": "inscription", "action": local("/dm"), "data-summons": ""},
                     div(
                             {"class": "field"},
-                            tags.label("Import DM Character from NPC URL", for_="import"),
+                            tags.label(t("Import DM Character from NPC URL"), for_="import"),
                             tags.input(
                                     id="import",
                                     name="import",
@@ -107,7 +110,7 @@ def _occupant(occupant: Any, host: Any) -> Tag:
             {"class": "dm-occupant"},
             tags.h4(f"{occupant.kind}: {occupant.name}"),
             tags.p(occupant.why_here),
-            tags.a({"href": path, "data-summons": ""}, f"Open the sheet of {occupant.name}") if path else None,
+            tags.a({"href": local(path), "data-summons": ""}, f"{t('Open the sheet of')} {occupant.name}") if path else None,
             )
 
 
@@ -172,11 +175,11 @@ async def show(request: Request) -> Response:
     return page(
             "DM Companion",
             _controls(parsed["level"]),
-            tags.section({"class": "dm-briefing"}, *_lines(briefing)),
+            localized(tags.section({"class": "dm-briefing"}, *_lines(briefing))),
             div(
                     {"class": "actions"},
-                    tags.a({"class": "seal", "href": f"{path}?scene=1", "data-summons": ""}, tags.span("Draw a scene")),
-                    tags.a({"class": "quill", "href": nonplayer_path(host), "data-summons": ""}, "Open DM Character sheet"),
+                    tags.a({"class": "seal", "href": local(f"{path}?scene=1"), "data-summons": ""}, tags.span(t("Draw a scene"))),
+                    tags.a({"class": "quill", "href": local(nonplayer_path(host)), "data-summons": ""}, t("Open DM Character sheet")),
                     ),
             _scene(scene, host) if scene else None,
             )

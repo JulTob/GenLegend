@@ -7,8 +7,13 @@ from pathlib import Path
 from htmltools import Tag
 from htmltools import tags
 
+from app.components.loader import STATUS_LINES
 from app.components.loader import guild_emblem
 from app.components.loader import loader_panel
+from app.i18n import language
+from app.i18n import local
+from app.i18n import other_language
+from app.i18n import t
 from app.publish_scope import PLAYER_ONLY_PUBLISH
 
 
@@ -64,6 +69,7 @@ def _head(title: str) -> Tag:
             tags.meta(charset="utf-8"),
             tags.meta(name="viewport", content="width=device-width, initial-scale=1"),
             tags.title(title),
+            tags.link(rel="alternate", hreflang=other_language()[0], href=other_language()[2]),
             tags.link(rel="icon", type="image/svg+xml", href=static_url("img/wax.svg")),
             tags.link(rel="preconnect", href="https://fonts.googleapis.com"),
             tags.link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin=""),
@@ -75,20 +81,22 @@ def _head(title: str) -> Tag:
 
 
 def _header() -> Tag:
+    code, name, address = other_language()
     links = NAVIGATION if PLAYER_ONLY_PUBLISH else NAVIGATION + PARKED_NAVIGATION
     return tags.header(
             {"class": "masthead"},
-            tags.a({"class": "wordmark", "href": "/"}, "Gen Legend"),
+            tags.a({"class": "wordmark", "href": local("/")}, "Gen Legend"),
             tags.nav(
-                    {"aria-label": "Main"},
+                    {"aria-label": t("Main")},
                     *(
                         tags.a(
-                                {"href": path},
+                                {"href": local(path)},
                                 {} if path == "/" else {"data-summons": ""},
-                                label,
+                                t(label),
                                 )
                         for label, path in links
                         ),
+                    tags.a({"href": address, "hreflang": code, "lang": code}, name),
                     ),
             )
 
@@ -99,20 +107,20 @@ def _footer() -> Tag:
 
     return tags.footer(
             {"class": "colophon"},
-            away("About Us", "https://github.com/JulTob/DnD#readme"),
+            away(t("About Us"), "https://github.com/JulTob/DnD#readme"),
             away("Lore Wiki", "https://github.com/JulTob/DnD/wiki"),
-            tags.span("By", " ", away("Julio Toboso", "https://github.com/JulTob")),
+            tags.span(t("By"), " ", away("Julio Toboso", "https://github.com/JulTob")),
             )
 
 
 def render_page(title: str, *content, guild: str | None = None) -> str:
     """The whole document for one page; a Guild lends it its emblem."""
     document = tags.html(
-            {"lang": "en"},
+            {"lang": language()},
             _head(f"{title} · Gen Legend"),
             tags.body(
                     {"data-guild": guild} if guild else {},
-                    loader_panel(),
+                    loader_panel(tuple(map(t, STATUS_LINES))),
                     guild_emblem(guild) if guild else None,
                     _header(),
                     tags.main({"class": "leaf"}, *content),

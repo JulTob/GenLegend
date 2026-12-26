@@ -347,7 +347,7 @@
     document.documentElement.classList.add('is-same-person');
     if (isNew && level !== from) window.history.pushState(null, '', address);
     document.title = next.title;
-    ['.sheet', '.level-stepper'].forEach((part) => {
+    ['.sheet', '.level-stepper', '.masthead a[hreflang]', 'link[hreflang]'].forEach((part) => {
       document.querySelector(part).replaceWith(next.querySelector(part));
     });
     const form = document.querySelector('.invocation').elements;

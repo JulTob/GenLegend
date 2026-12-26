@@ -8,6 +8,7 @@ from starlette.requests import Request
 from starlette.responses import HTMLResponse
 from starlette.responses import RedirectResponse
 
+from app.i18n import local
 from app.shell import render_page
 
 
@@ -39,7 +40,7 @@ def page(title: str, *content, guild: str | None = None, status: int = 200) -> H
 
 def go_to(path: str) -> RedirectResponse:
     """Redirect to an internal address, staying in the reader's language."""
-    return RedirectResponse(path, status_code=303, headers={"cache-control": "no-store"})
+    return RedirectResponse(local(path), status_code=303, headers={"cache-control": "no-store"})
 
 
 async def go_home(request: Request) -> RedirectResponse:

@@ -16,6 +16,8 @@ from app.choices import NONPLAYER_GUILD_CHOICES
 from app.choices import RACE_CHOICES
 from app.components.forms import notice
 from app.components.shared import safe_str
+from app.i18n import local
+from app.i18n import t
 from app.pages.actor_ludi.alusoris import nonplayer_path
 from app.web import chosen
 from app.web import page
@@ -27,10 +29,10 @@ LIST_SIZE = 5
 def _entry(character: Any) -> Tag:
     identity = (character.race, character.char_class, character.background)
     return tags.a(
-            {"href": nonplayer_path(character), "data-summons": ""},
+            {"href": local(nonplayer_path(character)), "data-summons": ""},
             tags.h2(safe_str(character.name)),
             tags.h3(safe_str(getattr(character, "title", ""))),
-            tags.p(" · ".join(safe_str(part) for part in identity)),
+            tags.p(" · ".join(t(safe_str(part)) for part in identity)),
             )
 
 
@@ -47,14 +49,14 @@ async def show(request: Request) -> Response:
         return page("NPC List", notice("NPC list generation failed", str(error)), status=500)
     query = f"?{request.url.query}" if request.url.query else ""
     return page(
-            "NPC List",
-            tags.h1("Legendary NPC List"),
+            t("NPC List"),
+            tags.h1(t("Legendary NPC List")),
             div({"class": "npc-list"}, *map(_entry, characters)),
             div(
                     {"class": "actions"},
                     tags.a(
-                            {"class": "seal", "href": f"/npc-list{query}", "data-summons": ""},
-                            tags.span("Five more"),
+                            {"class": "seal", "href": local(f"/npc-list{query}"), "data-summons": ""},
+                            tags.span(t("Five more")),
                             ),
                     ),
             )
