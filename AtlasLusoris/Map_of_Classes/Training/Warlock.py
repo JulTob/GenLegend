@@ -1,4 +1,4 @@
-from ..Grimoire_of_Health  import roll_health, HIT_DIE_TABLE
+from ..Grimoire_of_Health import roll_health
 from ..Codex_of_Progression import Progression
 
 from AtlasLusoris.Grimoire_of_Features import (
@@ -6,7 +6,6 @@ from AtlasLusoris.Grimoire_of_Features import (
 	ApplyRandomFeats,
 	ApplyEpicBoon
 	)
-import random
 
 
 class Warlock(Progression):
@@ -20,11 +19,7 @@ class Warlock(Progression):
 	def features(self, character):
 		features = []
 		# Assign subclass if not already set
-		if not character.Subclass:
-			subclass = choice(subclasses["Warlock"])
-			character.Subclass = subclass
-		else:
-			subclass = character.Subclass
+		subclass = character.Subclass
 
 		level = character.level
 
@@ -50,7 +45,7 @@ class Warlock(Progression):
 		if level >= 3:
 
 			if subclass == "Celestial":
-				patron = random.choice([
+				patron = character.Dice_Bag("training.warlock.patron", namespace="GenLegendLusoris").choice([
 					"Solinar, the Sunforged Champion",         # an Empyrean who led the Bright Legion
 					"Seraphiel, the Radiant Guard",            # a six-winged seraph of Mount Celestia
 					"Mariel, the Trumpet Voice",               # trumpet-bearing Archon of the Fourth Spire
@@ -125,7 +120,7 @@ class Warlock(Progression):
 					""",
 					"Class: Warlock"))
 			if subclass == "Fiend":
-				patron = random.choice([
+				patron = character.Dice_Bag("training.warlock.patron", namespace="GenLegendLusoris").choice([
 					"The Infernal Librarian",	"The Hell Duke",	"The Throne of Chains",
 					"The Whisperer Beneath the Ashes", "The Lord of Flies", "The Soul Collector",
 					"The King of Rot",	"The Vermilion Herald", "The Sovereign",
@@ -153,7 +148,7 @@ class Warlock(Progression):
 					""",
 					"Class: Warlock"))
 			if subclass == "Great Old One":
-				patron = random.choice([
+				patron = character.Dice_Bag("training.warlock.patron", namespace="GenLegendLusoris").choice([
 					"Tharizdun, the Chained God", "Zargon, the Returner",
 					"Hadar, the Dark Hunger", 'Cthulhu, The Great One',
 					"Yugiax, the Sleeper", "Karunash, The Fractured One",
@@ -191,8 +186,8 @@ class Warlock(Progression):
 					""",
 					"Class: Warlock"))
 			if subclass == "Genie":
-				random.seed(character.seed)
-				patron = random.choice([
+				# The same bag the Pact spells are read from in Grimoire_of_Spellcasters.
+				patron = character.Dice_Bag("Warlock.Genie.Patron").choice([
 					"Dao", "Djinni", "Efreeti", "Marid"
 					])
 
@@ -202,7 +197,7 @@ class Warlock(Progression):
 					"Class: Warlock"))
 				if patron == "Djinni":
 					extra_damage = "thunder"
-					vessel = random.choice([
+					vessel = character.Dice_Bag("training.warlock.vessel", namespace="GenLegendLusoris").choice([
 						"ring", "necklace", "lamp", "bottle", "horn",
 						'bone flute', 'pan flute', 'astrolabe',
 						'mirror', 'vial of sand', 'perfume bottle',
@@ -213,7 +208,7 @@ class Warlock(Progression):
 						])
 				if patron == "Efreeti":
 					extra_damage = "fire"
-					vessel = random.choice([
+					vessel = character.Dice_Bag("training.warlock.vessel", namespace="GenLegendLusoris").choice([
 						"ring", "necklace", "lamp", "bottle", 'incense censer',
 						'lantern', 'lighter', 'spice censer', 'snuffbox',
 						'spice jar', 'teapot', 'spice grinder', 'grinder',
@@ -223,7 +218,7 @@ class Warlock(Progression):
 						])
 				if patron == "Marid":
 					extra_damage = "cold"
-					vessel = random.choice([
+					vessel = character.Dice_Bag("training.warlock.vessel", namespace="GenLegendLusoris").choice([
 						"ring", "necklace", "lamp", "bottle", 'conch shell',
 						'chalice', 'calligraphy pen', 'goblet', 'coral',
 						'teapot', 'flask', 'shell horn', 'mirror',
@@ -231,7 +226,7 @@ class Warlock(Progression):
 						])
 				if patron == "Dao":
 					extra_damage = "bludgeoning"
-					vessel = random.choice([
+					vessel = character.Dice_Bag("training.warlock.vessel", namespace="GenLegendLusoris").choice([
 						"ring", "necklace", "lamp", "bottle", "diamond",
 						'hourglass', 'game piece', 'vial of sand', 'diadem',
 						'tiara', 'crown', 'book',  'amulet', 'coin', 'salt shaker',
@@ -279,7 +274,7 @@ class Warlock(Progression):
 					""",
 					"Class: Warlock"))
 			if subclass == "Archfey":
-				patron = random.choice([
+				patron = character.Dice_Bag("training.warlock.patron", namespace="GenLegendLusoris").choice([
 	"Aranella, the Spring Warden",
 	"Sylvenor, the Summer Flame",
 	"Cormora, the Autumn Harbinger",
@@ -639,7 +634,7 @@ finish 1d4 long rests.
 
 		for asi_level in (4, 8, 12, 16):
 			if level >= asi_level:
-				features.extend(ApplyRandomFeats(character, n=1))
+				features.extend(ApplyRandomFeats(character, level=asi_level))
 
 		if level >= 19:
 			feats = ApplyEpicBoon(character)

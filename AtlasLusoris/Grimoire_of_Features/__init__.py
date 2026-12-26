@@ -1,6 +1,5 @@
 # AtlasLusoris/Grimoire_of_Features.py
 # from AtlasLusoris.Grimoire_of_Features import Feature
-import app.random as random
 from typing import Optional
 ABILITY_NAMES = {
 	"STR": "Strength",  "DEX": "Dexterity", "CON": "Constitution",
@@ -116,7 +115,7 @@ def increase_two_highest_below_20(char):
 def _ability_to_increase(char, cap: int = 30):
 	"""
 	Pick an ability to raise: prefer the *highest* one that is still < 30,
-	break ties randomly.
+	break ties by the Character's dice.
 	"""
 	scores = all_ability_scores(char)
 
@@ -125,16 +124,19 @@ def _ability_to_increase(char, cap: int = 30):
 	if not candidates:
 		raise ValueError("All six abilities have reached the cap")
 
-	# ---------- 1. Look for the best *odd* score ----------
-	odd_max = max((v for v in candidates.values() if v % 2), default=None)
-	if odd_max is not None:
-		bucket = [k for k, v in candidates.items() if v == odd_max and v % 2]
-		return random.choice(bucket)
+	# The best odd score, or without one the highest score.
+	pool = [v for v in candidates.values() if v % 2] or list(candidates.values())
+	return _feat_dice(char, "epic_boon.ability").choice(
+			[k for k, v in candidates.items() if v == max(pool)]
+			)
 
-	# ---------- 2. No odd numbers?  Use the highest score ----------
-	even_max = max(candidates.values())                    # guaranteed to exist
-	bucket = [k for k, v in candidates.items() if v == even_max]
-	return random.choice(bucket)
+def _feat_dice(char, purpose: str):
+	"""The Character's own dice for one feat decision."""
+	return char.Dice_Bag(
+			f"feat.{purpose}",
+			version="2024",
+			namespace="GenLegendFeat",
+			)
 
 def raise_stat( char, key: str,	amount: int = 1, cap: int = 30):
 	"""
@@ -192,7 +194,7 @@ def grant_all_skill_proficiency(char):
 def grant_expertise_in_one_skill(char):
 	candidates = [skill for skill in char.skills.get_all_skills() if skill.proficiency_level == 1]
 	if candidates:
-		random.choice(candidates).set_expertise()
+		_feat_dice(char, "epic_boon.expertise").choice(candidates).set_expertise()
 
 # -------- Spell Granting ----------------#
 def grant_spell(spell_name: str, casting_stat: str, uses_per_day: Optional[int] = None):
@@ -369,13 +371,13 @@ def BoonDimensionalTravel():
 		level=19,
 		)
 
-def BoonEnergyResistance():
+def BoonEnergyResistance(char):
 	def Damages():
 		dmg_types = [
 			"Acid", "Cold", "Fire", "Lightning", "Necrotic",
 			"Poison", "Psychic", "Radiant", "Thunder",
 			]
-		chosen = random.sample(dmg_types, 2)
+		chosen = _feat_dice(char, "epic_boon.resistances").sample(dmg_types, 2)
 		return chosen[1], chosen[0]
 
 	def _apply(c):
@@ -423,9 +425,7 @@ def BoonFortitude():
 		key = _ability_to_increase(char)
 		raise_stat(char, key, 1, cap=30)
 		# Add +40 to maximum health
-		print(char.base_health)
 		char.base_health += 40
-		print(char.base_health)
 	return Feat(
 		name="Boon of Fortitude",
 		apply=_apply,
@@ -442,7 +442,7 @@ def BoonFortitude():
 def BoonSpellRecall():
 	def _apply(c):
 		# caster gate is enforced by BuildAvailableBoon
-		key = random.choice(["INT", "WIS", "CHA"])
+		key = _feat_dice(c, "epic_boon.ability").choice(["INT", "WIS", "CHA"])
 		raise_stat(c, key, 1, cap=30)
 
 	return Feat(
@@ -547,13 +547,14 @@ def BoonTruesight():
 	)
 
 # ------------- Selector ------------
-def ApplyRandomFeats(char, n=1):
-	print("Random Feat!")
-	available = list(BuildAvailableFeats(char))
-	chosen = random.sample(available, n)
-	for feat in chosen:
-		feat(char)   # apply .apply() mutation
-	return chosen
+def ApplyRandomFeats(char, level):
+	"""Take the Ability Score Improvement a Guild grants at ``level``."""
+	feat = _feat_dice(char, f"increase.{level}").choice(
+			list(BuildAvailableFeats(char))
+			)
+	feat.level = level
+	feat(char)   # apply .apply() mutation
+	return [feat]
 
 def BuildAvailableBoon(char):
 	"""Yield every epic boon the character is eligible for."""
@@ -564,7 +565,7 @@ def BuildAvailableBoon(char):
 	if "Fighter" in char:
 		yield BoonIrresistibleOffense()
 		yield BoonCombatProwess()
-		yield BoonEnergyResistance()
+		yield BoonEnergyResistance(char)
 		yield BoonFortitude()
 		yield BoonRecovery()
 		yield BoonNightSpirit()
@@ -592,7 +593,7 @@ def BuildAvailableBoon(char):
 	if 'Paladin' in char:
 		yield BoonIrresistibleOffense()
 		yield BoonCombatProwess()
-		yield BoonEnergyResistance()
+		yield BoonEnergyResistance(char)
 		yield BoonFortitude()
 		yield BoonRecovery()
 		yield BoonSpellRecall()
@@ -606,21 +607,21 @@ def BuildAvailableBoon(char):
 		yield BoonIrresistibleOffense()
 		yield BoonCombatProwess()
 		yield BoonDimensionalTravel()
-		yield BoonEnergyResistance()
+		yield BoonEnergyResistance(char)
 		yield BoonFortitude()
 		yield BoonRecovery()
 		yield BoonNightSpirit()
 	if 'Druid' in char:
 		yield BoonCombatProwess()
 		yield BoonDimensionalTravel()
-		yield BoonEnergyResistance()
+		yield BoonEnergyResistance(char)
 		yield BoonRecovery()
 		yield BoonSpellRecall()
 		yield BoonNightSpirit()
 	if 'Warlock' in char:
 		yield BoonCombatProwess()
 		yield BoonDimensionalTravel()
-		yield BoonEnergyResistance()
+		yield BoonEnergyResistance(char)
 		yield BoonRecovery()
 		yield BoonNightSpirit()
 	if 'Sorcerer' in char:
@@ -629,7 +630,7 @@ def BuildAvailableBoon(char):
 		yield BoonNightSpirit()
 	if 'Barbarian' in char:
 		yield BoonIrresistibleOffense()
-		yield BoonEnergyResistance()
+		yield BoonEnergyResistance(char)
 		yield BoonFortitude()
 		yield BoonRecovery()
 		yield BoonNightSpirit()
@@ -639,14 +640,21 @@ def BuildAvailableBoon(char):
 	yield BoonSpeed()
 	yield BoonTruesight()
 
-def ApplyEpicBoon(char, n=1):
-	print("Epic Boom!")
-	available = list(BuildAvailableBoon(char))
-	chosen = random.sample(available, n)
-	for boon in chosen:
-		boon(char)
-		char.features.append(boon)
-	return chosen
+def ApplyEpicBoon(char):
+	"""Take the Epic Boon a Guild grants at level 19."""
+	boon = _feat_dice(char, "epic_boon").choice(
+			list(BuildAvailableBoon(char))
+			)
+	boon(char)
+	return [boon]
+
+def _style_cantrips(char, guild: str):
+	"""The two cantrips a spellcasting Fighting Style teaches."""
+	from AtlasLusoris.Grimoire_of_Spellcasters import SPELL_LISTS
+	return _feat_dice(char, "fighting_style.cantrips").sample(
+			SPELL_LISTS[guild][0],
+			k=2,
+			)
 
 def Fighting_Styles(char=None):
 	styles = {
@@ -674,10 +682,7 @@ def Fighting_Styles(char=None):
 
 	# Only Rangers get access to Druidic Warrior:
 	if char and "Ranger" in char:
-		from AtlasLusoris.Grimoire_of_Spellcasters import SPELL_LISTS
-		# pick two distinct druid cantrips:
-		druid_cantrips = SPELL_LISTS["Druid"][0]
-		chosen = random.sample(druid_cantrips, k=2)
+		chosen = _style_cantrips(char, "Druid")
 
 		# render them as HTML blocks:
 		cantrip_html = "".join(f"<div class='spell'>{c}</div>" for c in chosen)
@@ -687,15 +692,10 @@ def Fighting_Styles(char=None):
 			"They count as Ranger spells for you, and Wisdom is your spellcasting ability for them."
 			+ cantrip_html
 		)
-		if char.level >= 18:
-			styles.pop("Blind Fighting", None)
 
 	# Paladins get access to Blessed Warrior (TCoE, and 2024 PHB):
 	if char and "Paladin" in char:
-		from AtlasLusoris.Grimoire_of_Spellcasters import SPELL_LISTS
-		# pick two distinct cleric cantrips:
-		cleric_cantrips = SPELL_LISTS["Cleric"][0]
-		chosen = random.sample(cleric_cantrips, k=2)
+		chosen = _style_cantrips(char, "Cleric")
 
 		# render them as HTML blocks:
 		cantrip_html = "".join(f"<div class='spell'>{c}</div>" for c in chosen)
@@ -708,52 +708,20 @@ def Fighting_Styles(char=None):
 
 	return styles
 
-def character_fighting_styles(char):
-	"""Return a set of fighting style names the character already has."""
-	style_names = set()
-	for feat in getattr(char, "features", []):
-		if getattr(feat, "name", "") in Fighting_Styles(char):
-			style_names.add(feat.name)
-	return style_names
-
 def add_new_fighting_style(char):
-	# Find styles not possessed yet
-	owned = character_fighting_styles(char)
-	available = [name for name in Fighting_Styles(char) if name not in owned]
-	if not available:
-		print("No new fighting styles to grant!")
-		return None
-	chosen = random.choice(available)
-	
-	# Special handling for Blessed Warrior
-	if chosen == "Blessed Warrior":
-		from AtlasLusoris.Grimoire_of_Spellcasters import SPELL_LISTS
-		cleric_cantrips = SPELL_LISTS["Cleric"][0]
-		chosen_cantrips = random.sample(cleric_cantrips, k=2)
-		
-		def apply_blessed_warrior(c):
-			"""Apply Blessed Warrior cantrips to character's spellcaster."""
-			if hasattr(c, 'spellcaster') and c.spellcaster:
-				if not hasattr(c.spellcaster, 'cantrips_known'):
-					c.spellcaster.cantrips_known = []
-				c.spellcaster.cantrips_known.extend(chosen_cantrips)
-			else:
-				# If no spellcaster exists yet, add to known_spells for later integration
-				if not hasattr(c, 'known_spells'):
-					c.known_spells = []
-				c.known_spells.extend(chosen_cantrips)
-		
-		apply_func = apply_blessed_warrior
-	else:
-		apply_func = lambda c: None  # No mutation needed, pure feature
-	
-	feat = Feat(
+	"""Take one more Fighting Style, never one the Character already has."""
+	owned = char.fighting_styles = getattr(char, "fighting_styles", [])
+	styles = Fighting_Styles(char)
+	available = [name for name in styles if name not in owned]
+	chosen = _feat_dice(char, f"fighting_style.{len(owned) + 1}").choice(available)
+	owned.append(chosen)
+
+	return Feat(
 		name=chosen,
-		apply=apply_func,
-		description=Fighting_Styles(char)[chosen],
+		apply=lambda c: None,
+		description=styles[chosen],
 		source="Fighting Style"
 	)
-	return feat
 
 
 # Ratial Features

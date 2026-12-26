@@ -258,7 +258,13 @@ class Character(Character_Skeleton):
 		for feat in char.features:
 			if not feat:
 				continue
-			key = (getattr(feat, "name", None), getattr(feat, "description", 	None))
+			# The level is part of the key: the same increase taken twice is
+			# two increases.
+			key = (
+					getattr(feat, "name", None),
+					getattr(feat, "description", None),
+					getattr(feat, "level", None),
+					)
 			if key in seen:
 				continue
 			seen.add(key)
@@ -418,6 +424,12 @@ class Character(Character_Skeleton):
 					character,
 					legacy,
 					)
+		# Capstones come last: they raise ability scores, and the increases
+		# taken at earlier levels must not see those scores.
+		Apply_Guild_Trainings(
+				character,
+				capstones=True,
+				)
 		return character
 
 

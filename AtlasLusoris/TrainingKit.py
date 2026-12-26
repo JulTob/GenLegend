@@ -669,11 +669,18 @@ def filter_legacy_features(
 	return kept
 
 
+_CAPSTONE_LEVEL = 20
+
+
 def Apply_Guild_Trainings(
 		char,
+		*,
+		capstones: bool = False,
 		) -> list[type[Training]]:
 	"""
 	Awaken every Training the Character has earned in their Guilds.
+
+	Level 20 lessons wait for a second call with ``capstones=True``.
 
 	Safe to call when a Guild has no catalogue yet — returns [].
 	"""
@@ -728,6 +735,8 @@ def Apply_Guild_Trainings(
 		for training in trainings_for(
 				guild_name
 				):
+			if (training.MIN_LEVEL >= _CAPSTONE_LEVEL) is not capstones:
+				continue
 			if not training_eligible(
 					char,
 					training,

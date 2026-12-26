@@ -38,7 +38,7 @@ class Cleric(Progression):
 					feats.extend(
 						ApplyRandomFeats(
 							character,
-							n=1,
+							level=threshold,
 							) or ()
 						)
 				except Exception:
@@ -57,7 +57,6 @@ class Cleric(Progression):
 				feats.extend(
 					ApplyEpicBoon(
 						character,
-						n=1,
 						) or ()
 					)
 			except Exception:

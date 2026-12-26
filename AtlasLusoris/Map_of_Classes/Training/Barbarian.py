@@ -1,10 +1,8 @@
-from ..Grimoire_of_Health  import roll_health, HIT_DIE_TABLE
+from ..Grimoire_of_Health import roll_health
 from ..Codex_of_Progression import Progression
 
 from AtlasLusoris.Grimoire_of_Features import (
 	Feature,	ApplyRandomFeats,	ApplyEpicBoon)
-
-import random
 
 class Barbarian(Progression):
 	# --- Per‑level number helpers -----------------------------------------
@@ -127,7 +125,10 @@ class Barbarian(Progression):
 			])
 			if subclass == "Storm Herald":
 				auras = ["Desert", "Sea", "Tundra"]
-				aura = random.choice(auras)
+				aura = self.char.Dice_Bag(
+						"training.barbarian.storm_aura",
+						namespace="GenLegendLusoris",
+						).choice(auras)
 				feats.append( Feature("Path of the Storm Herald",
 							"""Barbarians who follow the Path of the Storm Herald
 							learn to transform rage into a mantle of primal magic,
@@ -172,7 +173,7 @@ class Barbarian(Progression):
 							"""))
 		# ---------------- Level 4 ----------------
 		if lvl >= 4:
-			feats.extend(ApplyRandomFeats(self.char, n=1))
+			feats.extend(ApplyRandomFeats(self.char, level=4))
 		# ---------------- Level 5 ----------------
 		if lvl >= 5:
 			self.char.speed += 10
@@ -207,7 +208,7 @@ class Barbarian(Progression):
 			])
 		# ---------------- Level 8 ----------------
 		if lvl >= 8:
-			feats.extend(ApplyRandomFeats(self.char, n=1))
+			feats.extend(ApplyRandomFeats(self.char, level=8))
 		# ---------------- Level 9 ----------------
 		if lvl >= 9:
 			feats.append(Feature("Brutal Strike",
@@ -236,7 +237,7 @@ class Barbarian(Progression):
 				the DC resets to 10."""))
 		# ---------------- Level 12 ----------------
 		if lvl >= 12:
-			feats.extend(ApplyRandomFeats(self.char, n=1))
+			feats.extend(ApplyRandomFeats(self.char, level=12))
 		# ---------------- Level 13 ----------------
 		if lvl >= 13:
 			feats.append(Feature("Improved Brutal Strike",
@@ -279,7 +280,7 @@ class Barbarian(Progression):
 			<br>In addition, your Rage is so fierce that it now lasts for 10 minutes without you needing to do anything to extend it from round to round. Your Rage ends early if you have the Unconscious condition (not just the Incapacitated condition) or don Heavy armor."""))
 		# ---------------- Level 16 ----------------
 		if lvl >= 16:
-			feats.extend(ApplyRandomFeats(self.char, n=1))
+			feats.extend(ApplyRandomFeats(self.char, level=16))
 		# ---------------- Level 17 ----------------
 		if lvl >= 17:
 			feats.append(Feature("Improved Brutal Strike",
@@ -295,7 +296,7 @@ class Barbarian(Progression):
 			can use that score in place of the total."""))
 		# ---------------- Level 19 ----------------
 		if lvl >= 19:
-			feats.extend(ApplyEpicBoon(self.char, n=1))
+			feats.extend(ApplyEpicBoon(self.char))
 		if subclass == "Wildheart":
 			WILDHEART_FLAVOR = {
 					"Bear": "You carry the calm, immovable strength of the forest.",
@@ -312,7 +313,10 @@ class Barbarian(Progression):
 					"Tiger": Feature("Tiger Aspect",  "While raging, you can add 10 feet to your jump distance when you move at least 20 feet."),
 					"Wolf": Feature("Wolf Aspect",  "While raging, your allies have advantage on melee attacks against creatures within 5 feet of you."),
 					}
-				animal = random.choice(list(WILDHEART_ANIMAL_ASPECTS.keys()))
+				animal = self.char.Dice_Bag(
+						"training.barbarian.animal_aspect",
+						namespace="GenLegendLusoris",
+						).choice(list(WILDHEART_ANIMAL_ASPECTS))
 				aspect_feature = WILDHEART_ANIMAL_ASPECTS[animal]
 				aspect_feature.description += f" <br><i>{WILDHEART_FLAVOR[animal]}</i>"
 				feats.append(aspect_feature)

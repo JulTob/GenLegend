@@ -1,18 +1,15 @@
-from ..Grimoire_of_Health  import roll_health, HIT_DIE_TABLE
+from ..Grimoire_of_Health import roll_health
 from ..Codex_of_Progression import Progression
 
 from AtlasLusoris.Grimoire_of_Features import *
-from random import choice, sample
-import random
 from typing import List
-from AtlasLusoris.Map_of_Classes.Scroll_of_Constants import SUBCLASSES
 class Druid(Progression):
 	HIT_DIE = 8
 
 	def features(self, character):
 		feats: List[Feature] = []
 		level = character.Level
-		subclass = character.Subclass or choice(SUBCLASSES["Druid"])
+		subclass = character.Subclass
 		if level >= 2:
 			roll_health(character)
 
@@ -141,7 +138,7 @@ class Druid(Progression):
 					powers of the cosmos.
 					""",
 					"Class: Druid"))
-				MapForm = random.choice([
+				MapForm = character.Dice_Bag("training.druid.star_map", namespace="GenLegendLusoris").choice([
 					"A scroll bearing depictions of constellations.",
 					"A stone tablet with fine holes drilled through it.",
 					"An owlbear hide tooled with stellar symbols.",
@@ -225,7 +222,7 @@ class Druid(Progression):
 						You can use this Reaction a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.
 						""",
 						"Class: Druid"))
-					if random.choice([True, False]):
+					if character.Dice_Bag("training.druid.cosmic_omen", namespace="GenLegendLusoris").choice([True, False]):
 						feats.append(Feature(f"Cosmic Omen: Weal (even).",
 							f"""
 							Whenever a creature you can see within 30 feet of you is about to make a D20 Test, you can take a Reaction to roll 1d6 and add the number rolled to the total.
@@ -249,7 +246,7 @@ class Druid(Progression):
 					f"You gain the subclass features of the Circle of the {subclass}.",
 					"Class: Druid"))
 		if level >= 4:
-			feats += ApplyRandomFeats(character, n=1)
+			feats += ApplyRandomFeats(character, level=4)
 		if level >= 5:
 			feats.append(Feature(f"Wild Resurgence",
 				f"""
@@ -263,7 +260,7 @@ class Druid(Progression):
 				""",
 				"Class: Druid"))
 		if level >= 7:
-			if random.choice([True, False]):
+			if character.Dice_Bag("training.druid.elemental_fury", namespace="GenLegendLusoris").choice([True, False]):
 				feats.append(Feature(f"Elemental Fury: Potent Spellcasting.",
 				f"""
 				The might of the elements flows through you.
@@ -280,11 +277,11 @@ class Druid(Progression):
 					"Class: Druid"))
 
 		if level >= 8:
-			feats += ApplyRandomFeats(character, n=1)
+			feats += ApplyRandomFeats(character, level=8)
 		if level >= 12:
-			feats += ApplyRandomFeats(character, n=1)
+			feats += ApplyRandomFeats(character, level=12)
 		if level >= 16:
-			feats += ApplyRandomFeats(character, n=1)
+			feats += ApplyRandomFeats(character, level=16)
 		if level >= 19:
 			feats += ApplyEpicBoon(character)
 		if level >= 20:

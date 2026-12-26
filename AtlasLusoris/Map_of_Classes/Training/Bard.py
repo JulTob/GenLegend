@@ -53,7 +53,7 @@ class Bard(Progression):
 					feats.extend(
 						ApplyRandomFeats(
 							self.char,
-							n=1,
+							level=asi_level,
 							)
 						)
 
@@ -61,7 +61,6 @@ class Bard(Progression):
 				feats.extend(
 					ApplyEpicBoon(
 						self.char,
-						n=1,
 						)
 					)
 

@@ -1,4 +1,4 @@
-from ..Grimoire_of_Health  import roll_health, HIT_DIE_TABLE
+from ..Grimoire_of_Health import roll_health
 from ..Codex_of_Progression import Progression
 
 from AtlasLusoris.Grimoire_of_Features import (
@@ -24,7 +24,7 @@ class Rogue(Progression):
 	def features(self, character):
 		feats = []
 		level = character.Level
-		subclass = character.Subclass or choice(subclasses.get("Rogue", ["Thief"]))
+		subclass = character.Subclass
 		# === LEVEL 1 ===
 		if level >= 1:
 			# Sneak Attack
@@ -155,7 +155,7 @@ class Rogue(Progression):
 					"""))
 		# === LEVEL 4 ===
 		if level >= 4:
-			feats += ApplyRandomFeats(character, n=1)
+			feats += ApplyRandomFeats(character, level=4)
 		# === LEVEL 5 ===
 		if level >= 5:
 			feats.append(_lesson("Cunning Strike", 5,
@@ -203,7 +203,7 @@ if you have the Incapacitated condition.
 				))
 		# === LEVEL 8 ===
 		if level >= 8:
-			feats += ApplyRandomFeats(character, n=1)
+			feats += ApplyRandomFeats(character, level=8)
 		# === LEVEL 9 ===
 		if level >= 9:
 
@@ -236,7 +236,7 @@ You gain the following Cunning Strike option. <br>
 					"""))
 		# === LEVEL 10 ===
 		if level >= 10:
-			feats += ApplyRandomFeats(character, n=1)
+			feats += ApplyRandomFeats(character, level=10)
 		# === LEVEL 11 ===
 		if level >= 11:
 			feats.append(_lesson(
@@ -248,7 +248,7 @@ You can use up to two Cunning Strike effects when you deal Sneak Attack damage, 
 
 		# === LEVEL 12 ===
 		if level >= 12:
-			feats += ApplyRandomFeats(character, n=1)
+			feats += ApplyRandomFeats(character, level=12)
 		# === LEVEL 13 ===
 		if level >= 13:
 
@@ -308,7 +308,7 @@ Your cunning mind is exceptionally difficult to control. You gain proficiency in
 			))
 		# === LEVEL 16 ===
 		if level >= 16:
-			feats += ApplyRandomFeats(character, n=1)
+			feats += ApplyRandomFeats(character, level=16)
 		# === LEVEL 17 ===
 		if level >= 17:
 			if character.subclass == "Arcane Trickster":
@@ -349,7 +349,7 @@ No attack roll can have Advantage against you unless you have the Incapacitated 
 			))
 		# === LEVEL 19 ===
 		if level >= 19:
-			feats += ApplyEpicBoon(character, n=1)
+			feats += ApplyEpicBoon(character)
 		# === LEVEL 20 ===
 		if level >= 20:
 			feats.append(_lesson(
