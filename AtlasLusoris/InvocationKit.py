@@ -531,46 +531,50 @@ def Apply_Warlock_Invocations(
 					) != "Warlock"
 			):
 		return []
-	need = warlock_invocations_known(
-			level_in_guild(
-					char,
-					"Warlock",
-					)
-			or getattr(
-					char,
-					"level",
-					1,
-					)
+	rank = level_in_guild(
+			char,
+			"Warlock",
 			)
-	applied = []
-	already = [
+	applied = [
 			tag
 			for tag in _INVOCATION_DECLARATIONS
 			if char in tag
 			]
-	applied.extend(
-			already
-			)
-	while len(
-			applied
-			) < need:
-		pool = available_invocations(
-				char
-				)
-		if not pool:
-			break
-		pick = char.Accept(
-				pool
-				)
-		if (
-				char in pick
-				and pick not in applied
+	reached = char.level
+
+	# Learn them in the order the levels grant them, each from what a Warlock
+	# of that level could pick: a later level then never changes an earlier
+	# pick.
+	try:
+		for level in range(
+				1,
+				rank + 1,
 				):
-			applied.append(
-					pick
-					)
-		else:
-			break
+			char.level = level
+			while len(
+					applied
+					) < warlock_invocations_known(
+					level
+					):
+				pool = available_invocations(
+						char
+						)
+				if not pool:
+					break
+				applied.append(
+						char.Accept(
+								pool,
+								dice=char.Dice_Bag(
+										f"warlock.invocation.{len(applied) + 1}",
+										version="2024",
+										namespace="GenLegendMagic",
+										),
+								)
+						)
+	finally:
+		char.level = reached
+
+	# At the Warlock's real level: an Origin feat such as Tough counts it.
 	Settle_Invocations(
 			char
 			)
@@ -587,24 +591,35 @@ def Settle_Invocations(
 	so Lessons of the First Ones records a debt instead of granting its Origin
 	feat inline.  This settles it from outside any Imprint.
 	"""
-	from AtlasLusoris.FeaturesKit import Grant_Origin_Feat
-	owed = int(
-			getattr(
-					char,
-					"owed_origin_feats",
-					0,
-					)
-			)
+	from AtlasLusoris.FeaturesKit import Grant_Origin_Feat, ORIGIN_FEATS
 	granted = []
-	while owed > 0:
+	while getattr(
+			char,
+			"owed_origin_feats",
+			0,
+			) > 0:
+		choices = sorted(
+				ORIGIN_FEATS
+				)
+		char.Dice_Bag(
+				"warlock.lessons_of_the_first_ones",
+				version="2024",
+				namespace="GenLegendFeat",
+				).shuffle(
+				choices
+				)
 		granted.append(
 				Grant_Origin_Feat(
 						char,
+						next(
+								name
+								for name in choices
+								if char not in ORIGIN_FEATS[ name ]
+								),
 						source="Invocation — Lessons of the First Ones",
 						)
 				)
-		owed -= 1
-	char.owed_origin_feats = 0
+		char.owed_origin_feats -= 1
 	return granted
 
 

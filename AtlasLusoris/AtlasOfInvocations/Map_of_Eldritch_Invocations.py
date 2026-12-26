@@ -66,7 +66,8 @@ FiendishVigor = Make_Invocation(
 LessonsOfTheFirstOnes = Make_Invocation(
 	name='Lessons of the First Ones',
 	min_level=2,
-	description='You have manifested your life experiences into an Origin feat of your choice (see Origin Feats in FeaturesKit).',
+	description='You have manifested your life experiences into an Origin feat of your choice.',
+	origin_feat=True,
 	)
 
 MaskOfManyFaces = Make_Invocation(
@@ -103,7 +104,7 @@ EldritchSmite = Make_Invocation(
 	name='Eldritch Smite',
 	min_level=5,
 	description='Once per turn when you hit a creature with your pact weapon, you can expend a Pact Magic slot to deal an extra 1d8 Force damage, plus 1d8 per spell slot level, and you can knock the target Prone if it is Huge or smaller.',
-	requires='Pact of the Blade',
+	requires=PactOfTheBlade,
 	)
 
 GazeOfTwoMinds = Make_Invocation(
@@ -122,7 +123,7 @@ InvestmentOfTheChainMaster = Make_Invocation(
 	name='Investment of the Chain Master',
 	min_level=5,
 	description='When you cast Find Familiar, you infuse the familiar with additional vigor: it gains a Fly or Swim Speed of 40 feet (your choice when you cast), you can command it to Attack as a Bonus Action, its weapon attacks can deal Necrotic or Radiant damage, it uses your spell save DC, and you can take a Reaction to grant it Resistance to damage from one attack.',
-	requires='Pact of the Chain',
+	requires=PactOfTheChain,
 	)
 
 MasterOfMyriadForms = Make_Invocation(
@@ -141,7 +142,7 @@ ThirstingBlade = Make_Invocation(
 	name='Thirsting Blade',
 	min_level=5,
 	description='You can attack with your pact weapon twice, instead of once, whenever you take the Attack action on your turn.',
-	requires='Pact of the Blade',
+	requires=PactOfTheBlade,
 	)
 
 WhispersOfTheGrave = Make_Invocation(
@@ -154,14 +155,14 @@ GiftOfTheProtectors = Make_Invocation(
 	name='Gift of the Protectors',
 	min_level=9,
 	description="Your Book of Shadows gains names (a number equal to your Charisma modifier, minimum of one). When a named creature drops to 0 Hit Points but isn't killed outright, that creature's Hit Points instead change to 1. Once this Invocation saves a creature, it can't do so again until you finish a Long Rest.",
-	requires='Pact of the Tome',
+	requires=PactOfTheTome,
 	)
 
 Lifedrinker = Make_Invocation(
 	name='Lifedrinker',
 	min_level=9,
 	description='Once per turn when you hit a creature with your pact weapon, you can deal an extra 1d6 Necrotic, Psychic, or Radiant damage (your choice). You can also expend one of your Hit Point Dice to regain Hit Points equal to the roll plus your Constitution modifier (minimum of 1).',
-	requires='Pact of the Blade',
+	requires=PactOfTheBlade,
 	)
 
 VisionsOfDistantRealms = Make_Invocation(
@@ -174,7 +175,7 @@ DevouringBlade = Make_Invocation(
 	name='Devouring Blade',
 	min_level=12,
 	description='The extra attack from Thirsting Blade becomes two extra attacks instead of one (three attacks total with your pact weapon when you take the Attack action).',
-	requires='Thirsting Blade',
+	requires=ThirstingBlade,
 	)
 
 WitchSight = Make_Invocation(
