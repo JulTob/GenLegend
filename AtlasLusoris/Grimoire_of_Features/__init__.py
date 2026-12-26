@@ -756,73 +756,6 @@ def add_new_fighting_style(char):
 	return feat
 
 
-# ── Weapon-Mastery properties (PHB ’24, p. 214) ───────────────────────────
-def Weapon_Masteries():
-	return {
-		"Weapon Mastery: Cleave":
-			"""After you hit, you may make one extra melee attack
-			against a second creature
-			within 5 ft of the first (once per turn, no ability-mod
-			to damage).""",
-		"Weapon Mastery: Graze":
-			"""If your attack roll misses, the target still
-			takes damage equal to the
-			ability modifier you used for the attack.""",
-		"Weapon Mastery: Nick":
-			"""The Light-property extra attack can be made
-			during the Attack action instead
-			of as a Bonus Action (once per turn).""",
-		"Weapon Mastery: Push":
-			"""On a hit you may push the target
-			(Large or smaller) up to 10 ft
-			 straight away.""",
-		"Weapon Mastery: Sap":
-			"""On a hit the target has
-			Disadvantage on its next attack
-			roll before your next turn.""",
-		"Weapon Mastery: Slow":
-			"""On a hit the target’s speed
-			is reduced by 10 ft until the
-			 start of your next turn.""",
-		"Weapon Mastery: Topple":
-			"""On a hit you may force a CON save
-			(DC 8 + ability-mod + PB);
-			on a fail the target falls Prone.""",
-		"Weapon Mastery: Vex":
-			"""On a hit you have Advantage on your next attack roll
-			against that creature before the end of your next turn.""",
-	}
-
-def character_weapon_masteries(char):
-	"""Return the set of Weapon-Mastery names the character already has."""
-	owned = set()
-	for feat in getattr(char, "features", []):
-		if feat.name in Weapon_Masteries():
-			owned.add(feat.name)
-	return owned
-
-def add_new_weapon_mastery(char):
-	"""
-	Give the character ONE random Weapon-Mastery property they don’t yet own.
-	Returns the `Feat` object, or `None` if no masteries remain.
-	"""
-	owned     = character_weapon_masteries(char)
-	available = [name for name in Weapon_Masteries() if name not in owned]
-	if not available:
-		print("No new weapon masteries to grant!")
-		return None
-
-	name = random.choice(available)
-	feat = Feat(
-		name=name,
-		apply=lambda c: None,                          # pure feature, no mutation
-		description=Weapon_Masteries()[name],
-		source="Weapon Mastery",
-	)
-	char.features.append(feat)
-	print(f"Gained Weapon Mastery: {name}")
-	return feat
-
 # Ratial Features
 def HealingHands():
 	def apply(char):
@@ -864,21 +797,6 @@ def LightBearer():
 		source="Species Feature"
 	)
 
-
-
-# Blueprints
-# ---- General Pattern for Features/Boons ----
-def generic_stat_boost_boon(name, desc):
-	def _apply(char):
-		key = _ability_to_increase(char)
-		raise_stat(char, key, 1, cap=30)
-	return Feat(
-		name=name,
-		apply=_apply,
-		description=desc,
-		source="Epic Boon",
-		level=19,
-	)
 
 
 def Lucky():
@@ -1180,77 +1098,3 @@ def Resourceful():
 		description="You have Heroic Inspiration after every Long Rest.",
 		source="Species Feature",
 		)
-
-def MagicInitiate(class_name: str):
-	"""
-	Build a Magic-Initiate feat for Cleric / Druid / Wizard.
-	"""
-
-	from AtlasLusoris.Grimoire_of_Spellcasters import spellcaster, SPELL_LISTS
-	import html   # std-lib; we’ll use html.escape for safety
-	import random
-
-	# ---------- skeleton feat (description will be patched later) ----------
-	feat = Feat(
-		name = f"Magic Initiate ({class_name})",
-		apply = None,   # we overwrite below
-		description = (
-			f"You learn two cantrips and one 1st-level spell from the "
-			f"{class_name} list (shown once you take the feat). "
-			"You can cast the 1st-level spell once without a spell slot "
-			"and regain that use after a Long Rest."
-		),
-		source = "Feat",
-		level  = 1,
-	)
-
-	# ---------- real apply()  ---------------------------------------------
-	def apply(char, _feat = feat):
-		# Ensure the character has a Spellcaster object
-		if not getattr(char, "spellcaster", None):
-			char.spellcaster = spellcaster(char)
-
-		sc  = char.spellcaster
-		if char.spellcaster is None:
-			return
-		lst = SPELL_LISTS.get(class_name, {})
-
-		cantrips_pool = lst.get(0, [])
-		first_pool    = lst.get(1, [])
-
-		chosen_cantrips = random.sample(cantrips_pool, min(2, len(cantrips_pool)))
-		chosen_first    = random.choice(first_pool) if first_pool else None
-
-		# Record on the spell-list
-		sc.spells_known.extend(chosen_cantrips)
-		if chosen_first:
-			sc.spells_known.append(chosen_first)
-
-		# Update feat text so it prints the actual spells
-		bullets  = "".join(f"<div class='spell'>{s}</div>" for s in chosen_cantrips)
-		mod = "Wisdom"
-		if class_name == "Wizard": mod = "Intelligence"
-		if chosen_first:
-			bullets += f"<div class='spell'>{chosen_first}</div>"
-		_feat.description = (
-			f"You learn two cantrips and one 1st-level spell from the "
-			f"{class_name} list (shown once you take the feat). "
-			"You can cast the 1st-level spell once without a spell slot "
-			"and regain that use after a Long Rest. <br> "
-			f"""<b>Gained Spells:</b>
-			{bullets}"""
-			"You can cast the 1st-level spell in this list once per Long Rest.<br> "
-			f"<b>{mod}</b> is your spellcasting ability for these spells."
-		)
-
-		# Track limited use so your casting logic can check it
-		char.magic_initiate_uses = { "spell": chosen_first, "remaining": 1 }
-
-	# plug the real apply function into the feat object
-	feat.apply = apply
-	return feat
-
-
-MagicInitiateCleric = lambda: MagicInitiate("Cleric")
-MagicInitiateDruid  = lambda: MagicInitiate("Druid")
-MagicInitiateWizard = lambda: MagicInitiate("Wizard")
