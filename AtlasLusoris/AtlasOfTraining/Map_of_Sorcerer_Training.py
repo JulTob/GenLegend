@@ -443,9 +443,21 @@ def _draconic_resilience_entry(
 def _apply_draconic_resilience(
 		char,
 		) -> None:
-	"""Grow the scales: the Armor Class rule is its own Tag."""
+	"""Grow the scales, whose Armor Class rule is its own Tag, and the body."""
 	Draconic_Resilience(
 			char
+			)
+	sources = {
+			**getattr(
+					char,
+					"bonus_health_sources",
+					{},
+					),
+			"Draconic Resilience": 1,
+			}
+	char.bonus_health_sources = sources
+	char.bonus_health_per_level = sum(
+			sources.values()
 			)
 
 
