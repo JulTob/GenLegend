@@ -328,7 +328,7 @@ def BuildAvailableFeats(char):
 	if char.abilities.STR < 19 and (IsStrong):
 		yield Feat("Increased Strength", 		add_strength, 		"You gain +2 Strength.")
 	if char.abilities.INT < 19 and (IsIntelligent):
-		yield Feat("Increased Intellicence", 	add_intelligence, 	"You gain +2 Intelligence.")
+		yield Feat("Increased Intelligence", 	add_intelligence, 	"You gain +2 Intelligence.")
 	if char.abilities.CHA < 19 and IsCharismatic:
 		yield Feat("Increased Charisma", 		add_charisma, 		"You gain +2 Charisma.")
 	if char.abilities.WIS < 19 and IsWise:
