@@ -104,14 +104,14 @@ class Barbarian(Progression):
 					Whenever you finish a Long Rest, you can practice weapon
 					drills and change one of those weapon choices."""
 					)))
-		# ---------------- Level 2 ----------------
+		# ---------------- Level 2 ----------------
 		if lvl >= 2:
 			roll_health(self.char)
 			feats.extend([
 				Feature("Danger Sense", "You gain an uncanny sense of when things aren't as they should be, giving you an edge when you dodge perils. You have Advantage on Dexterity saving throws unless you have the Incapacitated condition."),
 				Feature("Reckless Attack", "You can throw aside all concern for defense to attack with increased ferocity. When you make your first attack roll on your turn, you can decide to attack recklessly. Doing so gives you Advantage on attack rolls using Strength until the start of your next turn, but attack rolls against you have Advantage during that time."),
 				])
-		# ---------------- Level 3 ----------------
+		# ---------------- Level 3 ----------------
 		if lvl >= 3:
 			# The extra ability is set in the character creation set_Skills()
 			feats.extend([Feature("Primal Knowledge",
@@ -170,10 +170,10 @@ class Barbarian(Progression):
 							this class, increasing to 3 at 5th level,
 							4 at 10th level, 5 at 15th level, and 6 at 20th level.
 							"""))
-		# ---------------- Level 4 ----------------
+		# ---------------- Level 4 ----------------
 		if lvl >= 4:
 			feats.extend(ApplyRandomFeats(self.char, n=1))
-		# ---------------- Level 5 ----------------
+		# ---------------- Level 5 ----------------
 		if lvl >= 5:
 			self.char.speed += 10
 			feats.extend([
@@ -182,7 +182,7 @@ class Barbarian(Progression):
 				Feature("Fast Movement",
 					"Your speed increases by 10 feet while you aren't wearing Heavy armor."),
 			])
-		# ---------------- Level 6 ----------------
+		# ---------------- Level 6 ----------------
 		if lvl >= 6:
 			if subclass == "Storm Herald":
 				if aura == "Desert":
@@ -197,7 +197,7 @@ class Barbarian(Progression):
 					feats.append(Feature("Storm Soul: Tundra",
 							""" You gain resistance to cold damage, and you don't suffer the effects of extreme cold, as described in the Dungeon Master's Guide. Moreover, as an action, you can touch water and turn a 5-foot cube of it into ice, which melts after 1 minute. This action fails if a creature is in the cube.
 							"""))
-		# ---------------- Level 7 ----------------
+		# ---------------- Level 7 ----------------
 		if lvl >= 7:
 			feats.extend([
 				Feature("Feral Instinct",
@@ -205,10 +205,10 @@ class Barbarian(Progression):
 				Feature("Instinctive Pounce",
 					"As part of the Bonus Action you take to enter your Rage, you can move up to half your Speed."),
 			])
-		# ---------------- Level 8 ----------------
+		# ---------------- Level 8 ----------------
 		if lvl >= 8:
 			feats.extend(ApplyRandomFeats(self.char, n=1))
-		# ---------------- Level 9 ----------------
+		# ---------------- Level 9 ----------------
 		if lvl >= 9:
 			feats.append(Feature("Brutal Strike",
 			"""If you use Reckless Attack, you can forgo any Advantage on one Strength-based attack roll of your choice on your turn. The chosen attack roll mustn't have Disadvantage.
@@ -216,14 +216,14 @@ class Barbarian(Progression):
 			You have the following effect options:
 			<br><b>Forceful Blow.</b> The target is pushed 15 feet straight away from you. You can then move up to half your Speed straight toward the target without provoking Opportunity Attacks.
 			<br><b>Hamstring Blow.</b> The target's Speed is reduced by 15 feet until the start of your next turn. A target can be affected by only one Hamstring Blow at a time—the most recent one."""))
-		# ---------------- Level 10 ----------------
+		# ---------------- Level 10 ----------------
 		if lvl >= 10:
 			if subclass == "Storm Herald":
 				feats.append(Feature("Shielding Storm",
 					"""At 10th level, you learn to use your mastery of the storm to protect others.
 					Each creature of your choice has the damage resistance you gained from the
 					Storm Soul feature while the creature is in your Storm Aura."""))
-		# ---------------- Level 11 ----------------
+		# ---------------- Level 11 ----------------
 		if lvl >= 11:
 			feats.append(Feature("Relentless Rage",
 				f"""Your Rage can keep you fighting despite grievous wounds.
@@ -234,17 +234,17 @@ class Barbarian(Progression):
 				Each time you use this feature after the first, the
 				DC increases by 5. When you finish a Short or Long Rest,
 				the DC resets to 10."""))
-		# ---------------- Level 12 ----------------
+		# ---------------- Level 12 ----------------
 		if lvl >= 12:
 			feats.extend(ApplyRandomFeats(self.char, n=1))
-		# ---------------- Level 13 ----------------
+		# ---------------- Level 13 ----------------
 		if lvl >= 13:
 			feats.append(Feature("Improved Brutal Strike",
 				"""You have honed new ways to attack furiously.
 				The following effects are now among your Brutal Strike options.
 				<br><b>Staggering Blow.</b> The target has Disadvantage on the next saving throw it makes, and it can't make Opportunity Attacks until the start of your next turn.
 				<br><b>Sundering Blow.</b> Before the start of your next turn, the next attack roll made by another creature against the target gains a +5 bonus to the roll. An attack roll can gain only one Sundering Blow bonus."""))
-		# ---------------- Level 14 ----------------
+		# ---------------- Level 14 ----------------
 		if lvl >= 14:
 			if subclass == "Storm Herald":
 				if aura == "Desert":
@@ -272,28 +272,28 @@ class Barbarian(Progression):
 							0 until the start of your next turn, as magical
 							frost covers it.
 							"""))
-		# ---------------- Level 15 ----------------
+		# ---------------- Level 15 ----------------
 		if lvl >= 15:
 			feats.append(Feature("Persistent Rage",
 			"""When you roll Initiative, you can regain all expended uses of Rage. After you regain uses of Rage in this way, you can't do so again until you finish a Long Rest.
 			<br>In addition, your Rage is so fierce that it now lasts for 10 minutes without you needing to do anything to extend it from round to round. Your Rage ends early if you have the Unconscious condition (not just the Incapacitated condition) or don Heavy armor."""))
-		# ---------------- Level 16 ----------------
+		# ---------------- Level 16 ----------------
 		if lvl >= 16:
 			feats.extend(ApplyRandomFeats(self.char, n=1))
-		# ---------------- Level 17 ----------------
+		# ---------------- Level 17 ----------------
 		if lvl >= 17:
 			feats.append(Feature("Improved Brutal Strike",
 			"""The extra damage of your Brutal Strike increases
 			to 2d10. In addition, you can use two different Brutal
 			Strike effects whenever you use your Brutal Strike
 			feature."""))
-		# ---------------- Level 18 ----------------
+		# ---------------- Level 18 ----------------
 		if lvl >= 18:
 			feats.append(Feature("Indomitable Might",
 			"""If your total for a Strength check or Strength
 			saving throw is less than your Strength score, you
 			can use that score in place of the total."""))
-		# ---------------- Level 19 ----------------
+		# ---------------- Level 19 ----------------
 		if lvl >= 19:
 			feats.extend(ApplyEpicBoon(self.char, n=1))
 		if subclass == "Wildheart":
