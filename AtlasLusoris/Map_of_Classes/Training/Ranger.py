@@ -96,6 +96,7 @@ class Ranger(Progression):
 				"""You can attack twice when taking the Attack action.""" ))
 
 		if level >= 6:
+			character.speed += 10
 			features.append(Feature("Roving",
 				"""+10 ft speed while not in heavy armor. Gain Swim and Climb speeds equal to your base speed.""" ))
 

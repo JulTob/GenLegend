@@ -175,6 +175,7 @@ class Barbarian(Progression):
 			feats.extend(ApplyRandomFeats(self.char, n=1))
 		# ---------------- Level 5 ----------------
 		if lvl >= 5:
+			self.char.speed += 10
 			feats.extend([
 				Feature("Extra Attack",
 					"You can attack twice instead of once whenever you take the Attack action on your turn."),
