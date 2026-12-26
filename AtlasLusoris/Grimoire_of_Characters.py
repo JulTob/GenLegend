@@ -332,7 +332,13 @@ class Character(Character_Skeleton):
 	@property
 	@minion
 	def health(char):
-		result = char.base_health + Modifier(char.AS.CON) * char.level
+		constitution = Modifier(char.AS.CON)
+		result = char.base_health + constitution
+		# Every level is worth at least 1 Hit Point, however frail the Hero.
+		result += sum(
+			max(1, roll + constitution)
+			for roll in char.hit_point_rolls
+			)
 		# Anything that grants Hit Points per level (Dwarven Toughness today,
 		# the Tough feat tomorrow) adds itself to bonus_health_sources, and is
 		# summed onto bonus_health_per_level.  Nothing here needs to know which.
@@ -359,6 +365,7 @@ class Character(Character_Skeleton):
 		from AtlasLusoris.Map_of_Classes import health_dice
 		dice_value = health_dice(char.char_class)
 		char.base_health = dice_value
+		char.hit_point_rolls = []
 		return char
 
 	@minion

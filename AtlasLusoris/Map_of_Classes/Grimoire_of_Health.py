@@ -1,5 +1,3 @@
-from AtlasLudus.Map_of_Dice import Dice
-
 HIT_DIE_TABLE = {
 	"Barbarian": 12,
 	"Fighter": 10, "Paladin": 10, "Ranger": 10,
@@ -10,10 +8,20 @@ HIT_DIE_TABLE = {
 	}
 
 def roll_health(character):
-	dice_value = health_dice(character.char_class)
-	level = character.Level
-	for lvl in range(1,level):
-		character.base_health += Dice(D=dice_value)
+	"""
+	Roll one Hit Die for every level after the first.
+
+	Each level has its own Dice Bag, so gaining a level never re-rolls the
+	Hit Points of the levels before it.
+	"""
+	die = health_dice(character.char_class)
+	character.hit_point_rolls = [
+			character.Dice_Bag(
+					f"hit_points.level.{level}",
+					namespace="GenLegendLusoris",
+					).randint(1, die)
+			for level in range(2, character.level + 1)
+			]
 
 
 def health_dice(class_name: str) -> int:
