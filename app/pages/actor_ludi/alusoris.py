@@ -127,6 +127,7 @@ async def show(request: Request) -> Response:
                     lair_renderer=Lair,
                     region_renderer=Region,
                     ),
+            guild=character.char_class,
             )
 
 

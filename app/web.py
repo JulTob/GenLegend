@@ -33,8 +33,8 @@ def level_from(value: Any, default: int) -> int:
         return default
 
 
-def page(title: str, *content, status: int = 200) -> HTMLResponse:
-    return HTMLResponse(render_page(title, *content), status_code=status)
+def page(title: str, *content, guild: str | None = None, status: int = 200) -> HTMLResponse:
+    return HTMLResponse(render_page(title, *content, guild=guild), status_code=status)
 
 
 def go_to(path: str) -> RedirectResponse:

@@ -7,6 +7,7 @@ from pathlib import Path
 from htmltools import Tag
 from htmltools import tags
 
+from app.components.loader import guild_emblem
 from app.components.loader import loader_panel
 from app.publish_scope import PLAYER_ONLY_PUBLISH
 
@@ -104,13 +105,15 @@ def _footer() -> Tag:
             )
 
 
-def render_page(title: str, *content) -> str:
-    """The whole document for one page."""
+def render_page(title: str, *content, guild: str | None = None) -> str:
+    """The whole document for one page; a Guild lends it its emblem."""
     document = tags.html(
             {"lang": "en"},
             _head(f"{title} · Gen Legend"),
             tags.body(
+                    {"data-guild": guild} if guild else {},
                     loader_panel(),
+                    guild_emblem(guild) if guild else None,
                     _header(),
                     tags.main({"class": "leaf"}, *content),
                     _footer(),
