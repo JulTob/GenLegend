@@ -7,6 +7,10 @@ from AtlasLusoris.Grimoire_of_Features import (
 	ApplyEpicBoon
 	)
 
+def _lesson(name, level, description):
+	"""One Rogue lesson, with the level it is learned at."""
+	return Feature(name, description, source="Class: Rogue", level=level)
+
 class Rogue(Progression):
 	HIT_DIE = 8
 
@@ -24,7 +28,7 @@ class Rogue(Progression):
 		# === LEVEL 1 ===
 		if level >= 1:
 			# Sneak Attack
-			feats.append(Feature(
+			feats.append(_lesson(
 				"Sneak Attack", 1,
 				f"""Once per turn, you can deal an extra
 				<b>{self.sneak_attack_dice(level)}</b>
@@ -45,7 +49,7 @@ class Rogue(Progression):
 				would activate it.
 				"""
 			))
-			feats.append(Feature(
+			feats.append(_lesson(
 				"Weapon Mastery", 1,
 				"""
 				Your training with weapons allows you to use the mastery properties of two kinds of weapons of your choice with which you have proficiency.
@@ -54,7 +58,7 @@ class Rogue(Progression):
 		# === LEVEL 2 ===
 		if level >= 2:
 			roll_health(self.char)
-			feats.append(Feature(
+			feats.append(_lesson(
 				"Cunning Action", 2,
 				"""
 				Your quick thinking and agility allow you to move and act quickly. On your turn, you can take one of the following actions as a <i>Bonus Action</i>:
@@ -68,13 +72,13 @@ class Rogue(Progression):
 		# === LEVEL 3 ===
 		if level >= 3:
 			feats += [
-				Feature("Steady Aim", 3,
+				_lesson("Steady Aim", 3,
 					"""
 					As a Bonus Action, you give yourself Advantage on your next attack roll on the current turn. You can use this feature only if you haven't moved during this turn, and after you use it, your Speed is 0 until the end of the current turn.					""")
 					]
 			if character.subclass == "Arcane Trickster":
 				from AtlasMagia.Lodge_of_Spells import MageHand
-				feats.append(Feature(
+				feats.append(_lesson(
 					"Arcane Trickster", 3,
 					f"""
 					Some Rogues enhance their fine-honed skills of stealth and
@@ -83,7 +87,7 @@ class Rogue(Progression):
 					as pickpockets and burglars, while others are pranksters.
 					"""
 					))
-				feats.append(Feature(
+				feats.append(_lesson(
 					"Mage Hand Legerdemain", 3,
 					f"""
 					You know the <i>Mage Hand</i> cantrip. <br>
@@ -98,7 +102,7 @@ class Rogue(Progression):
 					))
 
 			if character.subclass == "Assassin":
-				feats.append(Feature(	"Assassin", 3,
+				feats.append(_lesson(	"Assassin", 3,
 					f"""
 					An Assassin's training focuses on using stealth,
 					poison, and disguise to eliminate foes with deadly
@@ -109,7 +113,7 @@ class Rogue(Progression):
 					enemies.
 					"""
 					))
-				feats.append(Feature("Assassinate", 3,
+				feats.append(_lesson("Assassinate", 3,
 					f"""
 					You're adept at ambushing a target, granting you the
 					following benefits. <br>
@@ -125,7 +129,7 @@ class Rogue(Progression):
 				# Training Tag in AtlasOfTraining/Map_of_Rogue_Training.py.
 
 			if character.subclass == "Thief":
-				feats.append(Feature(	"Thief", 3,
+				feats.append(_lesson(	"Thief", 3,
 					f"""
 					A mix of burglar, treasure hunter, and explorer, you are
 					the epitome of an adventurer. In addition to improving
@@ -133,7 +137,7 @@ class Rogue(Progression):
 					delving into ruins and getting maximum benefit from
 					the magic items you find there.
 					"""))
-				feats.append(Feature(	"Fast Hands", 3,
+				feats.append(_lesson(	"Fast Hands", 3,
 					f"""
 					As a Bonus Action, you can do one of the following.
 					<ul style="list-style-type: '🫳'; align:'left'">
@@ -141,7 +145,7 @@ class Rogue(Progression):
 						<li> <b>Use an Object.</b> Take the Utilize action, or take the Magic action to use a magic item that requires that action.
 						</ul>
 					"""))
-				feats.append(Feature(	"Second-Story Work", 3,
+				feats.append(_lesson(	"Second-Story Work", 3,
 					f"""
 					You've trained to get into especially hard-to-reach places, granting you these benefits.
 					<ul style="list-style-type: '🫳'; align:'left'">
@@ -154,7 +158,7 @@ class Rogue(Progression):
 			feats += ApplyRandomFeats(character, n=1)
 		# === LEVEL 5 ===
 		if level >= 5:
-			feats.append(Feature("Cunning Strike", 5,
+			feats.append(_lesson("Cunning Strike", 5,
 				"""
 You've developed cunning ways to use your Sneak Attack. When you deal Sneak Attack damage, you can add one of the following Cunning Strike effects. Each effect has a die cost, which is the number of Sneak Attack damage dice you must forgo to add the effect. You remove the die before rolling, and the effect occurs immediately after the attack's damage is dealt. For example, if you add the Poison effect, remove 1d6 from the Sneak Attack's damage before rolling.
 <br>
@@ -169,7 +173,7 @@ Trip (Cost: 1d6). If the target is Large or smaller, it must succeed on a Dexter
 Withdraw (Cost: 1d6). Immediately after the attack, you move up to half your Speed without provoking Opportunity Attacks.
 				"""
 				))
-			feats.append(Feature("Uncanny Dodge", 5,
+			feats.append(_lesson("Uncanny Dodge", 5,
 				"""
 When an attacker that you can see hits you with an attack roll, you can take a Reaction to halve the attack's damage against you (round down).
 				"""
@@ -179,14 +183,14 @@ When an attacker that you can see hits you with an attack roll, you can take a R
 			pass
 		# === LEVEL 7 ===
 		if level >= 7:
-			feats.append(Feature( "Reliable Talent", 7,
+			feats.append(_lesson( "Reliable Talent", 7,
 				"""
 Whenever you make an ability check that uses one of
 your skill or tool proficiencies, you can treat a
 d20 roll of 9 or lower as a 10.
 				"""
 			))
-			feats.append(Feature("Evasion", 7,
+			feats.append(_lesson("Evasion", 7,
 				"""
 You can nimbly dodge out of the way of certain
 dangers. When you're subjected to an effect that
@@ -205,7 +209,7 @@ if you have the Incapacitated condition.
 
 			if character.subclass == "Arcane Trickster":
 				from AtlasMagia.Lodge_of_Spells import MageHand
-				feats.append(Feature(
+				feats.append(_lesson(
 					"Magical Ambush", 3,
 					f"""
 If you have the Invisible condition when you cast a spell on a creature, it has Disadvantage on any saving throw it makes against the spell on the same turn.
@@ -213,7 +217,7 @@ If you have the Invisible condition when you cast a spell on a creature, it has 
 					))
 
 			if character.subclass == "Assassin":
-				feats.append(Feature(	"Infiltration Expertise", 3,
+				feats.append(_lesson(	"Infiltration Expertise", 3,
 					f"""
 You are expert at the following techniques that aid your infiltrations.
 <br>
@@ -225,7 +229,7 @@ handwriting, or both if you have spent at least 1 hour studying them.
 					))
 
 			if character.subclass == "Thief":
-				feats.append(Feature(	"Supreme Sneak", 3,
+				feats.append(_lesson(	"Supreme Sneak", 3,
 					f"""
 You gain the following Cunning Strike option. <br>
 <b>Stealth Attack (Cost: 1d6).</b> If you have the Hide action's Invisible condition, this attack doesn't end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover.
@@ -235,17 +239,13 @@ You gain the following Cunning Strike option. <br>
 			feats += ApplyRandomFeats(character, n=1)
 		# === LEVEL 11 ===
 		if level >= 11:
-			feats.append(Feature(
+			feats.append(_lesson(
 				"Improved Cunning Strike", 10,
 				"""
 You can use up to two Cunning Strike effects when you deal Sneak Attack damage, paying the die cost for each effect.
 				"""
 			))
 
-			feats.append(Feature(
-				"Reliable Sneak", 11,
-				"Once per turn, you can reroll the damage dice for Sneak Attack and use either total."
-			))
 		# === LEVEL 12 ===
 		if level >= 12:
 			feats += ApplyRandomFeats(character, n=1)
@@ -254,7 +254,7 @@ You can use up to two Cunning Strike effects when you deal Sneak Attack damage, 
 
 			if character.subclass == "Arcane Trickster":
 
-				feats.append(Feature("Versatile Trickster", 3,
+				feats.append(_lesson("Versatile Trickster", 3,
 					f"""
 					You gain the ability to distract targets with your Mage Hand.
 					When you use the Trip option of your Cunning Strike on a
@@ -264,7 +264,7 @@ You can use up to two Cunning Strike effects when you deal Sneak Attack damage, 
 					))
 
 			if character.subclass == "Assassin":
-				feats.append(Feature(	"Envenom Weapons", 3,
+				feats.append(_lesson(	"Envenom Weapons", 3,
 					f"""
 					When you use the Poison option of your Cunning Strike,
 					the target also takes 2d6 Poison damage whenever it fails
@@ -274,7 +274,7 @@ You can use up to two Cunning Strike effects when you deal Sneak Attack damage, 
 					))
 
 			if character.subclass == "Thief":
-				feats.append(Feature( "Use Magic Device", 3,
+				feats.append(_lesson( "Use Magic Device", 3,
 					f"""
 You've learned how to maximize use of magic items, granting you the following benefits.
 <ul style="list-style-type: '🎩'; align:'left'">
@@ -285,7 +285,7 @@ You've learned how to maximize use of magic items, granting you the following be
 					"""))
 		# === LEVEL 14 ===
 		if level >= 14:
-			feats.append(Feature("Devious Strikes", 14,
+			feats.append(_lesson("Devious Strikes", 14,
 				"""
 				You've practiced new ways to use your Sneak Attack deviously. The following effects are now among your Cunning Strike options.
 				<ul style="list-style-type: '🗡️'; align:'left'">
@@ -300,7 +300,7 @@ You've learned how to maximize use of magic items, granting you the following be
 				))
 		# === LEVEL 15 ===
 		if level >= 15:
-			feats.append(Feature(
+			feats.append(_lesson(
 				"Slippery Mind", 15,
 				"""
 Your cunning mind is exceptionally difficult to control. You gain proficiency in Wisdom and Charisma saving throws.
@@ -313,7 +313,7 @@ Your cunning mind is exceptionally difficult to control. You gain proficiency in
 		if level >= 17:
 			if character.subclass == "Arcane Trickster":
 
-				feats.append(Feature("Spell Thief", 3,
+				feats.append(_lesson("Spell Thief", 3,
 					f"""
 You gain the ability to magically steal the knowledge of how to cast a spell from another spellcaster.
 <br>
@@ -328,20 +328,20 @@ Once you steal a spell with this feature, you can't use this feature again until
 					))
 
 			if character.subclass == "Assassin":
-				feats.append(Feature(	"Death Strike", 3,
+				feats.append(_lesson(	"Death Strike", 3,
 					f"""
 When you hit with your Sneak Attack on the first round of a combat, the target must succeed on a Constitution saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus), or the attack's damage is doubled against the target.
 					"""
 					))
 
 			if character.subclass == "Thief":
-				feats.append(Feature( "Thief's Reflexes", 3,
+				feats.append(_lesson( "Thief's Reflexes", 3,
 					f"""
 You are adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal Initiative and your second turn at your Initiative minus 10.
 					"""))
 		# === LEVEL 18 ===
 		if level >= 18:
-			feats.append(Feature( "Elusive", 18,
+			feats.append(_lesson( "Elusive", 18,
 				"""
 You're so evasive that attackers rarely gain the upper hand against you.
 No attack roll can have Advantage against you unless you have the Incapacitated condition.
@@ -352,7 +352,7 @@ No attack roll can have Advantage against you unless you have the Incapacitated 
 			feats += ApplyEpicBoon(character, n=1)
 		# === LEVEL 20 ===
 		if level >= 20:
-			feats.append(Feature(
+			feats.append(_lesson(
 				"Stroke of Luck", 20,
 				"""
 You have a marvelous knack for succeeding when you need to. If you fail a D20 Test, you can turn the roll into a 20.
