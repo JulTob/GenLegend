@@ -825,50 +825,6 @@ def add_new_weapon_mastery(char):
 	print(f"Gained Weapon Mastery: {name}")
 	return feat
 
-def _raise_stat(char, key: str, amount: int = 4):
-	"""Increase char.abilities.KEY by <amount>, capping at 25."""
-	new_val = min(getattr(char.abilities, key) + amount, 25)
-	setattr(char.abilities, key, new_val)
-
-	# keep char.stats dict (if present) in sync
-	if hasattr(char, "stats"):
-		full = {
-			"STR": "Strength",
-			"DEX": "Dexterity",
-			"CON": "Constitution",
-			"INT": "Intelligence",
-			"WIS": "Wisdom",
-			"CHA": "Charisma",
-		}[key]
-		char.stats[full] = new_val
-
-def PrimalChampionFeat():
-	return Feat(
-		name="Primal Champion",
-		apply=lambda c: (_raise_stat(c, "STR"), _raise_stat(c, "CON")),
-		description="Strength and Constitution each increase by 4, up to a maximum of 25.",
-		source="Class: Barbarian",
-		level=20,
-	)
-
-def BodyAndMindFeat():
-	"""
-	Monk 20th-level capstone: Increase Dexterity and Wisdom by 4, to a maximum of 25.
-	"""
-	def _apply(char):
-		print(f"Before Body and Mind: DEX={char.abilities.DEX}, WIS={char.abilities.WIS}")
-		raise_stat(char, "DEX", 4, cap=25)
-		raise_stat(char, "WIS", 4, cap=25)
-		print(f"After Body and Mind: DEX={char.abilities.DEX}, WIS={char.abilities.WIS}")
-	return Feat(
-		name="Body and Mind",
-		apply=_apply,
-		description="You have developed your body and mind to new heights. "
-					"Your Dexterity and Wisdom scores increase by 4, to a maximum of 25.",
-		source="Class: Monk",
-		level=20,
-	)
-
 # Ratial Features
 def HealingHands():
 	def apply(char):
