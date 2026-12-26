@@ -115,9 +115,4 @@
     scan();
     }
 
-  // Shiny swaps the sheet in and out without a page load.
-  new MutationObserver(scan).observe(
-    document.documentElement,
-    { childList: true, subtree: true },
-    );
   })();

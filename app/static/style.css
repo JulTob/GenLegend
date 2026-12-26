@@ -1,2308 +1,802 @@
-
-/* ============================================
-    Variables for Theme
-   ============================================ */
-
-/* Wanted-poster display face. Drop the .ttf at app/static/fonts/KingsAndPirates.ttf to enable it;
-   until then it falls back to Eagle Lake / Cinzel Decorative. Source: fontspace.com/kings-and-pirates-font-f93224 */
-@font-face {
-  font-family: 'Kings and Pirates';
-  src: url('/static/fonts/KingsAndPirates.ttf') format('truetype');
-  font-display: swap;
-}
+/* Gen Legend: a grimoire leaf by candlelight.
+   Sepia ink, red rubric, wax, and one walnut ink for every class. No boxes,
+   no emoji, no pure white, nothing a scribe could not have ground. */
 
 :root {
-  --back-color:      #fff9f0; 	/* Light background color */
-  --text-color:      #333333; 	/* Dark gray for text */
-  --primary-color:   #aa0a12;  	/* Blood red */
-  --secondary-color: #cd1017;	/* Lighter Blood red */
-  --third-color:     #cd9710;	/* Orangy */
-  --fourth-color:    #cda410;	/* Goldy */
-  --gold-color:		 #d4af37;
-  --black-color:	 #000;
+  --vellum:      #ead6a8;
+  --ink:         #3a2413;
+  --ink-soft:    #573819;
+  --rubric:      #8c1c13;
+  --gilt:        #a97a1f;               /* rules only, never text */
+  --cream:       #f0dcb2;               /* writing on the dark */
+  --ember:       #ffb24a;
+  --hairline:    rgba(90, 51, 18, 0.36);
+  --burn:        rgba(122, 74, 28, 0.45);
 
-  /* Semantic font roles. Override these per character / race / class later — do not hardcode faces in rules. */
-  --font-header:  'Cinzel', 'Nordic Chance', sans-serif;                  /* section headers */
-  --font-text:    'IM Fell DW Pica', 'IM Fell English', serif;            /* body / lore prose */
-  --font-fancy:   'Kings and Pirates', 'Eagle Lake', 'Cinzel Decorative', serif; /* display / wanted-poster */
-  --font-impact:  'IM Fell DW Pica SC', 'IM Fell English SC', serif;    /* emphasis (bold/italic inline) */
-  --font-ui:      'Spectral SC', 'Cinzel', sans-serif;                    /* buttons, controls, UI chrome */
-  --font-name:    'IM Fell English SC', 'IM Fell DW Pica SC', serif;      /* character title */
-  --font-entry:   'IM Fell Double Pica SC', 'IM Fell English SC', serif;  /* feature entry titles */
-  --font-record:  'IM Fell Great Primer SC', 'IM Fell Double Pica SC', serif; /* chip / record titles */
-  --font-value:   'IM Fell Great Primer', 'IM Fell DW Pica', serif;       /* chip / stat values */
-  --font-fantasy: 'Eagle Lake', 'Cinzel Decorative', serif;              /* fantasy titles (spells) */
-  --font-script:  'Italianno', 'Dancing Script', cursive;                 /* handwritten spell names */
-  --font-script:  'Italianno', 'Beau Rivage', 'Fleur De Leah', cursive;                 /* handwritten spell names */
-  --font-spell-title: 'IM Fell French Canon SC', 'IM Fell English SC', 'IM Fell Double Pica SC', serif; /* spell card titles */
-  --font-magic-script: 'Italianno', 'Tangerine', cursive;                /* magic chips + Known Spells list */
+  --font-header:       'Cinzel', serif;
+  /* Spectral is loaded with figures only: see FIGURES_URL in app/shell.py. */
+  --font-text:         'Spectral', 'IM Fell DW Pica', serif;
+  --font-impact:       'Spectral', 'IM Fell DW Pica SC', serif;
+  --font-ui:           'Spectral', 'Spectral SC', serif;
+  --font-name:         'Spectral', 'IM Fell English SC', serif;
+  --font-entry:        'Spectral', 'IM Fell Double Pica SC', serif;
+  --font-value:        'Spectral', 'IM Fell Great Primer', serif;
+  --font-spell-title:  'IM Fell French Canon SC', serif;
+  --font-initial:      'Grenze Gotisch', serif;   /* blackletter whose I is not a J */
+
+  /* Names the sheet components write into inline styles. */
+  --text-color:      var(--ink);
+  --primary-color:   var(--rubric);
+  --secondary-color: var(--rubric);
+  --gold-color:      var(--gilt);
 }
 
-/* ============================================
-   Global Styles
-   ============================================ */
-body, html {
-  	color: 				var(--text-color);
-  	font-family: 		var(--font-text);
-  	background-color: 	var(--back-color);
-	margin: 0;
-    padding: 0;
-  	text-align: center; /* Centers text horizontally */
- 	height: 	100%;
-	font-size: 19px;
-	}
+/* One walnut ink for the name, the opening letter, the dice and the emblems of
+   every class; titles stay red. */
+body { --pigment: #5a3214; }
 
-/* Sticky footer: Shiny wraps content in body > div, so target that wrapper and .main-wrap inside it */
+*, *::before, *::after { box-sizing: border-box; }
+
+@view-transition { navigation: auto; }
+
+html {
+  font-size: 19px;
+  background: #1a0f08 url("img/table.webp") 50% 0;
+}
+
 body {
-	display: flex;
-	flex-direction: column;
-	min-height: 100vh;
-	}
-body > div {
-	display: flex;
-	flex-direction: column;
-	flex: 1 0 auto;
-	min-height: 0;
-	}
-.main-wrap {
-	padding-bottom: 2rem; /* space above footer so content doesn't touch it */
-	}
-
-
-
-
-/* ============================================
-        Layout and Containers
-   ============================================ */
-.container {
-    width: 80%; /* Adjust width as needed */
-    margin: auto; /* This centers the .container div horizontally */
-    min-width: 300px; /* Prevent compression */
-    }
-
-.centered-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center; /* Center align text and inline elements like buttons */
-    }
-
-#npc-container {
-    width: 100%; /* Full width of the container */
-    max-width: 100%; /* Ensures that the container does not exceed the width of its parent */
-    overflow-x: auto; /* Horizontal scrollbar if content is too wide */
-    }
-
-/* ============================================
-        Header and Navigation
-  ============================================ */
-.ads-banner {
-    max-width: 728px;
-    /* or whatever size your slot supports */
-    margin: 0.5rem auto 1rem;
-    text-align: center;
-    }
-
-header {
-	background-color: var(--black-color);
-	color: var(--primary-color);
-	padding: 10px 0;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	position: relative;
-	font-family: var(--font-header);
-	font-size:	1.6em;
-	}
-
-header h1 {
-	font-family: "Cinzel Decorative", var(--font-header);
-    color: var(--secondary-fancy);
-    text-decoration: none;
-	margin-left: 30px; /* Adjust as necessary */
-	text-decoration: none;
-	}
-
-header h1 a {
-    text-decoration: none;
-	color: inherit;
-	}
-
-
-nav ul {
-    list-style: none;
-    display: flex;
-    margin: 0;
-    padding: 0;
-	}
-
-nav ul li {
-    margin-right: 20px; /* Space between links */
-	}
-
-nav ul li a {
-    color: var(--primary-color); /* Link color */
-    text-decoration: none;
-	}
-
-header .fantasy-button{
-    border: none;
-    padding: 10px 20px;
-    font-size: 1.0em;
-    font-family: "Cinzel Decorative", var(--font-header);
-    cursor: pointer;
-	}
-
-/* Dropdown menu styling */
-.dropdown-menu {
-	display: none; /* Hidden by default */
-	position: absolute;
-	top: 100%; /* Position right below the button */
-	right: 0; /* Align to the right of the header */
-	background-color: var(--black-color);
-	list-style: none;
-	margin: 0;
-	padding: 10px 0;
-	z-index: 1000;
-	color: var(--gold-color); /* gold text */
-	border: 2px solid var(--gold-color); /* gold border */
-	font-family: var(--font-fancy);
-	text-shadow: 0px 0px 8px var(--fourth-color);
-	box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
-	border-radius: 8px;
-	/* Named rather than `all`: this menu shows and hides with `display`, which
-	   is not animatable, so only the colours were ever transitioning here. */
-	transition: background-color 0.5s ease, color 0.5s ease,
-	            border-color 0.5s ease, box-shadow 0.5s ease;
-	}
-
-.dropdown-menu li {
-	margin: 0;
-	padding: 0;
-	}
-
-.dropdown-menu li a {
-	display: block;
-	color: var(--gold-color);
-	padding: 10px 20px;
-	text-decoration: none;
-	font-family: var(--font-fancy);
-	font-size: 16px;
-	transition: background-color 0.5s ease;
-	}
-
-.dropdown-menu li a:hover {
-	background-color: var(--secondary-color);
-	color: var(--back-color);
-	}
-
-/* Show dropdown menu when button is active */
-nav.active .dropdown-menu {
-	display: block; /* Reveal the menu */
-	}
-
-
-/* ============================================
-    Typography
-   ============================================ */
-
-h1 {
-	font-family: var(--font-fancy);
-	color: var(--primary-color);
-	font-size: 1.5em;
-    }
-
-h2 {
-	font-family: var(--font-header);
-	color: var(--primary-color);
-	margin-bottom: -10px;
-	font-size: 1.3em;
-	}
-
-h3, h4 {
-	font-family: "Cinzel Decorative", var(--font-header);
-	font-size: 0.8em;
-	font-weight: bold;
-	/*font-style: italic;*/
-	line-height: 1.2em; /* Improving readability */
-	}
-
-h5  {
-	color: var(--secondary-color);
-	font-size: 1em;
-	}
-
-
-h1, h2, h3, h4, h5 {
-	margin-top: 0px; /* Increase space above the text */
-	margin-bottom: 0px; /* Increase space below the text */
-	}
-
-
-p, h1, h2, .btn {
-	word-wrap: break-word; /* Ensures text doesn't overflow */
-	}
-
-h5 {
-	font-family: var(--font-fancy);
-	color: var(--secondary-color);
-	line-height:	1em;
-	}
-h6 {
-    color: 				var(--text-color);
-    font-family: 		var(--font-header);
-    margin: 	10;
-    padding: 	10;
-    text-align: center; /* Centers text horizontally */
-    height: 	100%;
-    margin: 0;
-    font-weight: bold;
-    font-size:1.1em;
-    }
-
-/* Small caps earn their keep on TITLES and on genuine emphasis — a term
-   being named, a rule word. Setting whole paragraphs in them (an Entry wraps
-   its entire definition in <i>) makes the page shout and costs readability,
-   so italic body prose stays in the reading face. */
-b {
-	color: var(--primary-color);
-	font-family: var(--font-impact);
-	font-size: 1.2em;
-	}
-
-i {
-	color: var(--text-color);
-	font-family: var(--font-text);
-	font-size: 1.05em;
-	}
-
-u {
-	color: var(--primary-color);
-	font-family: var(--font-fancy);
-	text-decoration: underline dotted var(--text-color);
-	font-size:0.8em;
-	}
-
-/* ============================================
-    Form Styles
-   ============================================ */
-
-#story-form .form-group {
-    text-align: center;
-    }
-
-#story-form input[type=text] {
-    border: 1px solid var(--secondary-color);
-    border-radius: 4px;
-    padding: 10px;
-    width: 100%;
-    max-width: 500px; /* To prevent the input from becoming too wide */
-    margin-bottom: 10px;
-    }
-
-/* ============================================
-    Interactive Elements
-  ============================================ */
-.fantasy-button {
-	background-color: var(--black-color); /* black background */
-	color: var(--gold-color); /* gold text */
-	border: 2px solid var(--gold-color); /* gold border */
-	padding: 10px 20px;
-	font-family: var(--font-ui);
-	text-shadow: 0px 0px 8px var(--fourth-color);
-	box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
-	border-radius: 8px;
-	/* Named rather than `all`, so no geometric property can ever be animated
-	   here by accident.  See the note on .fantasy-button:hover. */
-	transition: background-color 0.5s ease, color 0.5s ease,
-	            border-color 0.5s ease, box-shadow 0.5s ease;
-	}
-
-/* Colour only.  A hover that changes SIZE reflows the row it sits in, which
-   slides the button out from under the pointer, which drops the hover, which
-   restores the size, which slides it back: the button flickers and cannot be
-   clicked.  Nothing here may change font-size, padding, border-width,
-   letter-spacing or transform. */
-.fantasy-button:hover {
-	background-color: var(--primary-color);
-	color: var(--black-color);
-	cursor: pointer;
-	border-color: var(--black-color);
-	}
-
-
-/* ============================================
-        Media Queries & Backstory Elements
-   ============================================ */
-/* Ensure the form and story container are not too narrow on smaller screens */
-@media (max-width: 750px) {
-    .book-style, #story-form input[type=text] {
-        width: 90%;
-        margin-left: auto;
-        margin-right: auto;
-        }
-	}
-.scroll-section {
-    background: rgba(255,255,255,0.8); /* Semi-transparent white for a parchment look */
-    border-radius: 10px; /* Rounded corners */
-    padding: 20px; /* Space inside the borders */
-    margin: 20px auto; /* Vertical spacing and horizontal centering */
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Subtle shadow for depth */
-	}
-.portrait-container {
-    max-width: 	100%; 		/* Ensures the portrait fits within the story container */
-    margin: 	10px auto; 	/* Centers the portrait and adds some spacing */
-    text-align: center; 	/* Centers the image */
-	}
-
-.portrait-container img {
-    float: 	right; /* This will align the image to the right */
-    margin: 0 0 10px 10px; /* This adds some space around the image */
-    width: 	auto; /* It will maintain the original image width */
-    max-width: 250px; /* It ensures the image is no wider than 150px */
-    height: auto; /* It will maintain the aspect ratio of the image */
-	}
-
-/* ============================================
-    Custom Classes
-   ============================================ */
-
-
-
-/* Link styling for the API key help text */
-#api-key-help a {
-    color: var(--primary-color); /* Match the button color for consistency */
-    text-decoration: underline;
-	}
-
-
-#api-key-help a:hover {
-    color: var(--secondary-color);
-	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* Styling for the story section to look like a page from a magical tome */
-.book-style {
-    color: #301b09; /* Dark brown text color for better readability on parchment */
-    font-family: var(--font-impact), 'Dancing Script', cursive; /* A cursive font that feels whimsical */
-    padding: 20px;
-    margin-top: 10px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); /* Soft shadow for depth */
-    max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-
-.story-output {
-
-    white-space: pre-wrap;
-    text-align: left;
-    padding: 15px;
-    margin-top: 20px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.8); /* Translucent white to show some parchment texture */
-    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1); /* Inner shadow for an inset effect */
-    overflow: auto;
-    font-size: 18px; /* Larger font size for easy reading */
-    position: relative; /* For positioning the image within the story */
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.ability-scores {
-    margin: auto; /* Center the table on the page */
-    border-collapse: collapse; /* Optional: collapse the border */
-    background-color: var(--back-color); /* Background color for the table */
-    color: var(--text-color); /* Color of the text */
-    border-radius: 2px; /* Rounded corners for the table */
-    overflow: hidden; /* Ensures the border-radius clips the content */
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Optional: Add shadow for depth */
-}
-
-.ability-scores th, .ability-scores td {
-    border: 2px solid var(--primary-color); /* Border color for the cells */
-    padding: 3px; /* Padding inside the cells */
-    text-align: center; /* Center the text in the cells */
-}
-
-.ability-scores th {
-    background-color: var(--primary-color); /* Darker background for the header */
-    color: var(--back-color); /* Light text color for the header */
-  	font-family: var(--font-fancy);
-}
-
-
-
-
-
-.bc4 {
-    font-style: italic; /* was font-weight: italic — an invalid value, so
-                           flavor was never italic. PR #94 review. */
-    color: var(--third-color);
-	font-size:0.7em;
-
-}
-
-/* QST-0142: an Entry's rules body with more than one block (paragraphs,
-   a bullet list) prints inside this div. Same italics the one-line
-   <i> bodies get; tight margins so the blocks fit the entry's box. */
-.entry-rules {
-    font-style: italic;
-}
-.entry-rules p,
-.entry-rules ul,
-.entry-rules ol {
-    margin: 0.2em 0;
-}
-
-
-.fantasy-select {
-    background-color: var(--black-color); /* black background */
-    color: var(--gold-color); /* gold text */
-    border: 2px solid var(--gold-color); /* gold border */
-    padding: 10px;
-    font-family: var(--font-fancy);
-    border-radius: 8px;
-    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
-    appearance: none; /* Remove default style of select */
-    width: 100%; /* You might adjust this based on your layout */
-    cursor: pointer;
-	text-shadow: 0px 0px 8px var(--gold-color);
-	transition: all 3s ease;
-}
-
-.fantasy-select:hover {
-    /*/background-color: var(--fourth-color);/*/
-	text-shadow: 0px 0px 10px var(--black-color);
-	transition: all 1s ease;
-	color: var(--primary-color);
-	cursor: pointer;
-	border-color: var(--primary-color);
-	/*/font-size: 1.1em/*/
-	}
-
-.fantasy-select:focus {
-    outline: none; /* Removes the default focus outline */
-    border-color: var(--gold-color); /* Brighter gold for focus */
-}
-
-.fantasy-option {
-    background-color: var(--black-color); /* black background for options */
-    color: var(--gold-color); /* gold text for options */
-}
-
-/* Styling for the dropdown arrow - using a custom arrow image */
-.fantasy-select {
-    background-position: right 10px center; /* Positioning the arrow image */
-    background-repeat: no-repeat;
-	text-align: center; /* Centers text horizontally */
-}
-
-.level {
-	width: 50%;
-	}
-
-.btn-main {
-		  background-color: #007bff;
-		  color: #fff;
-		  padding: 12px 24px;
-		  font-size: 18px;
-		  border: none;
-		  border-radius: 4px;
-		  cursor: pointer;
-		}
-
-.btn-main:hover {
-		  background-color: #0056b3;
-		}
-
-		/* Style for the number input field */
-input[type="number"].fantasy-input {
-		    background-color: var(--black-color); /* Black background */
-		    color: var(--gold-color); /* Gold text */
-		    border: 2px solid var(--gold-color); /* Gold border */
-		    padding: 10px;
-		    font-family: var(--font-header); /* Matching font */
-		    border-radius: 8px;
-		    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
-		    appearance: textfield; /* Removes the default styling */
-		    width: 50%; /* Adjust width to fit layout */
-			text-align: center; /* Centers text horizontally */
-		}
-
-		/* Hover effect for the number input */
-		input[type="number"].fantasy-input:hover {
-			color: var(--primary-color); /* Gold text */
-			text-shadow: 0px 0px 10px var(--black-color);
-			transition: all 1s ease;
-			color: var(--primary-color);
-			cursor: pointer;
-			border-color: var(--primary-color);
-		}
-
-		/* Focus effect for the number input */
-		input[type="number"].fantasy-input:focus {
-		    outline: none; /* Removes default focus outline */
-		    border-color: #ffd700; /* Brighter gold for focus */
-		}
-
-		/* Customizing the arrows for number input */
-		input[type="number"].fantasy-input::-webkit-inner-spin-button,
-		input[type="number"].fantasy-input::-webkit-outer-spin-button {
-		    -webkit-appearance: none; /* Removes default arrow styling */
-		    appearance: none; /* Ensures cross-browser consistency */
-		    margin: 0; /* Removes extra margin added by browsers */
-		}
-
-		input[type="number"].fantasy-input::after {
-		    content: '+'; /* You can add a custom arrow here using an image or character */
-		}
-
-.container {
-    min-width: 200px; /* Prevent it from compressing too short */
-	}
-
-.npc-container {
-    max-width: 794px;  /* A4 width at 96 DPI */
-    margin: 20px auto;
-    padding: 20px;
-    background-color: #fdfdfd;
-    border: 1px solid #ccc;
-    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
-    font-family: 'Garamond', serif;
-}
-
-.npc-header {
-    text-align: center;
-    margin-bottom: 30px;
-    grid-column: 1 / -1;
-}
-
-.npc-header h2, h1 {
-    margin: 5px 0;
-}
-
-
-/* Each page: on screen allow height to grow so footer stays below; A4 for print */
-.npc-page {
-    width: 794px;  /* A4 width at 96dpi */
-    min-height: 1122px; /* allow content to grow on screen */
-    margin: 20px auto;
-    padding: 10px;
-    box-sizing: border-box;
-    page-break-after: always;
-    overflow: visible; /* so sheet pushes footer down */
-    display: flex;
-    flex-wrap: wrap;
-    align-content: flex-start;
-	}
-
-
-.npc-box, .npc-textbox, .npc-scores{
-    border: 2px solid #333; /* Styling for each box */
-    border-radius: 4px;
-    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.1); /* Adds depth to boxes */
-    background-color: #fff; /* White background for readability */
-    transition: all 0.3s ease;
-    word-wrap: break-word; /* Breaks long words to fit within the box */
-	align-self: start;
-	gap: 0px;
-	flex: 0 0 auto; /* do not grow to fill row; pack to top */
-	z-index: 1; /* Place it behind text */
-
-}
-.npc-box {
-    padding: 5px;
-    position: relative;
-    transition: all 0.3s ease;
-    z-index: 2;
-    min-width: 100px;
-    max-width: 180px; /* small cells don't stretch horizontally */
-}
-
-.npc-scores {
-    flex-direction: column; /* Stack children vertically */
-    gap: 2px; /* Add spacing between boxes */
-    align-items: stretch; /* Ensure all boxes align to the container width */
-}
-
-
-
-.symbol{
-    position: absolute;
-    top: 5px;
-    left: 5px;
-    width: 30px; /* Circle size */
-    height: 30px; /* Circle size */
-    border-radius: 50%; /* Make it circular */
-    background-color: rgba(0, 0, 0, 0.2); /* Semi-transparent background */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px; /* Adjust symbol size */
-    color: rgba(0, 0, 0, 0.5); /* Symbol color */
-    pointer-events: none; /* Prevent interaction blocking */
-	z-index: -1; /* Place it behind text */
-}
-
-/* Print-specific styles */
-
-
-
-.class-feature {
-  margin-bottom: 1em;
-  padding: 0.5em;
-  border-left: 4px solid #888;
-  background-color: #f8f8f8;
-  font-size: 0.95em;
-}
-.class-feature h4 {
   margin: 0;
-  font-size: 1.1em;
-  color: #333;
-}
-
-.class-feature .level {
-  font-size: 0.9em;
-  color: #666;
-  margin-left: 0.5em;
-}
-
-strong {
-  	font-family: 'IM Fell DW Pica', 'IM Fell English', serif;
-	}
-
-
-
-/*-----------------------------------------------------
-Loader
-_____________________________________________*/
-
-
-   #loader {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.95);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-	display: none;        /* ➊ HIDDEN until JS says otherwise */
-	opacity: 0;           /* smooth fade-in/out */
-	transition: opacity 0.25s ease;
-	pointer-events: none;
-    }
-#loader.show {          /* ➋ visible state */
+  min-height: 100vh;
   display: flex;
-  opacity: 1;
-  pointer-events: auto;
+  flex-direction: column;
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-variant-numeric: lining-nums;
+  line-height: 1.6;
 }
 
-    .sol-layer {
-      position: absolute;
-      font-size: 8rem;
-      color: gold;
-      text-shadow: 0 0 6px #fff, 0 0 22px #ffd700;
-      animation: rotate 14s linear infinite;
-      pointer-events: none;
-    }
-
-    .orbit-layer {
-      position: absolute;
-      border: 1px dashed rgba(212, 175, 55, 0.3);
-      border-radius: 50%;
-      pointer-events: none;
-      /* 3D coin-flip: each orbit flips independently on its own Y axis.
-         The spin is driven by --spin-dir on the inner .orbit-ring child;
-         the flip-y class rotates the outer shell on Y without disrupting it. */
-      perspective: 900px;
-      transform-style: preserve-3d;
-      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* Coin-flip state — toggled by JS every 1-5 discrete seconds */
-    .orbit-layer.flip-y {
-      transform: rotateY(180deg);
-    }
-    .orbit-layer.flip-x {
-      transform: rotateX(180deg);
-    }
-    .orbit-layer.flip-x.flip-y {
-      transform: rotateX(180deg) rotateY(180deg);
-    }
-
-    /* Inner ring carries the 2D spin so it doesn’t clash with the Y-flip */
-    .orbit-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      animation: rotate linear infinite;
-      transform-style: preserve-3d;
-    }
-    .orbit2 .orbit-ring {
-      animation: rotateReverse linear infinite;
-    }
-
-    .orbit1 {
-      width: 160px; height: 140px;
-    }
-    .orbit1 .orbit-ring { animation-duration: 10s; }
-
-    .orbit2 {
-      width: 230px; height: 200px;
-    }
-    .orbit2 .orbit-ring { animation-duration: 15s; }
-
-    .orbit3 {
-      width: 300px; height: 260px;
-    }
-    .orbit3 .orbit-ring { animation-duration: 20s; }
-
-    .planet {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      font-size: 2.0rem;
-      color: gold;
-      transform-origin: 0 0;
-      pointer-events: none;
-    }
-
-    @keyframes rotate {
-      to { transform: rotate(360deg); }
-    }
-	@keyframes rotateReverse {
-		to { transform: rotate(-360deg); }
-		}
-
-
-/* Tablet carousel */
-.tablet-wrapper {
-    position: relative;
-    margin: 2.0rem auto;
-    padding: 2.5rem 3rem 3.25rem;
-    max-width: 820px;
-    background: rgba(255, 249, 240, 0.92);
-    border: 4px solid var(--gold-color);
-    border-radius: 28px;
-    box-shadow: 0 22px 45px rgba(0, 0, 0, 0.25);
-    overflow: visible;
-    animation: tabletFloat 8s ease-in-out infinite;
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 0.5em;
+  color: var(--rubric);
+  font-family: var(--font-header);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
-@keyframes tabletFloat {
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.15rem; }
+h4, h5, h6 { font-size: 1rem; }
 
-    0%,
-    100% {
-        transform: translateY(0px) rotate(0.2deg);
-    }
+a { color: var(--rubric); }
+strong, b { font-family: var(--font-impact); font-weight: 400; }
 
-    50% {
-        transform: translateY(-12px) rotate(-0.2deg);
-    }
+:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 4px;
 }
 
-.tablet-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
+/* The candle: the table falls into shadow away from it, the page never does,
+   and the light is never quite still. */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
 }
 
-.tablet-title {
-    flex: 1;
-    margin: 0;
-    text-align: center;
-    font-family: var(--font-header);
-    font-size: 1.5rem;
-    color: var(--primary-color);
+body::before {
+  z-index: -1;
+  background:
+    linear-gradient(rgba(10, 5, 2, 0.62), transparent 9rem),
+    radial-gradient(ellipse 72% 78% at 50% 34%, rgba(10, 5, 2, 0.25), rgba(8, 3, 0, 0.86));
 }
 
-.tablet-nav {
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 50%;
-    border: 2px solid var(--gold-color);
-    background: rgba(0, 0, 0, 0.99);
-    color: var(--gold-color);
-    font-size: 1.6rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+body::after {
+  background: radial-gradient(ellipse 60% 55% at 50% 30%, rgba(255, 176, 74, 0.13), transparent);
+  animation: candle 7s ease-in-out infinite;
 }
 
-.tablet-nav:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 12px rgba(205, 151, 16, 0.6);
+@keyframes candle {
+  0%, 100% { opacity: 0.85; }
+  18% { opacity: 1; }
+  31% { opacity: 0.6; }
+  38% { opacity: 0.95; }
+  64% { opacity: 0.7; }
+  71% { opacity: 1; }
 }
 
-.tablet-viewport {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
+/* ---- Beyond the page ---- */
+
+.masthead, .colophon {
+  display: flex;
+  flex-wrap: wrap;
+  color: var(--cream);
+  font-family: var(--font-ui);
 }
 
-.tablet-rotator {
-    display: flex;
-    transition: transform 0.6s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+.masthead {
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+  width: min(1040px, 92%);
+  margin: 0 auto;
+  padding: 1.1rem 0 0.8rem;
 }
 
-.generator-panel {
-    flex: 0 0 100%;
-    padding: 0 1rem;
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.35s ease, transform 0.35s ease;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-sizing: border-box; 
+.masthead a, .colophon a { color: inherit; text-decoration: none; }
+.masthead a:hover, .colophon a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.masthead :focus-visible, .colophon :focus-visible { outline-color: currentColor; }
+.wordmark { font: 2rem/1 var(--font-initial); }
+.masthead nav { display: flex; gap: 0.2rem 1.6rem; flex-wrap: wrap; }
+.masthead nav a { padding: 0.35rem 0; }
+.colophon { justify-content: center; gap: 0.4rem 2.4rem; padding: 1.2rem; font-size: 0.85rem; }
+
+/* ---- The leaf ----
+   The sheet itself is ::after: vellum, minus whatever the torn strips cover.
+   Each burn strip follows the same tear as its mask. */
+
+.leaf {
+  --tear: 48px;                         /* rips reach 80% of this: keep the padding wider */
+  position: relative;
+  isolation: isolate;
+  flex: 1 0 auto;
+  width: min(1120px, 98%);
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 4.4rem) clamp(1.9rem, 8vw, 5.4rem) 5rem;
 }
 
-.generator-panel.is-active {
-    opacity: 1;
-    transform: translateY(0);
+.leaf:has(.ritual) { width: min(960px, 98%); }
+
+.leaf::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    url("img/burn-top.svg") top / auto var(--tear) repeat-x,
+    url("img/burn-bottom.svg") bottom / auto var(--tear) repeat-x,
+    url("img/burn-left.svg") left top / var(--tear) auto repeat-y,
+    url("img/burn-right.svg") right top / var(--tear) auto repeat-y,
+    linear-gradient(to right,  var(--burn), transparent 130px),
+    linear-gradient(to left,   var(--burn), transparent 130px),
+    linear-gradient(to bottom, var(--burn), transparent 130px),
+    linear-gradient(to top,    var(--burn), transparent 130px),
+    url("img/vellum.webp"),
+    var(--vellum);
+  mask:
+    linear-gradient(#000, #000),
+    url("img/torn-top.svg") top / auto var(--tear) repeat-x,
+    url("img/torn-bottom.svg") bottom / auto var(--tear) repeat-x,
+    url("img/torn-left.svg") left top / var(--tear) auto repeat-y,
+    url("img/torn-right.svg") right top / var(--tear) auto repeat-y;
+  mask-composite: subtract, add, add, add;
+  transition: filter 0.5s;
 }
 
-.generator-panel h3 {
-    margin-top: 0.5rem;
-    font-size: 1.4rem;
+/* The circle that called them, scorched into the back of the sheet. */
+.leaf:has(.sheet)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 2rem;
+  left: 50%;
+  width: min(40rem, 94%);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: var(--pigment);
+  mask: url("img/circle.svg") center / contain no-repeat;
+  opacity: 0.15;
 }
 
-.tablet-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    justify-content: center;
-    margin-top: 1.5rem;
+.leaf > h1, .leaf > div > h1 {
+  margin: 0;
+  font: clamp(2.2rem, 6vw, 3.6rem)/1.1 var(--font-initial);
+  text-align: center;
 }
 
-.tablet-dots {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-top: 2rem;
+.lede {
+  max-width: 58ch;
+  margin: 0.5rem auto 1.5rem;
+  font-size: 1.1rem;
+  font-style: italic;
+  text-align: center;
 }
 
-.tablet-dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    border: 1px solid var(--primary-color);
-    background: transparent;
-    cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
+/* ---- Words that can be changed ---- */
+
+.choice {
+  appearance: none;
+  field-sizing: content;
+  max-width: 100%;
+  padding: 0 0.15em;
+  border: 0;
+  border-bottom: 2px solid;
+  border-radius: 0;
+  background: none;
+  color: var(--rubric);
+  font: 1.12em/1.35 var(--font-name);
+  text-align: center;
+  text-align-last: center;
+  text-overflow: ellipsis;
+  cursor: pointer;
 }
 
-.tablet-dot.is-active {
-    background: var(--primary-color);
-    transform: scale(1.25);
+.choice:hover { background: rgba(255, 240, 200, 0.5); }
+.choice[hidden] { display: none; }
+
+/* The scrap of vellum a word opens onto (js/frontline.js). */
+#scrap {
+  position: fixed;
+  inset: auto;
+  min-width: 11rem;
+  max-width: calc(100vw - 16px);
+  margin: 0;
+  padding: 0.6rem 0;
+  border: 0;
+  border-radius: 3px 5px 4px 6px;
+  background: url("img/vellum.webp"), var(--vellum);
+  box-shadow: inset 0 0 26px rgba(122, 74, 28, 0.55), inset 0 0 3px #4a260c, 0 8px 22px rgba(20, 8, 0, 0.6);
+  color: var(--ink);
+  font: 1.12rem/1.3 var(--font-name);
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #7a4a1c transparent;
+  scrollbar-width: thin;
 }
 
-.tablet-wrapper .fantasy-select,
-.tablet-wrapper .number-input {
-    width: 100%;
+#scrap li { padding: 0.28rem 1.5rem; cursor: pointer; }
+#scrap li[aria-selected="true"] { color: var(--rubric); text-decoration: underline; text-underline-offset: 0.2em; }
+#scrap li.is-marked { background: rgba(90, 40, 12, 0.88); color: var(--cream); }
+
+/* ---- The ritual (Home) ---- */
+
+.ritual {
+  position: relative;
+  width: min(100%, 38rem);
+  aspect-ratio: 1;
+  margin: 0 auto 2.5rem;
 }
 
-.tablet-wrapper .fantasy-button {
-        width: min(100%, 220px);
-        margin-inline: auto;
-        }
-   
-.generator-panel form {
-    width: min(100%, 440px);
-    margin-inline: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    }   
+.circle { display: block; width: 100%; height: 100%; color: var(--ink); overflow: visible; }
+.ritual .circle { position: absolute; inset: 0; opacity: 0.72; }
+.circle .c-runes { transform-origin: 50% 50%; animation: turn 240s linear infinite; }
 
-
-.tablet-wrapper .number-input {
-    display: inline-flex;
-    align-items: stretch;
-    overflow: visible;
-    border-radius: 10px;
-    border: 2px solid rgba(170, 10, 18, 0.35);
-    }
-    
-.tablet-wrapper .number-input .fantasy-button {
-    width: auto;
-    flex: 0 0 3rem;
-    padding: 0;
-    font-size: 1.4rem;
-    line-height: 1;
-    display: grid;
-    place-items: center;
-
-    }
-    
-.tablet-wrapper .number-input input[type="number"] {
-    flex: 1 1 auto;
-    border: none;
-    text-align: center;
-    padding: 0.65rem;
-    background: black;
-    }
-    
-.tablet-wrapper .number-input input[type="number"]:focus {
-    outline: none;
-    box-shadow: inset 0 0 0 2px rgba(205, 151, 16, 0.45);
-    }
-    
-
-
-
-
-
-
-/* Screen: flex layout so boxes pack to top and don't stretch horizontally; only full-width items span */
-.npc-grid {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: flex-start;
-    align-items: start;
-    width: 100%;
-    max-width: 794px;
-    margin: 0 auto;
-    background-color: var(--back-color);
-    gap: 8px;
-    transition: all 0.3s ease;
-    overflow: visible;
+.node {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  width: 31%;
+  padding: 1.1rem 0.4rem;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, #dfc88f 55%, transparent);
+  transition: opacity 0.4s;
 }
 
-.npc-textbox {
-    padding: 5px;
-    border: 2px solid #AAA;
-    transition: all 0.3s ease;
-    position: relative;
-    min-width: 200px;
-    max-width: 280px; /* don't fill the row; pack to top */
+.node > span { color: var(--ink-soft); font: 0.9rem/1.3 var(--font-ui); }
+.node--crown { left: 50%; top: 9%; }
+.node--left  { left: 14.5%; top: 70.5%; }
+.node--right { left: 85.5%; top: 70.5%; }
+
+.die {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #dfc88f 72%, transparent);
+  color: var(--rubric);
+  font: clamp(1.5rem, 6.5vw, 2.9rem)/1 var(--font-value);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
 }
 
-.npc-textbox h2 {
-    font-size: 1.5em;
+.die::before, .medallion strong::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: url("img/d20.svg") center / contain no-repeat;
 }
 
-  /* Separators (header, magic, backstory): span full width */
-  .npc-textbox--full,
-  .npc-header {
-      width: 100%;
-      flex: 0 0 100%;
-      max-width: 100%;
-  }
+.die::before { transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.die:hover::before { transform: rotate(60deg) scale(1.05); }
 
-
-
-  @page {
-      margin: 1px;
-  }
-
-  @media print {
-    .npc-page {
-        width: auto;
-        height: auto;
-        margin: 0 auto;
-        padding: 0;
-        page-break-after: always;
-        }
-
-          /* let the browser create as many columns as fit */
-    .npc-grid {
-        display: block;
-        column-width: 6cm;
-        /* portrait → 3 columns, landscape → 4+ */
-        column-gap: 0.6cm;
-        column-fill: balance;
-        background: none;
-        }
-
-    .npc-box,
-    .npc-textbox,
-    .npc-scores {
-        display: inline-block;
-        width: calc(100% - 0.2cm);
-        box-sizing: border-box;
-        margin: 0 0 1px;
-        padding: 1px;
-        break-inside: avoid;
-        page-break-inside: avoid;
-        }
-
-    .npc-textbox--full,
-    .npc-header {
-        column-span: all;
-        display: block;
-        }
-
-    .note-background {
-        display: block;
-         }
-  }
-
-  /* dotted note background */
-  /* note lines overlay */
-  .note-lines::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image: repeating-linear-gradient(to bottom,
-              rgba(0, 0, 0, 0.15) 0,
-              rgba(0, 0, 0, 0.15) 1px,
-              transparent 1px,
-              transparent 14px);
-      z-index: -1;
-  }
-
-  @media print {
-      .note-lines::before {
-          display: block;
-      }
-  }
-
-  @media screen {
-      .note-lines::before {
-          display: none;
-      }
-  }
-
-
-/* ===================================================================
-   Folded from shiny_app.py EXTRA_STYLE (QST-0021.3, 2026-07-09).
-   Cascade order preserved: these rules load after everything above,
-   exactly as the second <style> block did. One file, one truth.
-   =================================================================== */
-
-html, body {
-    min-height: 100%;
+.ritual .omen {
+  position: absolute;
+  top: calc(100% + 0.8rem);
+  left: 50%;
+  width: 100%;
+  margin: 0;
+  color: var(--ink-soft);
+  font-style: italic;
+  line-height: 1.25;
+  text-align: center;
+  transform: translateX(-50%);
 }
 
-.container-fluid {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+/* ---- Fire ---- */
+
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  place-content: center;
+  justify-items: center;
+  gap: 1.2rem;
+  background: rgba(8, 4, 2, 0.9);
 }
 
-.main-wrap {
-    flex: 1 0 auto;
+#loader .circle { width: min(26rem, 78vw); height: auto; }
+#loader .omen { margin: 0; font: 1.1rem var(--font-header); text-align: center; }
+.is-summoning:not(:has(.ritual)) #loader { display: grid; }
+
+.is-summoning .circle,
+.is-summoning .omen,
+.is-summoning .die { color: var(--ember); }
+
+.is-summoning .circle { opacity: 1; filter: drop-shadow(0 0 5px var(--ember)) drop-shadow(0 0 22px var(--ember)); }
+.is-summoning .leaf:has(.ritual)::after { filter: sepia(0.7) brightness(0.19); }
+.is-summoning .leaf:has(.ritual) > :not(.ritual), .is-summoning .node { opacity: 0; }
+.is-summoning .die { background: none; }
+
+/* ---- The incantation above a sheet ---- */
+
+.invocation {
+  max-width: 34rem;
+  margin: 0 auto 1.4rem;
+  font-size: 1.12rem;
+  font-style: italic;
+  line-height: 2;
+  text-align: center;
 }
 
-.container {
-    flex: 1 0 auto;
-    width: min(1100px, 96%);
-    padding-bottom: 2rem;
+.invocation p { margin: 0; }
+.invocation .share { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.6rem; font-size: 0.95rem; }
+
+.level-stepper { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+.level-value { font: 1.12em var(--font-name); }
+
+.step {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1.5px solid;
+  border-radius: 52% 48% 47% 53% / 48% 53% 47% 52%;
+  color: var(--rubric);
+  font: 1.2rem/1.5rem var(--font-value);
+  text-align: center;
+  text-decoration: none;
 }
 
-header, footer {
-    flex: 0 0 auto;
-    position: static !important;
+a.step:hover { background: var(--rubric); color: var(--cream); }
+.step.is-spent { opacity: 0.35; }
+
+.seal {
+  display: inline-grid;
+  place-items: center;
+  width: 7.6rem;
+  aspect-ratio: 1;
+  padding: 1.2rem;
+  border: 0;
+  background: url("img/wax.svg") center / contain no-repeat;
+  color: var(--cream);
+  font: 600 0.9rem/1.1 var(--font-ui);
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 0 1px 1px #3a0400;
+  filter: drop-shadow(0 4px 4px rgba(40, 14, 4, 0.5));
+  cursor: pointer;
+  transition: transform 0.2s;
 }
 
-.npc-page {
-    width: min(100%, 980px);
-    height: auto;
-    min-height: 0;
-    overflow: visible;
+.seal:hover { transform: rotate(-5deg) scale(1.04); }
+.seal:active { transform: scale(0.96); }
+
+.quill {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rubric);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
 }
 
-.note-lines {
-    position: relative;
+.share-status:not(:empty)::before { content: " "; white-space: pre; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; }
+
+.inscription { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; margin: 1rem 0; }
+.field label { display: block; color: var(--ink-soft); font-family: var(--font-ui); }
+
+.field input {
+  width: min(24rem, 100%);
+  padding: 0.3rem 0;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font: 1.15rem var(--font-value);
 }
 
-.npc-grid {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-flow: row;
-    align-items: start;
-    gap: 8px;
-    width: 100%;
-    max-width: 980px;
-    margin: 0 auto;
-}
+.notice { max-width: 40rem; margin: 2rem auto; text-align: center; }
 
-@media (max-width: 1080px) {
-    .npc-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
+/* ---- Title page of a sheet ---- */
 
-@media (max-width: 820px) {
-    .npc-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 560px) {
-    .npc-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-.npc-grid > .npc-box,
-.npc-grid > .npc-textbox,
-.npc-grid > .npc-scores {
-    width: 100%;
-    min-width: 0;
-    max-width: none;
-    overflow-wrap: anywhere;
-    align-self: start;
-}
-
-.npc-scores {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-}
-
-.npc-scores > .npc-box {
-    width: 100%;
-    min-width: 0;
-    max-width: none;
-}
-
-.npc-grid > .npc-header,
-.npc-grid > .npc-textbox--full {
-    grid-column: 1 / -1;
-}
-
-/* Character sheet: a left rail (scores / skills / saves) beside packed stat boxes, prose below. */
-.sheet {
-    width: min(100%, 980px);
-    margin: 0 auto;
-}
-
-.sheet-body {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 12px;
-    margin-top: 10px;
-}
-
-.sheet-rail {
-    flex: 0 0 252px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.sheet-rail > .npc-box,
-.sheet-rail > .npc-textbox,
-.sheet-rail > .stat-flow {
-    width: 100%;
-    margin: 0;
-}
-
-.sheet-main {
-    flex: 1 1 380px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.stat-flow {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-}
-
-.stat-flow > .npc-box {
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-    margin: 0;
-    flex: unset;
-}
-
-/* Record chip: one per line; icon sits behind-left like score boxes. */
-.stat-chip {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    text-align: right;
-    gap: 2px;
-    padding: 8px 10px;
-    position: relative;
-}
-
-.stat-chip .symbol {
-    position: absolute;
-    top: 5px;
-    left: 5px;
-    transform: none;
-    width: 30px;
-    height: 30px;
-    font-size: 17px;
-    line-height: 1;
-    margin: 0;
-    z-index: -1;
-}
-
-.stat-chip .record {
-    font-family: var(--font-record);
-    font-size: 0.8em;
-    letter-spacing: 0.01em;
-    color: var(--secondary-color);
-    line-height: 1.15;
-    overflow-wrap: anywhere;
-}
-
-.stat-chip .value {
-    font-family: var(--font-value);
-    font-size: 1.15em;
-    font-weight: 700;
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-    white-space: pre-line;
-}
-
-/* Spellcasting chips keep Great Primer for readable slot tables / numbers. */
-.magic-chip .value {
-    font-family: var(--font-value);
-    font-size: 1.15em;
-    font-weight: normal;
-    line-height: 1.2;
-}
-
-/* Spell Slots chip: level × count, same spirit as Attack Rolls. */
-.stat-chip .spell-slots-table {
-    width: 100%;
-    border: none;
-    border-collapse: collapse;
-    margin: 0.15em 0 0;
-    font-variant-numeric: tabular-nums;
-}
-
-.stat-chip .spell-slots-table td {
-    border: none;
-    padding: 0.08rem 0.2rem;
-    vertical-align: baseline;
-    line-height: 1.35;
-}
-
-.stat-chip .spell-slots-table td:first-child {
-    padding-left: 0;
-    text-align: left;
-    opacity: 0.72;
-    white-space: nowrap;
-}
-
-.stat-chip .spell-slots-table td.spell-slot-count {
-    text-align: right;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.stat-chip .spell-slots-note {
-    margin-top: 0.25em;
-    font-size: 0.85em;
-    font-weight: 400;
-    opacity: 0.7;
-    line-height: 1.2;
-}
-
-/* The Known Spells rail list, handwritten. */
-.known-spells li {
-    font-family: var(--font-magic-script);
-    font-size: 1.45em;
-    line-height: 1.1;
-}
-
-.sheet-rail .npc-scores > .npc-box {
-    width: 100%;
-    min-width: 0;
-    max-width: none;
-    box-sizing: border-box;
-}
-
-.sheet-rail .npc-scores > .score-row {
-    width: 100%;
-    min-width: 0;
-    max-width: none;
-    box-sizing: border-box;
-}
-
-/* Ability scores live inside a wrapper: `class="npc-box npc-scores"`.
-   `.npc-box` has `max-width: 180px` in base CSS, which caps the whole rail.
-   Override in the rail so the wrapper can fill the column. */
-.sheet-rail .npc-box.npc-scores {
-    width: 100%;
-    min-width: 0;
-    max-width: none;
-    box-sizing: border-box;
-}
-
-/* Attack Rolls: borderless table; proficient ⚜️ primary, base 🔰 softer. */
-.npc-textbox .attack-rolls-table {
-    width: 100%;
-    border: none;
-    border-collapse: collapse;
-    margin: 0;
-    font-variant-numeric: tabular-nums;
-}
-
-.npc-textbox .attack-rolls-table td {
-    border: none;
-    padding: 0.1rem 0.4rem 0.1rem 0;
-    vertical-align: baseline;
-    line-height: 1.4;
-}
-
-.npc-textbox .attack-rolls-table td:first-child {
-    padding-left: 0;
-    width: 2.4rem;
-}
-
-.npc-textbox .attack-rolls-table td:nth-child(2),
-.npc-textbox .attack-rolls-table td:nth-child(3) {
-    text-align: right;
-    white-space: nowrap;
-}
-
-.npc-textbox .attack-roll-prof {
-    font-weight: 600;
-}
-
-.npc-textbox .attack-roll-base {
-    opacity: 0.52;
-    font-weight: 400;
-}
-
-/* Character name (mixed case) vs title (small caps). */
-.npc-header h2 {
-    margin: 0.15rem 0;
-}
+.npc-header { text-align: center; }
+.npc-header h1 { font-size: 1.1rem; }
 
 .npc-header .character-name {
-    font-family: 'IM Fell English', 'IM Fell DW Pica', serif;
-    font-weight: 700;
-    font-size: clamp(3.1rem, 2.6vw, 1.45rem);
-    line-height: 1.5;
+  margin: 0;
+  color: var(--pigment);
+  font: clamp(2.8rem, 9vw, 5.4rem)/1.2 var(--font-initial);
 }
 
 .npc-header .character-title {
-    font-family: var(--font-name);
-    font-weight: 700;
-    font-size: calc(clamp(3.1rem, 2.6vw, 1.45rem) * 0.80);
-    line-height: 1.05;
+  margin: 0.1em 0 0;
+  color: var(--ink);
+  font: clamp(1.25rem, 3.4vw, 1.9rem)/1.2 var(--font-name);
 }
 
-/* Section titles (Species, Background, Class, tools, Equipment, Backstory). */
-.sheet-section.is-fantasy > h1,
-.sheet-section.is-fantasy > h2,
-.sheet-section.is-fantasy > h3,
-.sheet-section > h1,
-.sheet-section > h2,
-.sheet-section > h3,
-.sheet-branch > h2,
-.sheet-branch > h3,
-.sheet-branch > h4 {
-    font-family: 'Cinzel', var(--font-header);
-    font-size: clamp(1.65rem, 2.4vw, 2.15rem);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    line-height: 1.15;
-    color: var(--primary-color);
-    margin: 0 0 0.7rem;
+.medallions {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 1.6rem;
 }
 
-/* Everything else: clean prose, each section parted by a gold horizontal rule. */
+.medallion { display: grid; justify-items: center; }
+.medallion-name { color: var(--ink-soft); font: 0.9rem/1.3 var(--font-ui); }
+
+.medallion strong {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 6.8rem);
+  aspect-ratio: 1;
+  color: var(--pigment);
+  font: 1.75rem/1 var(--font-value);
+}
+
+.medallion-score { font: 1.15rem/1.2 var(--font-value); }
+
+/* ---- Particulars: a band of small facts ---- */
+
+.stat-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.6rem, 1fr));
+  gap: 1rem 1.2rem;
+  padding: 1.2rem 0;
+  border-block: 3px double var(--hairline);
+}
+
+.stat-chip { display: flex; flex-direction: column; min-width: 0; text-align: center; }
+.stat-chip .record { color: var(--ink-soft); font: 0.85rem/1.25 var(--font-ui); }
+.stat-chip .value { font: 1.2rem/1.3 var(--font-value); white-space: pre-line; overflow-wrap: break-word; }
+
+/* ---- The ledger ---- */
+
+.sheet-ledger {
+  columns: 3 14rem;
+  column-gap: 2.6rem;
+  column-rule: 1px solid var(--hairline);
+  padding: 1.6rem 0;
+}
+
+.npc-textbox { margin-bottom: 1.5rem; break-inside: avoid; }
+.npc-textbox h2 { margin: 0 0 0.3em; font-size: 1.15rem; }
+.npc-textbox > h4 { margin: 0.4em 0 0; color: var(--ink); font: 1rem var(--font-impact); }
+.npc-textbox ul { margin: 0; padding: 0; list-style: none; }
+.known-spells { break-inside: auto; }
+.known-spells li { font: 1.08rem/1.45 var(--font-value); }
+.known-spells ul { break-inside: avoid; }
+.saves { font-family: var(--font-value); line-height: 1.5; }
+
+.sheet-ledger .stat-flow { grid-template-columns: 1fr; padding: 0; border: 0; margin-bottom: 1.5rem; }
+
+.sheet-ledger table { width: 100%; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+.sheet-ledger td, .sheet-ledger th { padding: 0.06rem 0; vertical-align: baseline; text-align: left; }
+.sheet-ledger th { color: var(--ink-soft); font: 0.85rem var(--font-ui); }
+.skills-table td:first-child { width: 1.3rem; }
+.sheet-ledger tr > :not(:first-child):last-child { text-align: right; }
+.attack-rolls-table tr > :nth-child(2) { text-align: right; }
+.attack-roll-base { color: var(--ink-soft); }
+.spell-slots-note { font-size: 0.9rem; font-style: italic; }
+
+/* Proficiency, dotted in ink: hollow, filled, ringed. */
+.mark {
+  display: inline-block;
+  width: 0.62rem;
+  height: 0.62rem;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 50% 46% 52% 48%;
+}
+
+.mark-legend { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin: 0.4rem 0 0; color: var(--ink-soft); font: 0.85rem/1.5 var(--font-ui); }
+.mark-legend .mark { margin-right: 0.45rem; }
+
+.mark--1, .mark--2 { border-color: var(--rubric); background: var(--rubric); }
+.mark--2 { box-shadow: 0 0 0 2px var(--vellum), 0 0 0 3.5px var(--rubric); }
+
+/* ---- The telling: rubrics in the margin, text beside them ---- */
+
 .sheet-section,
 .sheet-main > .sheet-branch {
-    border-top: 1px solid var(--gold-color);
-    padding-top: 1.1rem;
-    margin-top: 1.6rem;
-}
-
-.sheet-section:first-of-type,
-.sheet-main > .sheet-branch:first-of-type {
-    border-top: 0;
-    margin-top: 0.4rem;
-}
-
-.sheet-branch--h3 {
-    margin-top: 1.05rem;
-    padding-left: 0.95rem;
-    border-left: 2px solid var(--gold-color);
-}
-
-.sheet-branch--h3 > h3 {
-    font-size: clamp(1.12rem, 1.8vw, 1.4rem);
-    letter-spacing: 0.04em;
-    margin-bottom: 0.45rem;
-}
-
-.sheet-branch--h4 {
-    margin-top: 0.85rem;
-    padding-left: 0.75rem;
-}
-
-.sheet-branch--h4 > h4 {
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
-    letter-spacing: 0.03em;
-    margin-bottom: 0.35rem;
-}
-
-.sheet-tool-list {
-    margin: 0 0 0.7em;
-    padding-left: 1.15em;
-}
-
-.sheet-tool-list li {
-    margin: 0 0 0.25em;
-}
-
-.sheet-main .prose-body {
-    max-width: 70ch;
-    text-align: left;
-    font-family: var(--font-text);
-    font-size: 1.04rem;
-    line-height: 1.7;
-}
-
-.sheet-main .prose-body p { margin: 0 0 0.7em; }
-.sheet-main .prose-body table { width: 100%; }
-
-/* Bold text marks rules labels; italics distinguish tonal prose without recoloring it. */
-.sheet-main .prose-body strong {
-    color: var(--primary-color);
-    font-family: var(--font-impact);
-}
-
-.sheet-main .prose-body em {
-    color: inherit;
-    font-style: italic;
-}
-
-/* Generator HTML (spells in features) must read as body prose, not markdown code blocks. */
-.sheet-main .prose-body pre,
-.sheet-main .prose-body code {
-    font-family: var(--font-text);
-    font-size: inherit;
-    line-height: inherit;
-    background: transparent;
-    border: none;
-    padding: 0;
-    margin: 0;
-    white-space: normal;
-    overflow: visible;
-}
-
-.sheet-main .prose-body .feature-entry {
-    margin: 0 0 1.1em;
-    padding-bottom: 1.1em;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.35); /* faint gold rule, echoes the section divider */
-}
-
-.sheet-main .prose-body .feature-entry:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-}
-
-.sheet-main .prose-body .feature-lead {
-    margin: 0 0 0.35em;
-    /* Its own cut, not --font-name.  The entry title sat in IM Fell English SC
-       while the inline rules labels below it sit in IM Fell DW Pica SC: two
-       small-caps faces close enough that the heading did not read as a
-       heading.  Double Pica is the large display cut, so it separates by
-       proportion as well as by size. */
-    font-family: var(--font-entry);
-    font-size: 1.55em;
-    letter-spacing: 0.02em;
-    font-weight: bold;
-    color: var(--primary-color);
-}
-
-/* Legacy narrative entries are wholly tonal. Explicit emphasis takes control
-   when one entry intentionally mixes flavour with upright rules text. */
-.sheet-main .prose-body .feature-entry.is-narrative:not(:has(em))
-    > :not(.feature-lead):not(.feature-chips),
-.sheet-main .prose-body .narrative-prose {
-    font-style: italic;
-}
-
-.sheet-main .prose-body .feature-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45em;
-    margin: 0 0 0.55em;
-}
-
-.sheet-main .prose-body .feature-chip {
-    display: inline-block;
-    padding: 0.15em 0.55em;
-    border: 1px solid rgba(212, 175, 55, 0.45);
-    border-radius: 999px;
-    font-size: 0.92em;
-    line-height: 1.35;
-    color: var(--primary-color);
-    background: rgba(212, 175, 55, 0.08);
-}
-
-.sheet-main .prose-body .spell {
-    font-family: var(--font-text);
-    font-size: 1.04rem;
-    line-height: 1.7;
-    margin: 0.35em 0 0.35em;
-}
-
-.sheet-main .prose-body .spell-separator {
-    text-align: center;
-    font-size: 1.35rem;
-    line-height: 1;
-    color: var(--gold-color);
-    opacity: 0.82;
-    margin: 0.85rem 0 1rem;
-    user-select: none;
-}
-
-.sheet-main .prose-body .spell h4 {
-    font-family: var(--font-spell-title);
-    font-size: 1.15em;
-    font-weight: normal;
-    letter-spacing: 0.02em;
-    margin: 0.4em 0 0.15em;
-}
-
-.sheet-main .prose-body .spell p {
-    margin: 0 0 0.55em;
-}
-
-.sheet-main .prose-body .spell .spell-meta {
-    font-size: 0.5em;
-    line-height: 1.4;
-}
-
-/* Long-form sections — rules, backstory, spells — read as a page, not a box. */
-.npc-prose {
-    grid-column: 1 / -1;
-    text-align: left;
-    padding: 1.3rem 1.5rem 1.4rem;
-    margin: 8px 0;
-}
-
-.npc-prose > h1,
-.npc-prose > h2,
-.npc-prose > h3 {
-    text-align: center;
-    margin: 0 0 0.7rem;
-    padding-bottom: 0.35rem;
-    border-bottom: 1px solid var(--gold-color);
-}
-
-.npc-prose .prose-body {
-    max-width: 66ch;
-    margin: 0 auto;
-    font-family: var(--font-text);
-    font-size: 1.06rem;
-    line-height: 1.72;
-}
-
-.npc-prose .prose-body > :first-child { margin-top: 0; }
-.npc-prose .prose-body > :last-child { margin-bottom: 0; }
-
-.npc-prose .prose-body p {
-    margin: 0 0 0.85em;
-    text-align: justify;
-    hyphens: auto;
-}
-
-.npc-prose .prose-body h2,
-.npc-prose .prose-body h3,
-.npc-prose .prose-body h4 {
-    text-align: left;
-    color: var(--secondary-color);
-    margin: 1.05em 0 0.3em;
-}
-
-.npc-prose .prose-body ul,
-.npc-prose .prose-body ol {
-    margin: 0 0 0.85em 1.4em;
-    padding: 0;
-}
-
-.npc-prose .prose-body li { margin: 0.15em 0; }
-.npc-prose .prose-body em { color: inherit; }
-
-.npc-prose .prose-body blockquote {
-    margin: 0 0 0.85em;
-    padding-left: 0.9em;
-    border-left: 3px solid var(--gold-color);
-    font-style: italic;
-}
-
-.character-level-controls {
-    display: grid;
-    grid-template-columns: repeat(2, 2.8rem);
-    gap: 0.35rem;
-    margin: 0;
-}
-
-.character-level-controls .action-button {
-    min-width: 2.8rem;
-    width: 2.8rem;
-    min-height: 2.8rem;
-    height: 2.8rem;
-    padding: 0;
-    line-height: 1;
-    font-size: 1.55rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.spellcaster-box {
-    overflow-wrap: anywhere;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 8px;
-    align-items: start;
-}
-
-.spellcaster-box > .npc-textbox {
-    width: auto;
-    min-width: 0;
-    max-width: none;
-    margin: 0;
-}
-
-.spellcaster-box > .npc-textbox--full {
-    grid-column: 1 / -1;
-    width: auto;
-    max-width: none;
-    margin: 0;
-}
-
-.spellcaster-box > * {
-    min-width: 0;
-}
-
-.npc-grid[data-masonry="on"] {
-    grid-auto-rows: 10px;
-}
-
-.header-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: center;
-    justify-content: flex-end;
-    margin-right: 1rem;
-    min-width: 0;
-    max-width: 100%;
-}
-
-.header-actions .action-button {
-    width: auto;
-}
-
-.shiny-input-container {
-    width: 100%;
-    margin-bottom: 0.4rem;
-}
-
-.shiny-input-container label {
-    color: var(--text-color);
-    font-family: var(--font-header);
-    margin-bottom: 0.25rem;
-    font-weight: bold;
-}
-
-.shiny-input-select,
-.shiny-input-container input[type="number"] {
-    background-color: var(--black-color);
-    color: var(--gold-color);
-    border: 2px solid var(--gold-color);
-    padding: 10px;
-    font-family: var(--font-fancy);
-    border-radius: 8px;
-    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
-    text-align: center;
-}
-
-.shiny-input-select:focus,
-.shiny-input-container input[type="number"]:focus {
-    outline: none;
-    border-color: var(--primary-color);
-}
-
-.page-title {
-    margin-top: 1rem;
-}
-
-.npc-sheet-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    align-items: flex-end;
-    justify-content: center;
-    margin-bottom: 1rem;
-}
-
-.npc-sheet-controls .shiny-input-container {
-    width: auto;
-    margin-bottom: 0;
-}
-
-.npc-sheet-controls .character-level-box {
-    grid-area: auto;
-    width: auto;
-    min-width: 12rem;
-    align-self: flex-end;
-}
-
-.npc-sheet-controls .character-level-controls .fantasy-button {
-    width: 2.8rem;
-    min-width: 2.8rem;
-    min-height: 3.05rem;
-    height: 100%;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-}
-
-.npc-sheet-controls .btn {
-    align-self: stretch;
-}
-
-.npc-sheet-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    align-items: flex-end;
-    justify-content: center;
-    margin-bottom: 1rem;
-}
-
-.npc-sheet-controls .shiny-input-container {
-    width: auto;
-    margin-bottom: 0;
-}
-
-.npc-sheet-controls .character-level-box {
-    grid-area: auto;
-    width: auto;
-    min-width: 12rem;
-    align-self: flex-end;
-}
-
-.npc-sheet-controls .character-level-controls .fantasy-button {
-    width: 2.8rem;
-    min-width: 2.8rem;
-    min-height: 3.05rem;
-    height: 100%;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-}
-
-.npc-sheet-controls .btn {
-    align-self: stretch;
-}
-
-.character-reforge {
-    display: grid;
-    grid-template-columns: minmax(360px, 580px) minmax(300px, 500px);
-    grid-template-areas:
-        "species level_block"
-        "background generate"
-        "class share";
-    gap: 1.4rem 3.5rem;
-    align-items: stretch;
-
-    width: min(100%, 1080px);
-    margin: 0.4rem auto 0.6rem;
-}
-
-
-.character-reforge-field,
-.character-level-box,
-.character-generate-wrap,
-.character-share-wrap {
-    min-width: 0;
-}
-
-.character-reforge .shiny-input-select,
-.character-reforge .action-button,
-.character-reforge .fantasy-button,
-.character-level-box {
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.character-reforge-field {
-    min-width: 0;
-}
-
-.character-reforge .shiny-input-container,
-.character-reforge .shiny-input-container:not(.shiny-input-container-inline) {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-}
-
-.character-reforge-field--species {
-    grid-area: species;
-}
-
-.character-reforge-field--background {
-    grid-area: background;
-}
-
-.character-reforge-field--species .shiny-input-select,
-.character-reforge-field--background .shiny-input-select {
-    width: 100%;
-    min-height: 3.05rem;
-    box-sizing: border-box;
-}
-
-.character-reforge-field--class {
-    grid-area: class;
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    min-height: 3.05rem;
-    border: 2px solid var(--gold-color);
-    border-radius: 8px;
-    background: rgba(0, 0, 0, 0.92);
-    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.35);
-    overflow: hidden;
-}
-
-.character-reforge-field--class .shiny-input-container {
-    flex: 1 1 50%;
-    width: 50%;
-    min-width: 0;
-}
-
-.character-reforge-field--class .shiny-input-select {
-    width: 100%;
-    height: 100%;
-    min-height: 3.05rem;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-}
-
-.character-reforge-field--class .shiny-input-container + .shiny-input-container .shiny-input-select {
-    border-left: 1px solid rgba(212, 175, 55, 0.45);
-}
-
-.character-level-box {
-    grid-area: level_block;
-    display: grid;
-    grid-template-columns: 2.8rem minmax(4.5rem, 1fr) 2.8rem;
-    align-items: center;
-    justify-items: center;
-    gap: 0;
-    min-height: 3.05rem;
-    padding: 0;
-    border: 2px solid var(--gold-color);
-    border-radius: 8px;
-    background: rgba(0, 0, 0, 0.92);
-    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.35);
-    overflow: hidden;
-}
-
-.character-level-value {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    row-gap: 0.1rem;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    font-family: var(--font-header);
-    font-size: 1.3rem;
-    letter-spacing: 0.03em;
-    line-height: 1;
-    white-space: nowrap;
-    text-align: center;
-    color: var(--gold-color);
-}
-
-.character-level-value .character-level-label {
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    opacity: 0.85;
-    margin: 0;
-}
-
-.character-reforge .control-label,
-.character-reforge .shiny-input-container > label,
-.character-reforge label[for^="char_sheet_"] {
-    display: none;
-}
-
-.character-reforge .fantasy-button {
-    width: 100%;
-    font-size: 1rem;
-}
-
-.character-reforge .character-level-controls .fantasy-button {
-    width: 2.8rem;
-    min-width: 2.8rem;
-    min-height: 3.05rem;
-    height: 100%;
-    flex: 0 0 2.8rem;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-}
-
-.character-level-controls {
-    display: contents;
-}
-
-.character-level-controls .minus {
-    grid-column: 1;
-    grid-row: 1;
-}
-
-.character-level-controls .plus {
-    grid-column: 3;
-    grid-row: 1;
-}
-
-.character-generate-wrap {
-    grid-area: generate;
-    align-self: stretch;
-}
-
-.character-generate-wrap .action-button {
-    margin: 0;
-    min-height: 3.05rem;
-}
-
-.character-share-wrap {
-    grid-area: share;
-    align-self: stretch;
-}
-
-.character-share-wrap .action-button {
-    margin: 0;
-    width: 100%;
-    min-height: 3.05rem;
-}
-
-.character-share-wrap .share-button {
-    min-width: 6.4rem;
-}
-
-.character-reforge-status {
-    grid-column: 1 / -1;
-    margin-top: 0.05rem;
-}
-
-@media (max-width: 900px) {
-    .character-reforge {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas:
-            "species"
-            "background"
-            "class"
-            "level_block"
-            "generate"
-            "share";
-        align-items: stretch;
-        width: 100%;
-    }
-
-    .character-level-box {
-        align-items: stretch;
-    }
-
-    .character-level-label {
-        text-align: center;
-    }
-
-    .character-generate-wrap {
-        flex-wrap: wrap;
-    }
-
-    .character-generate-wrap .action-button {
-        flex: 1 1 100%;
-    }
-
-    .character-share-wrap .action-button {
-        width: 100%;
-    }
-}
-
-.share-copy-status {
-    min-height: 1.2rem;
-    color: var(--primary-color);
-    font-family: var(--font-header);
-    font-size: 0.95rem;
-}
-
-.fallback-card {
-    border: 2px solid #333;
-    border-radius: 8px;
-    background: #fff;
-    padding: 0.8rem;
-}
-
-#loader-message {
-    position: absolute;
-    top: calc(50% + 180px);
-    left: 50%;
-    transform: translateX(-50%);
-    color: #f6d67c;
-    font-family: var(--font-header);
-    letter-spacing: 0.04em;
-    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
-    font-size: 1.05rem;
-    pointer-events: none;
-    min-width: 260px;
-    text-align: center;
-}
-
-.npc-list a {
-    color: black;
-    text-decoration: none;
-    position: relative;
-    overflow: hidden;
-    display: inline-block;
-    padding: 2px 4px;
-    border-radius: 4px;
-    transition: transform 0.2s ease;
-}
-
-.npc-list a::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-    transition: left 0.8s;
-}
-
-.npc-list a:hover::before {
-    left: 100%;
-}
-
-.npc-list a:hover {
-    transform: scale(1.02);
-}
-
-/* ---------------------------------------------------------------------------
-   Great Old One patron text.
-
-   The letter never leaves the document: it stays in place holding its own
-   width, readable to copy-paste, find-in-page and screen readers, and the
-   glyph is painted over it and marked aria-hidden.  Nothing reflows, so the
-   line never moves while a character is wearing something else.
-
-   Two traps, both of which look like a broken feature rather than a bug:
-
-   1. `display:inline` and NOT inline-block.  inline-block makes every wrapped
-      character its own line-break opportunity and the browser starts splitting
-      words in half.
-
-   2. The wrapper must keep the surrounding text colour.  Only the inner span
-      holding the real letter goes transparent.  Colouring the WRAPPER
-      transparent makes the glyph inherit transparent as well, and the letter
-      blinks out with nothing in its place.
-
-   See app/static/js/eldritch.js.
-   --------------------------------------------------------------------------- */
-/* The Great Old One's two words are the entire description, so they carry it
-   at twice the body size.  At prose size the substitutions are genuinely hard
-   to catch: the effect needs the reader to be looking at the text when one
-   happens, and there are only ten characters for it to happen in. */
-.eldritch {
-	font-size: 		2em;
-	line-height: 	1.3;
-	}
-
-.eldritch-glyph {
-	position: 	relative;
-	display: 	inline;
-	}
-
-/* the real letter: present, sized, selectable, just not painted */
-.eldritch-glyph > span {
-	color: 		transparent;
-	}
+  display: grid;
+  grid-template-columns: 12.6rem minmax(0, 1fr);    /* the longest title word, "Revolucionario" */
+  gap: 0 2.4rem;
+  padding: 2.2rem 0;
+  border-top: 3px double var(--hairline);
+}
+
+.sheet-section > :is(h1, h2, h3),
+.sheet-main > .sheet-branch > h2 {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+  margin: 0;
+  font-size: 1.4rem;
+  text-align: right;
+}
+
+.sheet-section > :not(:is(h1, h2, h3):first-child) { grid-column: 2; }
+.sheet-main > .sheet-branch > h2 { grid-area: 1 / 1; }
+.sheet-main > .sheet-branch > .sheet-branch-body { grid-area: 1 / 2; }
+
+/* Under a title, what its section holds, with the reader's place in red. */
+.margin-contents {
+  position: sticky;
+  top: calc(var(--title-height) + 2.6rem);
+  grid-area: 1 / 1;
+  align-self: start;
+  max-height: calc(100vh - var(--title-height) - 5rem);
+  margin-top: calc(var(--title-height) + 1.1rem);
+  padding-block: 0.4rem 2.5rem;
+  overflow: hidden;
+  mask: linear-gradient(#000 calc(100% - 3rem), transparent);
+  text-align: right;
+}
+
+.margin-contents a { display: block; padding: 0.16rem 0.2rem 0.16rem 0; color: var(--ink-soft); font: italic 0.98rem/1.25 var(--font-text); text-decoration: none; }
+.margin-contents a.is-chapter { margin-top: 0.7rem; font: 0.95rem/1.25 var(--font-ui); }
+.margin-contents a.is-chapter:first-child { margin-top: 0; }
+.margin-contents a:hover { color: var(--rubric); }
+.margin-contents a[aria-current] { color: var(--rubric); }
+:is(h3, .feature-lead, .spell-title)[id^="entry-"] { scroll-margin-top: 1.5rem; }
+
+.sheet-branch .sheet-branch { margin-top: 1.8rem; }
+.sheet-branch .sheet-branch:first-child { margin-top: 0; }
+
+.sheet-branch--h3 > h3, .sheet-branch--h4 > h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.5rem;
+  color: var(--ink-soft);
+  font: 1.1rem/1.3 var(--font-ui);
+}
+
+.sheet-branch--h3 > h3::after { content: ""; flex: 1; border-top: 1px solid var(--hairline); }
+
+.sheet-tool-list { margin: 0 0 0.7em; padding-left: 1.15em; }
+
+.prose-body { max-width: 66ch; font-size: 1.05rem; line-height: 1.65; }
+.prose-body p { margin: 0 0 0.7em; }
+.prose-body table { width: 100%; }
+.prose-body li { margin: 0.15em 0; }
+
+.objects-table { border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+.objects-table td { padding: 0.25rem 1.2rem 0.25rem 0; vertical-align: baseline; }
+.objects-table td:last-child { padding-right: 0; }
+
+/* Generator HTML reads as body prose, not as markdown code blocks. */
+.prose-body pre, .prose-body code { margin: 0; font: inherit; white-space: normal; }
+.prose-body blockquote { margin: 0 0 0.85em 1.4em; font-style: italic; }
+
+/* The scribe's opening letter. */
+.sheet-main > :first-child .prose-body > p:first-child::first-letter {
+  float: left;
+  padding: 0 0.08em 0 0;
+  color: var(--pigment);
+  font: 4.7em/0.95 var(--font-initial);
+}
+
+.feature-entry { margin: 1.5em 0; }
+.feature-entry:first-child { margin-top: 0; }
+.feature-entry:last-child { margin-bottom: 0; }
+.feature-lead { margin: 0 0 0.2em; color: var(--rubric); font: 1.4em/1.25 var(--font-entry); }
+
+/* Entries without explicit emphasis are wholly tonal. */
+.feature-entry.is-narrative:not(:has(em)) > :not(.feature-lead):not(.feature-chips),
+.narrative-prose { font-style: italic; }
+
+.feature-chips { display: flex; flex-wrap: wrap; gap: 0 0.9em; margin-bottom: 0.4em; }
+.feature-chip { color: var(--ink-soft); font: 0.92em/1.5 var(--font-ui); }
+
+.spell h4 { margin: 0 0 0.1em; font: 1.3em/1.2 var(--font-spell-title); }
+.spell-level { font-style: italic; }
+.prose-body .spell-level { margin: 0 0 0.4em; }
+.spell-meta { display: flex; flex-wrap: wrap; gap: 0.5em 1.8em; margin: 0 0 0.8em; line-height: 1.35; }
+.spell-meta dt { color: var(--ink-soft); font: 0.8em/1.3 var(--font-ui); }
+.spell-meta dd { margin: 0; }
+.bc4 { color: var(--ink-soft); font: 0.9em/1.5 var(--font-ui); }
+.spell-separator { width: 5rem; margin: 1.4rem 0; border-top: 1px solid var(--gilt); }
+
+.npc-prose { margin: 1.4rem 0; }
+
+/* ---- NPC list, Dungeon Master Companion ---- */
+
+.npc-list { display: grid; gap: 1.6rem; margin: 2rem 0; }
+.npc-list a { color: var(--ink); text-align: center; text-decoration: none; }
+.npc-list a:hover h2 { text-decoration: underline; text-underline-offset: 0.2em; }
+.npc-list h2 { font: 2rem/1.1 var(--font-initial); }
+.npc-list h2, .npc-list h3, .npc-list p { margin: 0; }
+.npc-list h3 { color: var(--ink); font-family: var(--font-name); }
+.dm-briefing, .dm-passage { max-width: 66ch; margin: 1.5rem auto; }
+.dm-occupant { margin: 1.2rem 0; }
+
+/* ---- Great Old One patron text (js/eldritch.js) ----
+   The real letter stays in place holding its width, readable to copy-paste,
+   find-in-page and screen readers; the glyph is generated content over it.
+   `inline`, not inline-block, which would let words break at every letter.
+   Only the inner span is transparent: the glyph inherits from the wrapper. */
+
+.eldritch { font-size: 2em; line-height: 1.3; }
+.eldritch-glyph { position: relative; display: inline; }
+.eldritch-glyph > span { color: transparent; }
 
-/* The glyph, drawn as generated content and never as a node.  This is what
-   keeps the sheet honest: ::after content cannot be selected, copied, matched
-   by find-in-page, or reached by a screen reader, so anything anyone extracts
-   from this page is the text the generator wrote.  Colour inherits through the
-   wrapper, which was deliberately never made transparent. */
 .eldritch-glyph::after {
-	content: 		var(--eldritch-glyph, "");
-	position: 		absolute;
-	left: 			50%;
-	top: 			50%;
-	transform: 		translate(-50%, -50%);
-	line-height: 	1;
-	pointer-events: none;
-	white-space: 	nowrap;
-	}
-
-@media (prefers-reduced-motion: reduce) {
-	.eldritch-glyph > span { color: inherit; }
-	.eldritch-glyph::after { content: none; }
-	}
-
-/* ---------------------------------------------------------------------------
-   Great Old One patron text.
-
-   The letter never leaves: it stays in the DOM holding its own width, readable
-   to copy-paste, find-in-page and screen readers, and the glyph is painted
-   over it and marked aria-hidden.  Nothing reflows, so the line never moves
-   while a character is wearing something else.
-
-   `display:inline` and NOT inline-block: inline-block makes every wrapped
-   character its own line-break opportunity and the browser starts splitting
-   words in half.  See app/static/js/eldritch.js.
-   --------------------------------------------------------------------------- */
-.eldritch-glyph {
-	position: 	relative;
-	display: 	inline;
-	color: 		transparent;
-	}
-
-.eldritch-glyph > i {
-	position: 		absolute;
-	left: 			50%;
-	top: 			50%;
-	transform: 		translate(-50%, -50%);
-	font-style: 	normal;
-	line-height: 	1;
-	color: 			var(--ink, currentColor);
-	pointer-events: none;
-	}
-
-@media (prefers-reduced-motion: reduce) {
-	.eldritch-glyph { color: inherit; }
-	.eldritch-glyph > i { display: none; }
-	}
-
-/* ---------------------------------------------------------------------------
-   Great Old One patron text.
-
-   The letter never leaves: it stays in the DOM holding its own width, readable
-   to copy-paste, find-in-page and screen readers, and the glyph is painted
-   over it and marked aria-hidden.  Nothing reflows, so the line never moves
-   while a character is wearing something else.
-
-   `display:inline` and NOT inline-block: inline-block makes every wrapped
-   character its own line-break opportunity and the browser starts splitting
-   words in half.  See app/static/js/eldritch.js.
-   --------------------------------------------------------------------------- */
-.eldritch-glyph {
-	position: 	relative;
-	display: 	inline;
-	color: 		transparent;
-	}
-
-.eldritch-glyph > i {
-	position: 		absolute;
-	left: 			50%;
-	top: 			50%;
-	transform: 		translate(-50%, -50%);
-	font-style: 	normal;
-	line-height: 	1;
-	color: 			var(--ink, currentColor);
-	pointer-events: none;
-	}
-
-@media (prefers-reduced-motion: reduce) {
-	.eldritch-glyph { color: inherit; }
-	.eldritch-glyph > i { display: none; }
-	}
-
-/* Decree 0004 — first publish parks NPC / DM chrome.
-   Restore by setting PLAYER_ONLY_PUBLISH = False in app/publish_scope.py. */
-.header-actions .is-parked {
-    display: none !important;
+  content: var(--eldritch-glyph, "");
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
-.tablet-wrapper.player-only-publish .tablet-nav,
-.tablet-wrapper.player-only-publish .tablet-dots {
-    display: none !important;
+/* ---- Motion ---- */
+
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes ignite { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes tumble { to { transform: rotate(1080deg); } }
+@keyframes ink-in { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
+@keyframes land { from { opacity: 0; transform: rotate(-150deg) scale(0.5); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-summoning .circle [pathLength] { animation: ignite 0.8s ease-out both; }
+  .is-summoning .c-web > * { animation-delay: 0.2s !important; }
+  .is-summoning .circle .c-runes { animation-duration: 9s; }
+  .is-summoning .die::before { animation: tumble 0.9s cubic-bezier(0.15, 0.6, 0.3, 1); }
+
+  .sheet .character-name {
+    mask: linear-gradient(to right, #000 45%, transparent 55%) 0 0 / 220% 100%;
+    animation: ink-in 1.3s ease-out;
+  }
+
+  .medallion strong::before { animation: land 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) backwards; }
+
+  .medallion:nth-child(2) strong::before { animation-delay: 0.07s; }
+  .medallion:nth-child(3) strong::before { animation-delay: 0.14s; }
+  .medallion:nth-child(4) strong::before { animation-delay: 0.21s; }
+  .medallion:nth-child(5) strong::before { animation-delay: 0.28s; }
+  .medallion:nth-child(6) strong::before { animation-delay: 0.35s; }
 }
 
-.tablet-wrapper.player-only-publish .tablet-controls {
-    justify-content: center;
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  body::after, .circle .c-runes { animation: none; }
+  .eldritch-glyph > span { color: inherit; }
+  .eldritch-glyph::after { content: none; }
 }
 
-.generator-panel.is-parked {
-    display: none !important;
-    flex: 0 0 0;
-    width: 0;
-    padding: 0;
-    overflow: hidden;
+/* ---- Wide desk: the seal hangs from the corner of the page ---- */
+
+@media (min-width: 1180px) {
+  .invocation > .seal { position: absolute; top: 1.6rem; right: 2.2rem; }
+}
+
+@media (max-width: 1100px) {
+  .medallion-name { font-size: 0.82rem; }
+}
+
+@media (max-width: 1000px) {
+  .medallions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  html { font-size: 17px; }
+  .leaf, .leaf:has(.ritual) { --tear: 24px; width: 100%; padding-inline: 1.7rem; }
+  .ritual { width: calc(100% + 1.6rem); margin-inline: -0.8rem; }
+  .node { width: 38%; }
+  .node--left { left: 19%; }
+  .node--right { left: 81%; }
+  .medallions { gap: 1rem 0.4rem; }
+  .medallion-name, .stat-chip .record { font-size: 0.8rem; }
+  .stat-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sheet-section, .sheet-main > .sheet-branch { display: block; }
+  .margin-contents { display: none; }
+  .sheet-section > :is(h1, h2, h3), .sheet-main > .sheet-branch > h2 { position: static; margin-bottom: 0.8rem; text-align: left; }
+}
+
+@media (max-width: 380px) {
+  .medallions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html { background: none; }
+
+  /* Original: every page is its own torn leaf. A fixed box repeats per page,
+     and the cloned padding keeps the text inside each one. */
+  @page parchment { size: A4; margin: 0; }
+  .print-original { page: parchment; print-color-adjust: exact; }
+  .print-original .leaf { padding: 17mm 18mm; box-decoration-break: clone; }
+  body.print-original::before {
+    display: block !important;
+    z-index: -3;
+    background:
+      url("img/burn-top.svg") top / auto 36px repeat-x,
+      url("img/burn-bottom.svg") bottom / auto 36px repeat-x,
+      url("img/burn-left.svg") left top / 36px auto repeat-y,
+      url("img/burn-right.svg") right top / 36px auto repeat-y,
+      linear-gradient(to right,  var(--burn), transparent 90px),
+      linear-gradient(to left,   var(--burn), transparent 90px),
+      linear-gradient(to bottom, var(--burn), transparent 90px),
+      linear-gradient(to top,    var(--burn), transparent 90px),
+      url("img/vellum.webp"),
+      var(--vellum);
+  }
+
+  /* Printer-friendly: solid black, no tints for a printer to turn grey. */
+  body:not(.print-original) {
+    --vellum: #fff;
+    --ink: #000;
+    --ink-soft: #000;
+    --rubric: #000;
+    --gilt: #000;
+    --hairline: #000;
+  }
+  body:not(.print-original) { --pigment: #000; }
+  .sheet-section, .sheet-main > .sheet-branch, .stat-flow { border-width: 1px; border-style: solid; border-inline: 0; }
+  .sheet-section, .sheet-main > .sheet-branch { border-bottom: 0; }
+  .sheet-ledger .stat-flow { border: 0; }
+  .feature-lead { font-weight: 700; }
+  html { font-size: 12px; }
+  body { display: block; }
+  .npc-header .character-name { font-size: 3rem; }
+  .npc-header .character-title { font-size: 1.4rem; }
+  .medallions { grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0.8rem 0; }
+  .medallion strong { width: 5rem; }
+  /* Plain images: masked colour prints with grey tints and stray hairlines. */
+  .print-original .medallion strong::before { background: url("img/d20.svg") center / contain no-repeat; mask: none; }
+  body:not(.print-original) .medallion strong::before { background: url("img/d20-print.svg") center / contain no-repeat; mask: none; }
+  .stat-flow { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.6rem; padding: 0.7rem 0; }
+  .sheet-ledger { columns: 3; padding: 1rem 0 0; line-height: 1.4; }
+  .sheet-ledger .npc-textbox { margin-bottom: 0.9rem; }
+  .known-spells h4 { opacity: 1 !important; }
+  .known-spells li { font-size: 1rem; line-height: 1.35; }
+  /* Page one is the sheet you play from; the telling starts on the next. */
+  .sheet-main { break-before: page; }
+  .sheet-main > :first-child { border-top: 0; padding-top: 0; }
+  .sheet-ledger .stat-flow { grid-template-columns: 1fr; }
+  .sheet-section, .sheet-main > .sheet-branch { display: block; padding: 1.2rem 0; }
+  .sheet-section > :is(h1, h2, h3), .sheet-main > .sheet-branch > h2 { position: static; margin-bottom: 0.6rem; text-align: left; }
+  .prose-body { max-width: none; }
+  h1, h2, h3, h4, .feature-lead, .spell-level, .spell-meta { break-after: avoid; }
+  .sheet .character-name { mask: none; animation: none; }
+  .mark, .medallion strong::before { print-color-adjust: exact; }
+  html, body { background: none; }
+  .leaf { width: 100%; }
+  body:not(.print-original) .leaf { padding: 0; }
+  .masthead, .colophon, .invocation, .margin-contents, #loader, body::before, body::after, .leaf::before, .leaf::after { display: none !important; }
+  .feature-entry, .medallion { break-inside: avoid; }
 }
