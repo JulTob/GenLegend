@@ -210,7 +210,10 @@ class Character(Character_Skeleton):
 		Resolve_Order_Features(
 				char
 				)
+		learned = getattr(char, "languages", None)
 		char.languages = Character_Languages(char)
+		# What the Background taught before the sheet had a language line.
+		char.languages.Add(learned)
 		char.lineage = getattr(
 				char,
 				"lineage",

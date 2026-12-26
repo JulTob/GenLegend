@@ -45,10 +45,6 @@ class Rogue(Progression):
 				would activate it.
 				"""
 			))
-			# Thieves’ Cant
-			character.languages.Add({"Thieves' Cant"})
-			character.languages.AddAnyLanguage()
-			character.languages.AddAnyLanguage()
 			feats.append(Feature(
 				"Weapon Mastery", 1,
 				"""
