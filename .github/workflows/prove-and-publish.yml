@@ -63,6 +63,11 @@ jobs:
       - name: Sweep
         run: make sweep-player
 
+      # Two seeds per Guild, each raised from level 1 to 20: what a Character
+      # chose must still be there at every later level. About four minutes.
+      - name: Leveling
+        run: make verify-leveling
+
   # Not configured and half configured are different things, and the job
   # treats them differently.
   #

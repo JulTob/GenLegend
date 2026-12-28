@@ -331,16 +331,18 @@ def broken_rules(
                 level >= earned
                 for earned in (6, 10, 14, 18)
                 )
-        if (
-                chips["Plans Known"],
-                chips["Magic Items"],
-                ) != (
-                plans,
-                plans - 2,
+        for label, expected in (
+                ("Plans Known", plans),
+                ("Magic Items", plans - 2),
                 ):
-            broken.append(
-                    "Replicate Magic Item is not the 2024 table"
-                    )
+            if label not in chips:
+                broken.append(
+                        f"the Artificer sheet has no {label} chip"
+                        )
+            elif chips[label] != expected:
+                broken.append(
+                        f"{label} is {chips[label]}, not {expected}"
+                        )
 
     promised = chips.get(
             "HP Bonus",
@@ -444,6 +446,7 @@ def walk(
 
             def fail(
                     message: str,
+                    level: int = level,
                     ) -> None:
                 failures.append(
                         f"{identity} seed {request['seed']} level {level}: "

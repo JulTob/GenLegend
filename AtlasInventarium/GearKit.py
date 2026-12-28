@@ -1472,7 +1472,8 @@ def Outfit_Player(
 
 	# Walk the career one level at a time: what was bought at level N is
 	# decided by what the Hero was at level N, so every later sheet of the
-	# same Hero still carries it.
+	# same Hero still carries it.  `char.level` is the loop variable on
+	# purpose: everything the shop asks reads it, and `finally` restores it.
 	reached = char.level
 	char.purse = 0
 	paid = 0
