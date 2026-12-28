@@ -972,7 +972,7 @@ null
 ],
 [
 "Candles guttered in a cellar of {hometown} while winter pressed hunger against the door. A child, {full_name}, traced chalk sigils around a cold body: {name}'s mother. A vortex of fire and sulfur opened, and a voice from beyond replied. A pact was sealed. The mother's soul was again, but the soul of {name} was not. Only the servant of darkness remains: {hero}. {Archetype}",
-"Las velas goteaban en un sótano de {hometown} mientras el invierno apretaba el hambre contra la puerta. En plena niñez, {full_name} trazaba con tiza sigilos alrededor de un cuerpo frío: el de la madre de {name}. Se abrió un vórtice de fuego y azufre, y una voz del más allá contestó. Quedó sellado un pacto. El alma de la madre volvió a ser, pero la de {name} dejó de ser. Solo queda quien sirve a la oscuridad: {hero}. {Archetype}"
+"Las velas goteaban en un sótano de {hometown} mientras el invierno apretaba el hambre contra la puerta. En plena niñez, {full_name} trazaba con tiza sigilos alrededor de un cuerpo frío: el de la madre de {name}. Se abrió un vórtice de fuego y azufre, y una voz del más allá contestó. Quedó sellado un pacto. El alma de la madre volvió a la vida, pero la de {name} se perdió. Solo queda quien sirve a la oscuridad: {hero}. {Archetype}"
 ]
 ],
 "Goal": [
@@ -1290,7 +1290,7 @@ null
 ],
 [
 "The hero from {hometown}, {hero}, began simple and stays so. No one guessed the kindly youth with loving parents would become {hero}. But one day {name} packed a bag, took a {weapon}, and left. {Archetype}",
-"{hero}, la figura heroica de {hometown}, empezó con sencillez y así sigue. Nadie imaginó que aquella criatura bondadosa, de padres cariñosos, llegaría a ser {hero}. Pero un día {name} hizo el petate, tomó {weapon:a} y se marchó. {Archetype}"
+"{hero}, la figura heroica de {hometown}, empezó con sencillez y así sigue. Nadie imaginó que aquella joven alma bondadosa, de padres cariñosos, llegaría a ser {hero}. Pero un día {name} hizo el petate, tomó {weapon:a} y se marchó. {Archetype}"
 ],
 [
 "All roads lead to destiny, they say. {full_name} walked the roads of {kingdom} for years and never sought it. Until one day destiny sought {name}. {Incident}",
@@ -1748,7 +1748,7 @@ null
 ],
 [
 "nurturing",
-"el amparo nutricio"
+"el cuidado"
 ],
 [
 "rootedness",
@@ -2508,7 +2508,7 @@ null
 ],
 [
 "Though {name} was enslaved and thrown into the gladiator's pit, it was a wild, unbreakable will and primal fury that kept {name} from ever truly being a slave. Now, unleashed, {name} fights for the downtrodden and disadvantaged, rage as much a weapon as the {weapon} of the gladiator.",
-"Aunque la esclavitud arrojó a {name} al foso de los gladiadores, una voluntad salvaje e inquebrantable y una furia primigenia impidieron que llegara a poseer su espíritu. Ahora, sin cadenas, {name} lucha por los oprimidos y los desfavorecidos, con la ira por arma tanto como {weapon:the} de la arena."
+"Aunque la esclavitud arrojó a {name} al foso de los gladiadores, una voluntad salvaje e inquebrantable y una furia primigenia impidieron que las cadenas le llegaran al espíritu. Ahora, sin cadenas, {name} lucha por los oprimidos y los desfavorecidos, con la ira por arma tanto como {weapon:the} de la arena."
 ],
 [
 "Abandoning the {faction} and adopting the title of {hero}, {name} now strikes alone, ready to be the deadly weapon the {kingdom} needs.",
@@ -3570,7 +3570,7 @@ null
 ],
 [
 "speaks with the dead in rhythms",
-"habla con los muertos en ritmos"
+"habla con los muertos al compás"
 ]
 ],
 "magic_realm": [
@@ -3940,7 +3940,7 @@ null
 ],
 [
 "With a restless curiosity, {name} is always eager to learn new things, sometimes to the point of recklessness.",
-"Con curiosidad inquieta, {name} siempre está a punto de aprender algo nuevo, a veces hasta rozar la temeridad."
+"Con curiosidad inquieta, {name} siempre tiene ansias de aprender algo nuevo, a veces hasta rozar la temeridad."
 ],
 [
 "{name} has a mischievous streak, delighting in harmless pranks and clever tricks.",
@@ -4132,7 +4132,7 @@ null
 ],
 [
 "Tracks threaded the outskirts of {hometown}, where {name} kept the night watch. It was a calm {season} night, starry but moonless, when {name} dozed. A wild {monster} slipped into town, and at the end of the night a child had died. Disgraced and discharged from duty, {name} seeks redemption as {hero}. {Archetype}",
-"Unas huellas cosían las afueras de {hometown}, donde {name} hacía la guardia de noche. Era una noche tranquila de {season}, estrellada pero sin luna, cuando a {name} le venció el sueño. Una bestia salvaje, {monster:a}, se coló en la villa, y al acabar la noche había muerto una criatura. Con la deshonra a cuestas y fuera del servicio, {name} busca la redención como {hero}. {Archetype}"
+"Unas huellas cosían las afueras de {hometown}, donde {name} hacía la guardia de noche. Era una noche tranquila de {season}, estrellada pero sin luna, cuando a {name} le venció el sueño. Una bestia salvaje, {monster:a}, se coló en la villa, y al acabar la noche había muerto un niño. Con la deshonra a cuestas y fuera del servicio, {name} busca la redención como {hero}. {Archetype}"
 ],
 [
 "A banner, a bowl, a bedroll. That was enough. {name} learned to stand where told and to march when ordered. But ovedience comes at a cost. {Incident}",
@@ -5146,7 +5146,7 @@ null
 ],
 [
 "won’t open a door without learning who locked it",
-"evita abrir una puerta sin averiguar quién la cerró"
+"evita abrir una puerta sin averiguar quién la cerró con llave"
 ],
 [
 "recites the oath backward when afraid",
@@ -5806,7 +5806,7 @@ null
 ],
 [
 "Tree Listener",
-"m Oidor de los Árboles"
+"m Oyente de los Árboles"
 ],
 [
 "Card Teller",
@@ -6670,7 +6670,7 @@ null
 ],
 [
 "boar spear",
-"f lanza jabalinera"
+"f lanza de caza"
 ],
 [
 "sap",
