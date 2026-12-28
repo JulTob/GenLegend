@@ -32,7 +32,12 @@ from __future__ import annotations
 
 import random
 
-from AtlasInventarium.Grimoire_of_Crafts import crafts_for, forge
+from AtlasInventarium.Grimoire_of_Crafts import (
+		crafts_for,
+		crafts_on,
+		forge,
+		suits_item,
+		)
 from AtlasInventarium.Grimoire_of_Items import (
 		Armour,
 		Consumable,
@@ -53,13 +58,18 @@ from AtlasInventarium.Grimoire_of_Items import (
 		instantiate,
 		owned,
 		reconcile,
+		sell,
+		unequip,
 		worn_armour,
 		)
 from AtlasInventarium.ItemKit import issue as _plain_issue
 from AtlasInventarium.ItemKit import purchase as _plain_purchase
 from AtlasInventarium.Map_of_Gear_Titles import gear_title
 from AtlasInventarium.Map_of_Materials import personalise
-from AtlasInventarium.Ledger_of_Wonders import wonders_up_to
+from AtlasInventarium.Ledger_of_Wonders import (
+		WONDERS_BY_NAME,
+		wonders_up_to,
+		)
 from AtlasInventarium.Ledger_of_Armors import ARMORS, Shield
 from AtlasInventarium.Ledger_of_Gear import (
 		ADVENTURING_GEAR_BY_NAME,
@@ -341,6 +351,65 @@ def _armour_value_for(
 # ---------------------------------------------------------------------------
 
 
+def _jewels(
+		char,
+		) -> list[Item]:
+	"""The valuables this Character owns, cheapest first."""
+	from AtlasInventarium.Ledger_of_Gear import VALUABLES_BY_NAME
+
+	return sorted(
+			(
+				item
+				for item in owned(
+						char
+						)
+				if item.name in VALUABLES_BY_NAME
+				),
+			key=lambda jewel: jewel.value,
+			)
+
+
+def _raise_coin(
+		char,
+		price: float,
+		) -> None:
+	"""
+	Sell jewellery until the purse covers ``price``.
+
+	Jewels are how a Hero stores coin (see ``_fit_valuables``), and they sell
+	for what they cost.  Each sale takes the cheapest jewel that closes the
+	gap, or the dearest one when none does alone.
+	"""
+	while char.purse < price:
+		jewels = _jewels(
+				char
+				)
+		if not jewels:
+			return
+		sell(
+				char,
+				next(
+						(
+							jewel
+							for jewel in jewels
+							if char.purse + jewel.value >= price
+							),
+						jewels[-1],
+						),
+				)
+
+
+def _trade_in(
+		armour: Item,
+		) -> float:
+	"""Half of what the plain armour costs, as the rules pay for used gear."""
+	return next(
+			plain.value
+			for plain in ARMORS
+			if plain.name == armour.name
+			) / 2
+
+
 def _fit_armour(
 		char,
 		reserve: float = 0,
@@ -348,40 +417,59 @@ def _fit_armour(
 	"""
 	Buy the best armour the Character can wear, wants, and afford.
 
+	Armour already worn is traded in, and only for better protection; its
+	crafts are moved to the new piece.
+
 	``reserve`` is gold held back for survival gear. Without it the greedy
 	pick spent everything on plate and left the Character with no pack, no
 	rope and no rations — a technically-optimal, practically-absurd sheet.
 	"""
+	worn = worn_armour(
+			char
+			)
 	allowance = armour_allowance(
 			char
 			)
 	if not allowance:
-		return None
+		return worn
 	if unarmoured_refuses_armour(
 			char,
 			):
-		return None
+		return worn
 
-	spendable = char.purse - reserve
-	if spendable <= 0:
-		return None
-
-	natural = unarmoured_formula(
+	spendable = char.purse - reserve + sum(
+			jewel.value
+			for jewel in _jewels(
+					char
+					)
+			)
+	# Never trade a better defence, natural or worn, for a worse one.
+	protection = unarmoured_formula(
 			char
 			)
+	if worn is not None:
+		spendable += _trade_in(
+				worn
+				)
+		protection = max(
+				protection,
+				_armour_value_for(
+						char,
+						worn,
+						),
+				)
 	candidates = [
 			armour
 			for armour in ARMORS
 			if armour.armour_kind in allowance
 			and armour.value <= spendable
-			# Never trade a better natural defence for worse plate.
 			and _armour_value_for(
 					char,
 					armour,
-					) > natural
+					) > protection
 			]
 	if not candidates:
-		return None
+		return worn
 
 	# Best protection; cheapest wins ties so the purse survives for the kit.
 	candidates.sort(
@@ -393,17 +481,45 @@ def _fit_armour(
 					armour.value,
 					),
 			)
+	crafts = ()
+	if worn is not None:
+		crafts = crafts_on(
+				worn
+				)
+		unequip(
+				worn
+				)
+		sell_free(
+				char,
+				worn,
+				)
+		char.purse = copper(
+				char.purse + _trade_in(
+						worn
+						)
+				)
+	_raise_coin(
+			char,
+			candidates[0].value,
+			)
 	chosen = purchase(
 			char,
 			candidates[0],
 			)
-	if chosen is None:
-		return None
-
 	equip(
 			char,
 			chosen,
 			)
+	for craft in crafts:
+		if suits_item(
+				chosen,
+				craft,
+				):
+			_craft(
+					char,
+					chosen,
+					craft,
+					)
 	return chosen
 
 
@@ -591,6 +707,10 @@ def _fit_mastered_weapons(
 						)
 				):
 			continue
+		_raise_coin(
+				char,
+				prototype.value,
+				)
 		item = purchase(
 				char,
 				prototype,
@@ -609,8 +729,14 @@ def _fit_mastered_weapons(
 
 def _fit_weapons(
 		char,
+		melee: Item | None = None,
+		ranged: Item | None = None,
 		) -> tuple[Item | None, Item | None]:
-	"""Arm the Character: one weapon for close work, one for distance."""
+	"""
+	Arm the Character: one weapon for close work, one for distance.
+
+	A weapon already in hand is kept; only an empty hand is filled.
+	"""
 	pool = weapon_pool(
 			char
 			)
@@ -695,7 +821,7 @@ def _fit_weapons(
 					)
 		return item
 
-	melee = take(
+	melee = melee or take(
 			best(
 					[
 							weapon
@@ -704,7 +830,7 @@ def _fit_weapons(
 							]
 					)
 			)
-	ranged = take(
+	ranged = ranged or take(
 			best(
 					[
 							weapon
@@ -752,7 +878,7 @@ def pack_for(
 def _fit_pack(
 		char,
 		) -> list[Item]:
-	"""Open the Guild's pack into the bag, then the tools they trained with."""
+	"""Open the Guild's pack into the bag."""
 	acquired: list[Item] = []
 
 	chosen_pack = pack_for(
@@ -783,10 +909,26 @@ def _fit_pack(
 							)
 					)
 
-	# Tools follow proficiency: a Character carries the trade they trained in.
+	return acquired
+
+
+def _fit_tools(
+		char,
+		) -> list[Item]:
+	"""Tools follow proficiency: a Character carries the trade they trained in."""
+	acquired: list[Item] = []
+	held = {
+			item.name
+			for item in owned(
+					char
+					)
+			}
+
 	for tool_name in _proficient_tools(
 			char
 			):
+		if tool_name in held:
+			continue
 		prototype = TOOLS_BY_NAME.get(
 				tool_name
 				)
@@ -862,74 +1004,62 @@ def _fit_wonders(
 		char,
 		) -> list[Item]:
 	"""
-	Grant the marvels a Hero of this depth would plausibly have found.
+	Grant the marvels a Hero finds on reaching their current level.
 
 	Consumables are handed over freely (they are meant to be carried in
 	numbers); worn wonders are bought, one per body slot, best-first, and
 	only while the purse holds. Nothing here writes a bonus onto the
 	Character — a wonder's ``grants`` are summed live once it is equipped.
 	"""
-	from AtlasInventarium.Grimoire_of_Items import Consumable as _Consumable
-
-	level = max(
-			1,
-			int(
-					getattr(
-							char,
-							"level",
-							1,
-							) or 1
-					),
+	from AtlasInventarium.Grimoire_of_Items import (
+			Jewelry,
+			Wearable,
+			equipped,
+			slot_of,
 			)
+
+	level = char.level
 	stream = gear_stream(
 			char,
-			"wonders",
+			"wonders" if level == 1 else f"wonders:{level}",
 			)
-	pool = list(
-			wonders_up_to(
-					level
-					)
+	pool = wonders_up_to(
+			level
 			)
-	if not pool:
-		return []
-
 	granted: list[Item] = []
 
 	# A flask or two of something restorative, scaling gently with depth.
-	consumables = [
-			wonder
-			for wonder in pool
-			if wonder in _Consumable
-			]
-	if consumables:
-		for _ in range(
-				1 + level // 6
-				):
-			granted.append(
-					issue(
-							char,
-							stream.choice(
-									consumables
-									),
-							)
+	if level == 1 or level % 6 == 0:
+		granted.append(
+				issue(
+						char,
+						stream.choice(
+								[
+									wonder
+									for wonder in pool
+									if wonder in Consumable
+									]
+								),
+						)
+				)
+
+	held = {
+			item.name
+			for item in owned(
+					char
 					)
-
-	# One worn marvel per tier reached, affordable and slot-legal.
-	# Slotless wonders (a satchel) are bought into the bag, not equipped.
-	from AtlasInventarium.Grimoire_of_Items import Wearable as _Wearable
-
-	worn = [
+			}
+	unowned = [
 			wonder
 			for wonder in pool
-			if wonder not in _Consumable
-			and wonder in _Wearable
+			if wonder not in Consumable
+			and wonder.name not in held
 			]
-	for wonder in [
-			item
-			for item in pool
-			if item not in _Consumable
-			and item not in _Wearable
-			]:
+
+	# Slotless wonders (a satchel) are bought into the bag, not equipped.
+	for wonder in unowned:
+		if wonder in Wearable:
+			continue
 		bought = purchase(
 				char,
 				wonder,
@@ -938,17 +1068,37 @@ def _fit_wonders(
 			granted.append(
 					bought
 					)
+
+	# One worn marvel per tier reached, affordable and slot-legal.
+	marvels = [
+			item
+			for item in equipped(
+					char,
+					Wearable,
+					)
+			if item.name in WONDERS_BY_NAME
+			]
+	taken_slots = {
+			slot_of(
+					item
+					)
+			for item in marvels
+			}
+	allowance = 1 + level // 8 - len(
+			marvels
+			)
+	worn = [
+			wonder
+			for wonder in unowned
+			if wonder in Wearable
+			]
 	stream.shuffle(
 			worn
 			)
-	taken_slots: set = set()
-	allowance = 1 + level // 8
 
 	for wonder in worn:
 		if allowance <= 0:
 			break
-		from AtlasInventarium.Grimoire_of_Items import slot_of
-
 		slot = slot_of(
 				wonder
 				)
@@ -960,6 +1110,27 @@ def _fit_wonders(
 				)
 		if bought is None:
 			continue
+		if slot is Jewelry:
+			# The marvel takes the place of the plainest jewel, which stays
+			# owned, in the bag.
+			adorned = [
+					jewel
+					for jewel in _jewels(
+							char
+							)
+					if jewel in equipped(
+							char,
+							Jewelry,
+							)
+					]
+			if len(
+					adorned
+					) >= dict(
+					SLOTS
+					)[Jewelry]:
+				unequip(
+						adorned[0]
+						)
 		equip(
 				char,
 				bought,
@@ -1004,17 +1175,7 @@ def _fit_implement(
 			implements_for,
 			)
 
-	level = max(
-			1,
-			int(
-					getattr(
-							char,
-							"level",
-							1,
-							) or 1
-					),
-			)
-	if level < _IMPLEMENT_LEVEL:
+	if char.level < _IMPLEMENT_LEVEL:
 		return None
 
 	ability = IMPLEMENT_ABILITY.get(
@@ -1084,39 +1245,22 @@ def _fit_valuables(
 	only the excess is converted, cheapest band first so the leftover lands
 	as close to that line as the bands allow.
 	"""
-	from AtlasInventarium.ItemKit import Jewelry, equipped as _equipped
+	from AtlasInventarium.ItemKit import Jewelry, equipped
 	from AtlasInventarium.Ledger_of_Gear import VALUABLES
 
-	worn: list[Item] = []
-	capacity = dict(
-			SLOTS
-			).get(
-			Jewelry,
-			0,
-			)
+	bought: list[Item] = []
 
 	while True:
-		spare = copper(
-				char.purse - _WALKING_MONEY
-				)
-		if spare <= 0:
-			break
-		if len(
-				_equipped(
-						char,
-						Jewelry,
-						)
-				) >= capacity:
-			break
-
 		# The dearest piece the surplus covers — one good jewel beats three
 		# trinkets, and it leaves the fewest coins behind. Never the same
 		# piece twice: two identical torcs read as a bug, not a hoard.
+		spare = copper(
+				char.purse - _WALKING_MONEY
+				)
 		already = {
 				jewel.name
-				for jewel in _equipped(
-						char,
-						Jewelry,
+				for jewel in _jewels(
+						char
 						)
 				}
 		affordable = [
@@ -1127,22 +1271,66 @@ def _fit_valuables(
 				]
 		if not affordable:
 			break
-
-		bought = purchase(
-				char,
-				affordable[-1],
+		bought.append(
+				purchase(
+						char,
+						affordable[-1],
+						)
 				)
-		if bought is None:
+
+	# Wear the best of them; the rest stay in the bag.
+	adorned = equipped(
+			char,
+			Jewelry,
+			)
+	free = dict(
+			SLOTS
+			)[Jewelry] - len(
+			adorned
+			)
+	for jewel in reversed(
+			_jewels(
+					char
+					)
+			):
+		if free <= 0:
 			break
+		if jewel in adorned:
+			continue
 		equip(
 				char,
-				bought,
+				jewel,
 				)
-		worn.append(
-				bought
-				)
+		free -= 1
 
-	return worn
+	return bought
+
+
+def _craft(
+		char,
+		item: Item,
+		craft,
+		) -> None:
+	"""Forge one property onto an Item and give the piece its title."""
+	forge(
+			item,
+			craft,
+			hero=char,
+			)
+	# The craft named it mechanically ("Splint of Defense"); now let the
+	# item and its hero name it together ("Panoply of Scales"). The Craft
+	# Tag stays queryable and the bonus stays in the blurb, so nothing
+	# mechanical is lost to the prose.
+	earned = gear_title(
+			item,
+			char,
+			gear_stream(
+					char,
+					f"title:{item.name}",
+					),
+			)
+	if earned:
+		item.title = earned
 
 
 def _apply_crafts(
@@ -1156,69 +1344,106 @@ def _apply_crafts(
 	filters by level and by the Guild Tags the Character carries, so a
 	property can never land on someone it was not meant for.
 	"""
-	level = max(
-			1,
-			int(
-					getattr(
-							char,
-							"level",
-							1,
-							) or 1
-					),
-			)
 	# Apprentices carry plain steel; mastery shows on the gear.
-	budget = level // 5
-	if budget <= 0:
-		return []
-
-	stream = gear_stream(
-			char,
-			"crafts",
+	crafted = sum(
+			bool(
+					crafts_on(
+							item
+							)
+					)
+			for item in candidates
+			if item is not None
 			)
+	budget = char.level // 5 - crafted
 	forged: list[Item] = []
 
 	for item in candidates:
 		if budget <= 0:
 			break
-		if item is None:
+		if item is None or crafts_on(
+				item
+				):
 			continue
-		eligible = [
-				craft
-				for craft in crafts_for(
-						char,
-						item,
-						)
-				if item not in craft
-				]
+		eligible = crafts_for(
+				char,
+				item,
+				)
 		if not eligible:
 			continue
-		forge(
-				item,
-				stream.choice(
-						eligible
-						),
-				hero=char,
-				)
-		# The craft named it mechanically ("Splint of Defense"); now let the
-		# item and its hero name it together ("Panoply of Scales"). The Craft
-		# Tag stays queryable and the bonus stays in the blurb, so nothing
-		# mechanical is lost to the prose.
-		earned = gear_title(
-				item,
+		_craft(
 				char,
+				item,
 				gear_stream(
 						char,
-						f"title:{item.name}",
+						f"crafts:{item.name}",
+						).choice(
+						eligible
 						),
 				)
-		if earned:
-			item.title = earned
 		forged.append(
 				item
 				)
 		budget -= 1
 
 	return forged
+
+
+def _go_shopping(
+		char,
+		kit: dict,
+		) -> None:
+	"""One level's worth of shopping, added to what ``kit`` already holds."""
+	# Drills first: decide what this hero trained with, then go buy exactly
+	# those weapons. A Fighter with six masteries should be carrying six
+	# weapons — otherwise the training is a line of text about nothing.
+	kit["mastered"] += _fit_mastered_weapons(
+			char
+			)
+
+	# Arm first (a Character must be able to fight), then armour what is left
+	# after holding back the survival kit, then the shield, then the pack.
+	kit["melee"], kit["ranged"] = _fit_weapons(
+			char,
+			kit["melee"],
+			kit["ranged"],
+			)
+	kit["armour"] = _fit_armour(
+			char,
+			reserve=0 if kit["pack"] else _essentials_reserve(
+					char
+					),
+			)
+	kit["shield"] = kit["shield"] or _fit_shield(
+			char
+			)
+	kit["pack"] = kit["pack"] or _fit_pack(
+			char
+			)
+	kit["tools"] += _fit_tools(
+			char
+			)
+	kit["wonders"] += _fit_wonders(
+			char
+			)
+	kit["forged"] += _apply_crafts(
+			char,
+			[
+					kit["armour"],
+					kit["melee"],
+					kit["ranged"],
+					kit["shield"],
+					],
+			)
+	kit["implement"] = kit["implement"] or _fit_implement(
+			char
+			)
+
+	# Whatever is still in the purse after the kit is bought becomes jewellery
+	# — worn wealth rather than a pile of coin. Last, so it can never outbid
+	# armour, a weapon or the pack.
+	kit["valuables"] += _fit_valuables(
+			char
+			)
 
 
 def Outfit_Player(
@@ -1231,57 +1456,43 @@ def Outfit_Player(
 	``armour_class(char, unarmoured=unarmoured_formula(char))``) whenever it
 	is needed, so armour, shields and artifacts can come and go freely.
 	"""
-	char.purse = starting_budget(
-			char
-			)
+	kit = {
+			"armour": None,
+			"shield": None,
+			"melee": None,
+			"ranged": None,
+			"mastered": [],
+			"pack": [],
+			"tools": [],
+			"wonders": [],
+			"implement": None,
+			"valuables": [],
+			"forged": [],
+			}
 
-	# Drills first: decide what this hero trained with, then go buy exactly
-	# those weapons. A Fighter with six masteries should be carrying six
-	# weapons — otherwise the training is a line of text about nothing.
-	mastered = _fit_mastered_weapons(
-			char
-			)
-
-	# Arm first (a Character must be able to fight), then armour what is left
-	# after holding back the survival kit, then the shield, then the pack.
-	melee, ranged = _fit_weapons(
-			char
-			)
-	armour = _fit_armour(
-			char,
-			reserve=_essentials_reserve(
+	# Walk the career one level at a time: what was bought at level N is
+	# decided by what the Hero was at level N, so every later sheet of the
+	# same Hero still carries it.  `char.level` is the loop variable on
+	# purpose: everything the shop asks reads it, and `finally` restores it.
+	reached = char.level
+	char.purse = 0
+	paid = 0
+	try:
+		for char.level in range(
+				1,
+				reached + 1,
+				):
+			budget = starting_budget(
 					char
-					),
-			)
-	shield = _fit_shield(
-			char
-			)
-	pack = _fit_pack(
-			char
-			)
-	wonders = _fit_wonders(
-			char
-			)
-	forged = _apply_crafts(
-			char,
-			[
-					armour,
-					melee,
-					ranged,
-					shield,
-					],
-			)
-
-	implement = _fit_implement(
-			char
-			)
-
-	# Whatever is still in the purse after the kit is bought becomes jewellery
-	# — worn wealth rather than a pile of coin. Last, so it can never outbid
-	# armour, a weapon or the pack.
-	valuables = _fit_valuables(
-			char
-			)
+					)
+			char.purse += budget - paid
+			paid = budget
+			_go_shopping(
+					char,
+					kit,
+					)
+	finally:
+		char.level = reached
 
 	# An impossible loadout is repaired, not asserted away.
 	sold = reconcile(
@@ -1293,16 +1504,7 @@ def Outfit_Player(
 			)
 
 	return {
-			"armour": armour,
-			"shield": shield,
-			"melee": melee,
-			"ranged": ranged,
-			"mastered": mastered,
-			"pack": pack,
-			"wonders": wonders,
-			"implement": implement,
-			"valuables": valuables,
-			"forged": forged,
+			**kit,
 			"sold": sold,
 			"purse": char.purse,
 			"armour_class": current_armour_class(

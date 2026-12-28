@@ -30,17 +30,144 @@ def _pick_distinct(
 	return selected
 
 
-def _shuffled_by_character(
-		character,
-		ledger,
+def _learn_by_level(
+		caster,
+		pool,
+		key,
+		*,
+		granted=(),
+		first=(),
+		secrets=(),
 		):
-	return _pick_distinct(
-		character,
-		ledger,
-		len(
-			ledger
-			),
-		)
+	"""
+	Learn spells one Guild level at a time, so none is lost by growing.
+
+	Row N of the caster's own table says how many spells (``key``) a caster of
+	level N holds and how high its slots reach.  Each level only fills the room
+	it opens, from what it could cast.  ``first`` names spells taken before any
+	draw; ``secrets`` are the spells of other Guilds that a Bard may learn from
+	level 10.
+
+	``granted`` spells, like the Character's ``known_spells``, are held from
+	elsewhere.  They take no room and are not returned, so a grant that arrives
+	later frees the place its spell was using.
+	"""
+	character = caster.character
+	reserved = {
+			spell.name
+			for spell in (
+				*granted,
+				*character.known_spells,
+				)
+			}
+	pool = {
+			spell.name: spell
+			for spell in pool
+			}
+	learned = {}
+
+	for level in range(
+			1,
+			caster.level + 1,
+			):
+		if level >= 10:
+			pool = {
+					**{
+						spell.name: spell
+						for spell in secrets
+						},
+					**pool,
+					}
+		ceiling = max(
+				(
+					rank
+					for rank, count in caster.get_stats(
+							"slots",
+							level,
+							).items()
+					if count
+					),
+				default=0,
+				)
+		castable = [
+				spell
+				for name, spell in pool.items()
+				if int(
+						spell.level
+						) <= ceiling
+				and name not in learned
+				]
+		quota = caster.get_stats(
+				key,
+				level,
+				)
+		if level == 1:
+			learned = {
+					spell.name: spell
+					for spell in _pick_distinct(
+							character,
+							castable,
+							quota,
+							)
+					}
+		room = quota - len(
+				learned.keys() - reserved
+				)
+		if room <= 0:
+			continue
+		# Ranked by a die of its own, a spell keeps its place in line whatever
+		# else joins or leaves the pool.
+		in_line = sorted(
+				(
+					spell
+					for spell in castable
+					if spell.name not in reserved
+					and spell.name not in learned
+					),
+				key=lambda spell: (
+						spell.name not in first,
+						character.Dice_Bag(
+								f"spell.{key}.{spell.name}",
+								version="2024",
+								namespace="GenLegendMagic",
+								).random(),
+						),
+				)
+		learned.update(
+				(
+					spell.name,
+					spell,
+					)
+				for spell in in_line[ :room ]
+				)
+
+	return [
+			spell
+			for name, spell in learned.items()
+			if name not in reserved
+			]
+
+
+def _split_cantrips(
+		spells,
+		):
+	"""The cantrips, then the spells that need a slot."""
+	return (
+			[
+				spell
+				for spell in spells
+				if int(
+						spell.level
+						) == 0
+				],
+			[
+				spell
+				for spell in spells
+				if int(
+						spell.level
+						) > 0
+				],
+			)
 
 
 def title_font(class_name: str) -> str:
@@ -956,7 +1083,7 @@ class Wizard(Spellcaster):
 	def get_casting_stat(caster):
 		return "INT"
 
-	def get_stats(caster, key):
+	def get_stats(caster, key, level=None):
 		table = {
 			1:  {"cantrips": 3, "spells": 4,     "slots": (2,0,0,0,0,0,0,0,0)},
 			2:  {"cantrips": 3, "spells": 5,      "slots": (3,0,0,0,0,0,0,0,0)},
@@ -979,8 +1106,7 @@ class Wizard(Spellcaster):
 			19: {"cantrips": 5, "spells": 24,      "slots": (4,3,3,3,3,2,1,1,1)},
 			20: {"cantrips": 5, "spells": 25,      "slots": (4,3,3,3,3,2,2,1,1)},
 			}
-		lvl = caster.level
-		if lvl > 20: lvl = 20
+		lvl = level or caster.level
 		value = table.get(lvl, {"cantrips": 0, "spells": 0, "slots": (0,0,0,0)})
 		if key == "cantrips":
 			return value["cantrips"]
@@ -1004,26 +1130,18 @@ class Wizard(Spellcaster):
 		``other_spells[:n]``, so the page looked right while the data under
 		it was wrong.
 		"""
-		available = caster.available_spells()
-		cantrips = [
-			spell
-			for spell in available
-			if spell.level == 0
-			]
-		higher = [
-			spell
-			for spell in available
-			if spell.level > 0
-			]
-		caster.spells_known = _pick_distinct(
-			caster.character,
-			cantrips,
-			min(len(cantrips), caster.get_stats("cantrips")),
-			) + _pick_distinct(
-			caster.character,
-			higher,
-			min(len(higher), caster.get_stats("spells")),
-			)
+		cantrips, leveled = _split_cantrips(
+				caster.spells_available
+				)
+		caster.spells_known = _learn_by_level(
+				caster,
+				cantrips,
+				"cantrips",
+				) + _learn_by_level(
+				caster,
+				leveled,
+				"spells",
+				)
 
 	def modifier(caster):
 		return (getattr(caster.character.AS, caster.casting_stat) - 10) // 2
@@ -1105,7 +1223,7 @@ class Druid(Spellcaster):
 	def get_casting_stat(caster):
 		return "WIS"
 
-	def get_stats(caster, key):
+	def get_stats(caster, key, level=None):
 		table = {
 			1:  {"cantrips": 2, "spells": 4,	"slots": (2,0,0,0,0,0,0,0,0)},
 			2:  {"cantrips": 2, "spells": 5, 	"slots": (3,0,0,0,0,0,0,0,0)},
@@ -1128,14 +1246,17 @@ class Druid(Spellcaster):
 			19: {"cantrips": 4, "spells": 21, 	"slots": (4,3,3,3,3,2,1,1,1)},
 			20: {"cantrips": 4, "spells": 22, 	"slots": (4,3,3,3,3,2,2,1,1)},
 			}
-		lvl = caster.level
-		if lvl > 20: lvl = 20
+		lvl = level or caster.level
 		value = table.get(lvl, {"cantrips": 0, "spells": 0, "slots": (0,0,0,0)})
 		if key == "cantrips":
-			result = value["cantrips"]
-			if character.Primal_Order and character.Primal_Order == "Magician":
-				result += 1
-			return result
+			# The Magician's Primal Order grants one extra Druid cantrip.
+			return value["cantrips"] + (
+					getattr(
+							caster.character,
+							"primal_order",
+							None,
+							) == "Magician"
+					)
 		if key == "spells":
 			return value["spells"]
 		if key == "slots":
@@ -1145,36 +1266,21 @@ class Druid(Spellcaster):
 		return caster.get_stats("slots")
 
 	def prepare_spells(caster):
-		num_spells = caster.level*2 + 4
-		# Feature grants (Wild Companion, Spellfire Spark, …) reserve names
-		# so random picks never duplicate them.
-		reserved = {
-			getattr(spell, "name", None)
-			for spell in getattr(caster.character, "known_spells", None) or []
-			if getattr(spell, "name", None)
-			}
-		pool = []
-		seen = set()
-		for spell in caster.available_spells():
-			name = getattr(spell, "name", None)
-			if not name or name in reserved or name in seen:
-				continue
-			seen.add(name)
-			pool.append(spell)
-		caster.spells_known = _pick_distinct(
-			caster.character,
-			pool,
-			min(len(pool), num_spells),
-			)
-		known_names = {
-			getattr(spell, "name", None)
-			for spell in caster.spells_known
-			}
-		for spell in getattr(caster.character, "known_spells", None) or []:
-			name = getattr(spell, "name", None)
-			if name and name not in known_names:
-				caster.spells_known.append(spell)
-				known_names.add(name)
+		cantrips, leveled = _split_cantrips(
+				caster.spells_available
+				)
+		caster.spells_known = [
+				*_learn_by_level(
+						caster,
+						cantrips,
+						"cantrips",
+						),
+				*_learn_by_level(
+						caster,
+						leveled,
+						"spells",
+						),
+				]
 
 	def modifier(caster):
 		return (getattr(caster.character.AS, caster.casting_stat) - 10) // 2
@@ -1264,7 +1370,7 @@ class Cleric(Spellcaster):
 		wis_score = getattr(self.character.AS, "WIS", 10)
 		return (wis_score - 10) // 2
 
-	def get_stats(caster, key):
+	def get_stats(caster, key, level=None):
 		table = {
 			1:  {"cantrips": 3, "spells": 4,	"slots": (2,0,0,0,0,0,0,0,0)},
 			2:  {"cantrips": 3, "spells": 5, 	"slots": (3,0,0,0,0,0,0,0,0)},
@@ -1287,8 +1393,7 @@ class Cleric(Spellcaster):
 			19: {"cantrips": 5, "spells": 21, 	"slots": (4,3,3,3,3,2,1,1,1)},
 			20: {"cantrips": 5, "spells": 22, 	"slots": (4,3,3,3,3,2,2,1,1)},
 			}
-		lvl = caster.level
-		if lvl > 20: lvl = 20
+		lvl = level or caster.level
 		value = table.get(lvl, {"cantrips": 0, "spells": 0, "slots": (0,0,0,0)})
 		if key == "cantrips":
 			result = value["cantrips"]
@@ -1310,40 +1415,18 @@ class Cleric(Spellcaster):
 
 		``get_stats`` already includes the Thaumaturge extra cantrip.
 		"""
-		available = caster.available_spells()
-		cantrips = [
-			spell
-			for spell in available
-			if spell.level == 0
-			]
-		higher = [
-			spell
-			for spell in available
-			if spell.level > 0
-			]
-		caster.spells_known = _pick_distinct(
-			caster.character,
-			cantrips,
-			min(
-				len(
-					cantrips
-					),
-				caster.get_stats(
-					"cantrips"
-					),
-				),
-			) + _pick_distinct(
-			caster.character,
-			higher,
-			min(
-				len(
-					higher
-					),
-				caster.get_stats(
-					"spells"
-					),
-				),
-			)
+		cantrips, leveled = _split_cantrips(
+				caster.spells_available
+				)
+		caster.spells_known = _learn_by_level(
+				caster,
+				cantrips,
+				"cantrips",
+				) + _learn_by_level(
+				caster,
+				leveled,
+				"spells",
+				)
 
 	def modifier(caster):
 		return (getattr(caster.character.AS, caster.casting_stat) - 10) // 2
@@ -1416,7 +1499,7 @@ class Ranger(Spellcaster):
 	def modifier(self) -> int:
 		return (getattr(self.character.AS, self.get_casting_stat()) - 10) // 2
 
-	def get_stats(caster, key):
+	def get_stats(caster, key, level=None):
 		"""Spellcasting stats: spell slots and number of prepared spells."""
 		table = {
 			1:  {"prepared": 2,  "slots": (2,0,0,0,0)},
@@ -1440,7 +1523,7 @@ class Ranger(Spellcaster):
 			19: {"prepared": 15, "slots": (4,3,3,3,2)},
 			20: {"prepared": 15, "slots": (4,3,3,3,2)},
 		}
-		lvl = min(caster.level, 20)
+		lvl = level or caster.level
 		entry = table.get(lvl, {"prepared": 0, "slots": (0,0,0,0,0)})
 		if key == "prepared":
 			return entry["prepared"]
@@ -1451,13 +1534,14 @@ class Ranger(Spellcaster):
 		return caster.get_stats("slots")
 
 	def prepare_spells(caster):
-		n = caster.get_stats("prepared")
-		available = [s for s in caster.available_spells() if s.level > 0]
-		available = _shuffled_by_character(
-			caster.character,
-			available,
-			)
-		caster.spells_known = available[:n]
+		_cantrips, leveled = _split_cantrips(
+				caster.spells_available
+				)
+		caster.spells_known = _learn_by_level(
+				caster,
+				leveled,
+				"prepared",
+				)
 
 	def modifier(caster):
 		return (getattr(caster.character.AS, caster.casting_stat) - 10) // 2
@@ -1510,34 +1594,34 @@ class Sorcerer(Spellcaster):
 	Full-PHB sorcerer spellcasting:
 	  • CHA-based
 	  • Full-caster slot table (identical to Wizard)
-	  • Cantrips known progression 4→5→6→7→8
-	  • Spells-known progression 2→3→…→15
+	  • Cantrips known progression 4→5→6
+	  • Prepared-spells progression 2→4→…→22
 	  • Sorcery Points = level
 	"""
 
 	# ---------- tables ----------
 	_TABLE = {
-		# lvl : (cantrips, spells-known, slot tuple L1-9)
-		1:  (4, 2,  (2,0,0,0,0,0,0,0,0)),
-		2:  (4, 3,  (3,0,0,0,0,0,0,0,0)),
-		3:  (4, 4,  (4,2,0,0,0,0,0,0,0)),
-		4:  (5, 5,  (4,3,0,0,0,0,0,0,0)),
-		5:  (5, 6,  (4,3,2,0,0,0,0,0,0)),
-		6:  (5, 7,  (4,3,3,0,0,0,0,0,0)),
-		7:  (5, 8,  (4,3,3,1,0,0,0,0,0)),
-		8:  (5, 9,  (4,3,3,2,0,0,0,0,0)),
-		9:  (5,10, (4,3,3,3,1,0,0,0,0)),
-		10: (6,11, (4,3,3,3,2,0,0,0,0)),
-		11: (6,12, (4,3,3,3,2,1,0,0,0)),
-		12: (6,12, (4,3,3,3,2,1,0,0,0)),
-		13: (6,13, (4,3,3,3,2,1,1,0,0)),
-		14: (7,13, (4,3,3,3,2,1,1,0,0)),
-		15: (7,14, (4,3,3,3,2,1,1,1,0)),
-		16: (7,14, (4,3,3,3,2,1,1,1,0)),
-		17: (7,15, (4,3,3,3,2,1,1,1,1)),
-		18: (8,15, (4,3,3,3,3,1,1,1,1)),
-		19: (8,15, (4,3,3,3,3,2,1,1,1)),
-		20: (8,15, (4,3,3,3,3,2,2,1,1)),
+		# lvl : (cantrips, prepared spells, slot tuple L1-9)
+		1:  (4, 2, (2,0,0,0,0,0,0,0,0)),
+		2:  (4, 4, (3,0,0,0,0,0,0,0,0)),
+		3:  (4, 6, (4,2,0,0,0,0,0,0,0)),
+		4:  (5, 7, (4,3,0,0,0,0,0,0,0)),
+		5:  (5, 9, (4,3,2,0,0,0,0,0,0)),
+		6:  (5,10, (4,3,3,0,0,0,0,0,0)),
+		7:  (5,11, (4,3,3,1,0,0,0,0,0)),
+		8:  (5,12, (4,3,3,2,0,0,0,0,0)),
+		9:  (5,14, (4,3,3,3,1,0,0,0,0)),
+		10: (6,15, (4,3,3,3,2,0,0,0,0)),
+		11: (6,16, (4,3,3,3,2,1,0,0,0)),
+		12: (6,16, (4,3,3,3,2,1,0,0,0)),
+		13: (6,17, (4,3,3,3,2,1,1,0,0)),
+		14: (6,17, (4,3,3,3,2,1,1,0,0)),
+		15: (6,18, (4,3,3,3,2,1,1,1,0)),
+		16: (6,18, (4,3,3,3,2,1,1,1,0)),
+		17: (6,19, (4,3,3,3,2,1,1,1,1)),
+		18: (6,20, (4,3,3,3,3,1,1,1,1)),
+		19: (6,21, (4,3,3,3,3,2,1,1,1)),
+		20: (6,22, (4,3,3,3,3,2,2,1,1)),
 	}
 
 	# ---------- constructor ----------
@@ -1552,8 +1636,8 @@ class Sorcerer(Spellcaster):
 	def get_casting_stat(self):
 		return "CHA"
 
-	def get_stats(self, key):
-		lvl = min(self.level, 20)
+	def get_stats(self, key, level=None):
+		lvl = level or self.level
 		can, spells, slots = Sorcerer._TABLE[lvl]
 		match key:
 			case "cantrips": return can
@@ -1569,35 +1653,18 @@ class Sorcerer(Spellcaster):
 		Sorcerers *know* a fixed list that expands at each level.
 		We roll them randomly here (can easily swap for user-choice UI).
 		"""
-		cantrips_needed = self.get_stats("cantrips")
-		spells_needed   = self.get_stats("spells")
-
-		pool = self.available_spells()
-		cantrip_pool   = [s for s in pool if s.level == 0]
-		leveled_pool   = [s for s in pool if s.level > 0]
-
-		self.spells_known = (
-			_pick_distinct(
-				self.character,
-				cantrip_pool,
-				min(
-					cantrips_needed,
-					len(
-						cantrip_pool
-						),
-					),
+		cantrips, leveled = _split_cantrips(
+				self.spells_available
 				)
-			+ _pick_distinct(
-				self.character,
-				leveled_pool,
-				min(
-					spells_needed,
-					len(
-						leveled_pool
-						),
-					),
+		self.spells_known = _learn_by_level(
+				self,
+				cantrips,
+				"cantrips",
+				) + _learn_by_level(
+				self,
+				leveled,
+				"spells",
 				)
-			)
 
 	# ---------- modifiers ----------
 	def modifier(self):
@@ -1782,11 +1849,11 @@ class EldritchKnight(Spellcaster):
 
 		return EldritchKnight.MAGIC.ability
 
-	def get_stats(caster, key):
+	def get_stats(caster, key, level=None):
 		from AtlasLusoris.AtlasOfGuilds.FighterKit import EldritchKnight
 
 		rank = EldritchKnight.MAGIC.at(
-			caster.level
+			level or caster.level
 			)
 		if key == "cantrips":
 			return rank.cantrips
@@ -1837,87 +1904,21 @@ class EldritchKnight(Spellcaster):
 			]
 
 	def prepare_spells(caster):
-		def Unique(
-				spells,
-				):
-			return list(
-				{
-					spell.name: spell
-					for spell in spells
-					}.values()
+		cantrips, leveled = _split_cantrips(
+				caster.spells_available
 				)
-
-		cantrip_pool = Unique(
-			spell
-			for spell in caster.spells_available
-			if int(
-					spell.level
-					) == 0
-			)
-		leveled_pool = Unique(
-			spell
-			for spell in caster.spells_available
-			if int(
-					spell.level
-					) > 0
-			)
-		cantrip_pool.sort(
-			key=lambda spell: spell.name
-			)
-		leveled_pool.sort(
-			key=lambda spell: (
-					int(
-							spell.level
-							),
-					spell.name,
-					)
-			)
-		caster.character.Dice_Bag(
-			"magic.eldritch_knight.cantrips",
-			version="2024",
-			namespace="GenLegendMagic",
-			).shuffle(
-				cantrip_pool
-				)
-		caster.character.Dice_Bag(
-			"magic.eldritch_knight.prepared",
-			version="2024",
-			namespace="GenLegendMagic",
-			).shuffle(
-				leveled_pool
-				)
-
-		selected = [
-			*cantrip_pool[
-				:caster.get_stats(
-						"cantrips"
-						)
-				],
-			*leveled_pool[
-				:caster.get_stats(
-						"spells"
-						)
-				],
-			]
-		known_names = {
-			spell.name
-			for spell in selected
-			}
-		for spell in getattr(
-				caster.character,
-				"known_spells",
-				(),
-				):
-			if spell.name in known_names:
-				continue
-			selected.append(
-				spell
-				)
-			known_names.add(
-				spell.name
-				)
-		caster.spells_known = selected
-
+		caster.spells_known = [
+				*_learn_by_level(
+						caster,
+						cantrips,
+						"cantrips",
+						),
+				*_learn_by_level(
+						caster,
+						leveled,
+						"spells",
+						),
+				]
 
 	def modifier(caster):
 		return (getattr(caster.character.AS, caster.casting_stat) - 10) // 2
@@ -1977,10 +1978,9 @@ class ArcaneTrickster(Spellcaster):
 	def get_casting_stat(trickster):
 		return "INT"
 
-	def get_stats(trickster, key):
-		lvl = getattr(trickster.character, "level", getattr(trickster.character, "Level", 1))
+	def get_stats(trickster, key, level=None):
+		lvl = level or trickster.level
 		table = ArcaneTrickster.ARCANE_TRICKSTER_TABLE
-		if lvl > 20: lvl = 20
 		data = table.get(lvl, {"cantrips": 0, "prepared": 0, "slots": (0,0,0,0)})
 		if key == "cantrips":
 			return data["cantrips"]
@@ -2023,49 +2023,26 @@ class ArcaneTrickster(Spellcaster):
 		Select cantrips and prepared spells for Arcane Trickster.
 		Mage Hand is always known and cannot be replaced.
 		"""
-		# Cantrips - always include Mage Hand if present
-		available_cantrips = [s for s in trickster.spells_available if int(s.level) == 0]
-		mage_hand = next((c for c in available_cantrips if c.name == "Mage Hand"), None)
-		other_cantrips = [c for c in available_cantrips if c.name != "Mage Hand"]
-
-		n_cantrips = trickster.get_stats("cantrips")
-		trickster.spells_known = [mage_hand] if mage_hand else []
-		needed = n_cantrips - len(trickster.spells_known)
-
-		if needed > 0:
-			suggested = [MindSliver, MinorIllusion]
-			chosen = []
-			for rec in suggested:
-				found = next((c for c in other_cantrips if c.name == rec), None)
-				if found and found not in chosen:
-					chosen.append(found)
-			remaining = [c for c in other_cantrips if c not in chosen]
-			remaining = _shuffled_by_character(
-				trickster.character,
-				remaining,
+		cantrips, leveled = _split_cantrips(
+				trickster.spells_available
 				)
-			chosen += remaining
-			trickster.spells_known += chosen[:needed]
-		# Now select leveled spells (prepared)
-		n_prepared = trickster.get_stats("prepared")
-		leveled_pool = [s for s in trickster.spells_available if int(s.level) > 0]
-
-		# Optionally: Recommended spells for level 3
-		recommended = ["Charm Person", "Disguise Self", "Fog Cloud"]
-		chosen_prepared = []
-		for rec in recommended:
-			found = next((s for s in leveled_pool if s.name == rec), None)
-			if found and found not in chosen_prepared:
-				chosen_prepared.append(found)
-		# Fill remaining randomly
-		remaining = [s for s in leveled_pool if s not in chosen_prepared]
-		remaining = _shuffled_by_character(
-			trickster.character,
-			remaining,
-			)
-		chosen_prepared += remaining[:max(0, n_prepared - len(chosen_prepared))]
-		trickster.spells_known += chosen_prepared[:n_prepared]
-
+		trickster.spells_known = _learn_by_level(
+				trickster,
+				cantrips,
+				"cantrips",
+				first=(
+						"Mage Hand",
+						),
+				) + _learn_by_level(
+				trickster,
+				leveled,
+				"prepared",
+				first=(
+						"Charm Person",
+						"Disguise Self",
+						"Fog Cloud",
+						),
+				)
 
 	def modifier(trickster):
 		int_val = getattr(trickster.character.AS, "INT", 10)
@@ -2183,8 +2160,8 @@ class Warlock(Spellcaster):
 	def get_casting_stat(caster):
 		return warlock_casting_ability( caster.character )
 
-	def get_stats(caster, key):
-		lvl = min(caster.level, 20)
+	def get_stats(caster, key, level=None):
+		lvl = level or caster.level
 		value = WARLOCK_SPELLCASTING_TABLE.get(lvl, WARLOCK_SPELLCASTING_TABLE[20])
 		if key == "cantrips":
 			return value["cantrips"]
@@ -2215,61 +2192,31 @@ class Warlock(Spellcaster):
 		return spells
 
 	def prepare_spells(caster):
-		# 1) Pact‐spells
-		n = caster.get_stats("prepared")
-		# Warlocks can change prepared spells on level-up/long rest
-		available = caster.available_spells()
-		# Random for demo; in-app, let user select!
-		chosen = _pick_distinct(
-			caster.character,
-			available,
-			min(
-				n,
-				len(
-					available
-					),
-				),
-			)
-
-		# 2) Cantrips
-		cantrip_pool = [s for s in available if int(s.level) == 0]
-		cantrips = _pick_distinct(
-			caster.character,
-			cantrip_pool,
-			min(
-				len(
-					cantrip_pool
-					),
-				caster.get_stats(
-					"cantrips"
-					),
-				),
-			)
-
-		caster.spells_known = cantrips + [s for s in chosen if int(s.level) > 0]
+		# 1) What the patron always keeps prepared
+		granted = []
 		if caster.character.subclass == "Celestial":
-			if caster.level >= 3: caster.spells_known += [Aid, CureWounds,    GuidingBolt, LesserRestoration, Light, SacredFlame]
-			if caster.level >= 5: caster.spells_known += [Daylight, Revivify]
-			if caster.level >= 7: caster.spells_known += [GuardianFaith, WallofFire]
-			if caster.level >= 9: caster.spells_known += [GreaterRestoration, SummonCelestial]
+			if caster.level >= 3: granted += [Aid, CureWounds,    GuidingBolt, LesserRestoration, Light, SacredFlame]
+			if caster.level >= 5: granted += [Daylight, Revivify]
+			if caster.level >= 7: granted += [GuardianFaith, WallofFire]
+			if caster.level >= 9: granted += [GreaterRestoration, SummonCelestial]
 		if caster.character.subclass == "Fiend":
-			if caster.level >= 3: caster.spells_known += [BurningHands,    Command,    ScorchingRay,    Suggestion]
-			if caster.level >= 5: caster.spells_known += [Fireball, StinkingCloud]
-			if caster.level >= 7: caster.spells_known += [FireShield, WallofFire]
-			if caster.level >= 9: caster.spells_known += [Geas,    InsectPlague]
+			if caster.level >= 3: granted += [BurningHands,    Command,    ScorchingRay,    Suggestion]
+			if caster.level >= 5: granted += [Fireball, StinkingCloud]
+			if caster.level >= 7: granted += [FireShield, WallofFire]
+			if caster.level >= 9: granted += [Geas,    InsectPlague]
 		if caster.character.subclass == "Great Old One":
-			if caster.level >= 3: caster.spells_known += [DetectThoughts,    DissonantWhispers,    PhantasmalForce,    HideousLaughter]
-			if caster.level >= 5: caster.spells_known += [Clairvoyance, HungerHadar]
-			if caster.level >= 7: caster.spells_known += [Confusion,    SummonAberration]
-			if caster.level >= 10: caster.spells_known += [Hex]
-			if caster.level >= 9: caster.spells_known += [ModifyMemory,    Telekinesis]
+			if caster.level >= 3: granted += [DetectThoughts,    DissonantWhispers,    PhantasmalForce,    HideousLaughter]
+			if caster.level >= 5: granted += [Clairvoyance, HungerHadar]
+			if caster.level >= 7: granted += [Confusion,    SummonAberration]
+			if caster.level >= 10: granted += [Hex]
+			if caster.level >= 9: granted += [ModifyMemory,    Telekinesis]
 		if caster.character.subclass == "Genie":
-			if caster.level >= 1: caster.spells_known += [DetectEvilandGood]
-			if caster.level >= 3: caster.spells_known += [PhantasmalForce]
-			if caster.level >= 5: caster.spells_known += [CreateFoodWater]
-			if caster.level >= 7: caster.spells_known += [PhantasmalKiller]
-			if caster.level >= 9: caster.spells_known += [Creation]
-			if caster.level >= 17: caster.spells_known += [Wish]
+			if caster.level >= 1: granted += [DetectEvilandGood]
+			if caster.level >= 3: granted += [PhantasmalForce]
+			if caster.level >= 5: granted += [CreateFoodWater]
+			if caster.level >= 7: granted += [PhantasmalKiller]
+			if caster.level >= 9: granted += [Creation]
+			if caster.level >= 17: granted += [Wish]
 			dice_bag = caster.character.Dice_Bag(
 				"Warlock.Genie.Patron",
 				version="1",
@@ -2284,36 +2231,55 @@ class Warlock(Spellcaster):
 				dice=dice_bag,
 				)
 			if patron == "Dao":
-				if caster.level >= 1: caster.spells_known += [sanctuary]
-				if caster.level >= 3: caster.spells_known += [SpikeGrowth]
-				if caster.level >= 5: caster.spells_known += [MeldIntoStone]
-				if caster.level >= 7: caster.spells_known += [StoneShape]
-				if caster.level >= 9: caster.spells_known += [WallStone]
+				if caster.level >= 1: granted += [sanctuary]
+				if caster.level >= 3: granted += [SpikeGrowth]
+				if caster.level >= 5: granted += [MeldIntoStone]
+				if caster.level >= 7: granted += [StoneShape]
+				if caster.level >= 9: granted += [WallStone]
 			if patron == "Djinni":
-				if caster.level >= 1: caster.spells_known += [Thunderwave]
-				if caster.level >= 3: caster.spells_known += [GustOfWind]
-				if caster.level >= 5: caster.spells_known += [WindWall]
-				if caster.level >= 7: caster.spells_known += [GreaterInvisibility]
-				if caster.level >= 9: caster.spells_known += [Seeming]
+				if caster.level >= 1: granted += [Thunderwave]
+				if caster.level >= 3: granted += [GustOfWind]
+				if caster.level >= 5: granted += [WindWall]
+				if caster.level >= 7: granted += [GreaterInvisibility]
+				if caster.level >= 9: granted += [Seeming]
 			if patron == "Efreeti":
-				if caster.level >= 1: caster.spells_known += [BurningHands]
-				if caster.level >= 3: caster.spells_known += [ScorchingRay]
-				if caster.level >= 5: caster.spells_known += [Fireball]
-				if caster.level >= 7: caster.spells_known += [FireShield]
-				if caster.level >= 9: caster.spells_known += [FlameStrike]
+				if caster.level >= 1: granted += [BurningHands]
+				if caster.level >= 3: granted += [ScorchingRay]
+				if caster.level >= 5: granted += [Fireball]
+				if caster.level >= 7: granted += [FireShield]
+				if caster.level >= 9: granted += [FlameStrike]
 			if patron == "Marid":
-				if caster.level >= 1: caster.spells_known += [FogCloud]
-				if caster.level >= 3: caster.spells_known += [Blur]
-				if caster.level >= 5: caster.spells_known += [SleetStorm]
-				if caster.level >= 7: caster.spells_known += [ControlWater]
-				if caster.level >= 9: caster.spells_known += [ConeofCold]
+				if caster.level >= 1: granted += [FogCloud]
+				if caster.level >= 3: granted += [Blur]
+				if caster.level >= 5: granted += [SleetStorm]
+				if caster.level >= 7: granted += [ControlWater]
+				if caster.level >= 9: granted += [ConeofCold]
 		if caster.character.subclass == "Archfey":
-			if caster.level >= 3: caster.spells_known += [CalmEmotions, FaerieFire, MistyStep, PhantasmalForce, Sleep]
-			if caster.level >= 5: caster.spells_known += [Blink, PlantGrowth]
-			if caster.level >= 7: caster.spells_known += [DominateBeast, GreaterInvisibility]
-			if caster.level >= 9: caster.spells_known += [DominatePerson,    Seeming]
-		if caster.level >= 9: caster.spells_known += [ContactOtherPlane]
+			if caster.level >= 3: granted += [CalmEmotions, FaerieFire, MistyStep, PhantasmalForce, Sleep]
+			if caster.level >= 5: granted += [Blink, PlantGrowth]
+			if caster.level >= 7: granted += [DominateBeast, GreaterInvisibility]
+			if caster.level >= 9: granted += [DominatePerson,    Seeming]
+		if caster.level >= 9: granted += [ContactOtherPlane]
 
+		# 2) What the Warlock learns
+		cantrips, leveled = _split_cantrips(
+				caster.spells_available
+				)
+		caster.spells_known = [
+				*_learn_by_level(
+						caster,
+						cantrips,
+						"cantrips",
+						granted=granted,
+						),
+				*_learn_by_level(
+						caster,
+						leveled,
+						"prepared",
+						granted=granted,
+						),
+				*granted,
+				]
 
 		# 3) Mystic Arcanum — one per slot-level at these thresholds:
 		caster.mystic_arcanum = []
@@ -2414,11 +2380,11 @@ class Bard(Spellcaster):
 		16: 4, 	17: 4, 18: 4, 19: 4, 	20:4
 		}
 
-	SPELLS_KNOWN_BY_LEVEL = {
-		1:  4,  2:  5,  3:  6,  4:  7,  5:  8,
-		6:  9,  7: 10,  8: 11,  9: 12, 10: 14,
-		11:15, 12:15, 13:16, 14:18, 15:18,
-		16:19, 17:19, 18:20, 19:20, 20:22
+	PREPARED_BY_LEVEL = {
+		1:  4,  2:  5,  3:  6,  4:  7,  5:  9,
+		6: 10,  7: 11,  8: 12,  9: 14, 10: 15,
+		11:16, 12:16, 13:17, 14:17, 15:18,
+		16:18, 17:19, 18:20, 19:21, 20:22
 		}
 
 	def __init__(caster, character):
@@ -2431,7 +2397,12 @@ class Bard(Spellcaster):
 	def modifier(self):
 		return (getattr(self.character.AS, "CHA", 10) - 10) // 2
 
-	def get_spell_slots(caster):
+	def get_stats(caster, key, level=None):
+		lvl = level or caster.level
+		if key == "cantrips":
+			return Bard.CANTRIPS_KNOWN_BY_LEVEL[lvl]
+		if key == "spells":
+			return Bard.PREPARED_BY_LEVEL[lvl]
 		Bard_table = {
 			1: {1: 2},
 			2: {1: 3},
@@ -2454,93 +2425,41 @@ class Bard(Spellcaster):
 			19: {1: 4, 2: 3, 3: 3, 4: 3, 5: 3, 6: 2, 7: 1, 8: 1, 9: 1},
 			20: {1: 4, 2: 3, 3: 3, 4: 3, 5: 3, 6:2 , 7: 2, 8: 1, 9: 1},
 			}
-		return Bard_table.get(caster.level, {})
+		return Bard_table[lvl]
+
+	def get_spell_slots(caster):
+		return caster.get_stats("slots")
 
 	def get_casting_stat(caster):
 		return "CHA"
 
 	def prepare_spells(self):
-		level = self.level
-		lvl = level
-		n_cantrips  = Bard.CANTRIPS_KNOWN_BY_LEVEL[lvl]
-		n_spells   	= Bard.SPELLS_KNOWN_BY_LEVEL[lvl]
-		n_can = n_cantrips
-		n_sp = n_spells
-
-		# Magical Secrets from other classes
-		bard_pool = _expanded_spell_table(
-				self.character,
-				SPELL_LISTS.get(
-						"Bard",
-						{},
-						),
+		cantrips, leveled = _split_cantrips(
+				self.spells_available
 				)
-		wiz_pool = 		SPELL_LISTS.get("Wizard", {})
-		druid_pool = 	SPELL_LISTS.get("Druid", {})
-		cleric_pool = 	SPELL_LISTS.get("Cleric", {})
-
-		# 1. choose cantrips – always Bard list only
-		bard_cantrips = bard_pool.get(
-				0,
-				[],
+		self.cantrips_known = _learn_by_level(
+				self,
+				cantrips,
+				"cantrips",
 				)
-		self.cantrips_known = _pick_distinct(
-			self.character,
-			bard_cantrips,
-			min(
-				n_can,
-				len(
-					bard_cantrips
-					),
-				),
-			)
-
-		# 2. baseline: up to level‑10 cap (14) must be Bard spells
-		baseline_cap = Bard.SPELLS_KNOWN_BY_LEVEL[10]  # 14
-		bard_spell_pool = [
-				spell
-				for level, bank in bard_pool.items()
-				if level > 0
-				for spell in bank
-				]
-		bard_needed = min(n_sp, baseline_cap)
-		chosen_bard = _pick_distinct(
-			self.character,
-			bard_spell_pool,
-			min(
-				bard_needed,
-				len(
-					bard_spell_pool
-					),
-				),
-			)
-
-		# 3. any extra slots (lvl >10) ⇒ may draw from *any* list
-		extra_needed = n_sp - len(chosen_bard)
-		if extra_needed > 0:
-			any_pool = {
-				s.name: s for cls, tbl in SPELL_LISTS.items()  # dict → dedupe by name
-				for lv, bank in tbl.items() if lv > 0 for s in bank
-				}
-			# remove dupes already chosen
-			for s in chosen_bard:
-				any_pool.pop(s.name, None)
-			extra_choices = _pick_distinct(
-				self.character,
-				list(
-					any_pool.values()
-					),
-				min(
-					extra_needed,
-					len(
-						any_pool
-						),
-					),
+		# Magical Secrets: from level 10 a new spell may come from any of
+		# these Guilds' lists.
+		self.spells_known = _learn_by_level(
+				self,
+				leveled,
+				"spells",
+				secrets=[
+					spell
+					for guild in (
+						"Cleric",
+						"Druid",
+						"Wizard",
+						)
+					for rank, spells in SPELL_LISTS[ guild ].items()
+					if rank > 0
+					for spell in spells
+					],
 				)
-		else:
-			extra_choices = []
-
-		self.spells_known = chosen_bard + extra_choices
 
 
 	def html(self):
@@ -2795,11 +2714,9 @@ class Artificer(Spellcaster):
 	def get_stats(
 			self,
 			key,
+			level=None,
 			):
-		lvl = min(
-				self.level,
-				20,
-				)
+		lvl = level or self.level
 		cantrips, prepared, slots = Artificer._TABLE[lvl]
 		if key == "cantrips":
 			return cantrips
@@ -2873,56 +2790,25 @@ class Artificer(Spellcaster):
 	def prepare_spells(
 			self,
 			):
-		pool = self.available_spells()
-		cantrip_pool = [
-				spell
-				for spell in pool
-				if int(
-						spell.level
-						) == 0
-				]
-		leveled_pool = [
-				spell
-				for spell in pool
-				if int(
-						spell.level
-						) > 0
-				]
 		specialty = self._specialty_spells()
-		specialty_names = {
-				spell.name
-				for spell in specialty
-				}
-		leveled_pool = [
-				spell
-				for spell in leveled_pool
-				if spell.name not in specialty_names
-				]
-		n_cantrips = self.get_stats(
-				"cantrips"
+		cantrips, leveled = _split_cantrips(
+				self.spells_available
 				)
-		n_prepared = self.get_stats(
-				"prepared"
+		self.cantrips_known = _learn_by_level(
+				self,
+				cantrips,
+				"cantrips",
 				)
-		cantrips = _pick_distinct(
-				self.character,
-				cantrip_pool,
-				min(
-						n_cantrips,
-						len(
-								cantrip_pool
-								),
+		self.spells_known = [
+				*self.cantrips_known,
+				*specialty,
+				*_learn_by_level(
+						self,
+						leveled,
+						"prepared",
+						granted=specialty,
 						),
-				)
-		leveled_pool = _shuffled_by_character(
-				self.character,
-				leveled_pool,
-				)
-		prepared = leveled_pool[
-				:n_prepared
 				]
-		self.spells_known = cantrips + specialty + prepared
-		self.cantrips_known = cantrips
 
 	def modifier(
 			self,
@@ -3022,7 +2908,7 @@ class Paladin(Spellcaster):
 		1: {1: 2},
 		2: {1: 2},
 		3: {1: 3},
-		4: {1: 3, 2: 1},
+		4: {1: 3},
 		5: {1: 4, 2: 2},
 		6: {1: 4, 2: 2},
 		7: {1: 4, 2: 3},
@@ -3051,8 +2937,8 @@ class Paladin(Spellcaster):
 	def __init__(self, character, known: list[Spell] | None = None):
 		super().__init__(character, known or [])
 
-	def get_stats(self, key: str):
-		lvl = min(self.level, 20)
+	def get_stats(self, key: str, level: int | None = None):
+		lvl = level or self.level
 		entry = {
 			"prepared": Paladin.PREPARED_SPELLS[lvl],
 			"slots": Paladin.SLOT_TABLE[lvl],
@@ -3076,86 +2962,30 @@ class Paladin(Spellcaster):
 		return self.get_stats("slots")
 
 	def prepare_spells(self):
-		prepared = self.get_stats("prepared")
-		max_slot = max(
-				self.get_stats("slots"),
-				default=0,
-				)
 		always_prepared = [
 				spell
-				for spell in list(
-						getattr(
-								self,
-								"spells_known",
-								[],
-								) or []
-						)
-				if getattr(
-						spell,
-						"level",
-						0,
-						) == 0 or int(
+				for spell in self.spells_known
+				if int(
 						spell.level
-						) <= max_slot
+						) <= max(
+						self.spell_slots
+						)
 				]
-		auto_names = {
-				spell.name
-				for spell in always_prepared
-				}
-
-		pool = [
-				spell
-				for lvl, bank in _expanded_spell_table(
-						self.character,
-						SPELL_LISTS.get(
-								"Paladin",
-								{},
-								),
-						).items()
-				if 0 < lvl <= max_slot
-				for spell in bank
-				if spell.name not in auto_names
-				]
-		pool = _shuffled_by_character(
-				self.character,
-				pool,
+		_cantrips, leveled = _split_cantrips(
+				self.spells_available
+				)
+		# Handle cantrips from features (like Blessed Warrior)
+		self.cantrips_known, always_prepared = _split_cantrips(
+				always_prepared
+				)
+		self.spells_known = always_prepared + _learn_by_level(
+				self,
+				leveled,
+				"prepared",
 				)
 
-		# merge always-prepared with randomly prepared spells
-		chosen = always_prepared + pool[
-				:max(
-						0,
-						prepared - len(
-								[
-										spell
-										for spell in always_prepared
-										if int(
-												spell.level
-												) > 0
-										]
-								),
-						)
-				]
-		self.spells_known = chosen
-
-		# Handle cantrips from features (like Blessed Warrior)
-		self.cantrips_known = [
-				spell
-				for spell in self.spells_known
-				if int(
-						spell.level
-						) == 0
-				]
-		self.spells_known = [
-				spell
-				for spell in self.spells_known
-				if int(
-						spell.level
-						) > 0
-				]
-
 	def __str__(self):
-		return html(self)
+		return self.html()
 
 	def html(self):
 		prepared = self.get_stats("prepared")

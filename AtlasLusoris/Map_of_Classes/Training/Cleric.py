@@ -7,6 +7,7 @@ This module must not re-emit 2014 class feature blurbs.
 from __future__ import annotations
 
 from ..Codex_of_Progression import Progression
+from ..Grimoire_of_Health import roll_health
 from AtlasLusoris.Grimoire_of_Features import (
 	ApplyEpicBoon,
 	ApplyRandomFeats,
@@ -23,6 +24,7 @@ class Cleric(Progression):
 			):
 		feats = []
 		level = character.level
+		roll_health(character)
 
 		# 2024: Ability Score Improvement (feat) at 4 / 8 / 12 / 16.
 		for threshold in (
@@ -36,7 +38,7 @@ class Cleric(Progression):
 					feats.extend(
 						ApplyRandomFeats(
 							character,
-							n=1,
+							level=threshold,
 							) or ()
 						)
 				except Exception:
@@ -55,7 +57,6 @@ class Cleric(Progression):
 				feats.extend(
 					ApplyEpicBoon(
 						character,
-						n=1,
 						) or ()
 					)
 			except Exception:

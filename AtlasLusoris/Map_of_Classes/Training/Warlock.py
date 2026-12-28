@@ -1,13 +1,11 @@
-from ..Grimoire_of_Health  import roll_health, HIT_DIE_TABLE
+from ..Grimoire_of_Health import roll_health
 from ..Codex_of_Progression import Progression
 
 from AtlasLusoris.Grimoire_of_Features import (
 	Feature,
-	BuildAvailableInvocations,
 	ApplyRandomFeats,
 	ApplyEpicBoon
 	)
-import random
 
 
 class Warlock(Progression):
@@ -18,41 +16,12 @@ class Warlock(Progression):
 
 	HIT_DIE = 8
 
-	@staticmethod
-	def warlock_invocations_known(level):
-		# These tables match 2024 PHB progression
-		if level <= 1: return 1
-		if level < 5: return 3
-		if level < 7: return 5
-		if level < 9: return 6
-		if level <= 11: return 7
-		if level <= 14: return 8
-		if level < 17: return 9
-		return 10
-
-	def prepare_invocations(self):
-		n = Warlock.warlock_invocations_known(self.character.level)
-		available = list(BuildAvailableInvocations(self.character))
-		chosen = random.sample(available, min(n, len(available)))
-
-		self.character.invocations = []
-
-		# Here is the magic:
-		for inv in chosen:
-			inv(self.character)  # applies effect if needed
-			self.character.invocations.append(inv)
-
 	def features(self, character):
 		features = []
 		# Assign subclass if not already set
-		if not character.Subclass:
-			subclass = choice(subclasses["Warlock"])
-			character.Subclass = subclass
-		else:
-			subclass = character.Subclass
+		subclass = character.Subclass
 
 		level = character.level
-		n_inv = Warlock.warlock_invocations_known(level)
 
 
 		# Level 1:
@@ -76,7 +45,7 @@ class Warlock(Progression):
 		if level >= 3:
 
 			if subclass == "Celestial":
-				patron = random.choice([
+				patron = character.Dice_Bag("training.warlock.patron", namespace="GenLegendLusoris").choice([
 					"Solinar, the Sunforged Champion",         # an Empyrean who led the Bright Legion
 					"Seraphiel, the Radiant Guard",            # a six-winged seraph of Mount Celestia
 					"Mariel, the Trumpet Voice",               # trumpet-bearing Archon of the Fourth Spire
@@ -151,7 +120,7 @@ class Warlock(Progression):
 					""",
 					"Class: Warlock"))
 			if subclass == "Fiend":
-				patron = random.choice([
+				patron = character.Dice_Bag("training.warlock.patron", namespace="GenLegendLusoris").choice([
 					"The Infernal Librarian",	"The Hell Duke",	"The Throne of Chains",
 					"The Whisperer Beneath the Ashes", "The Lord of Flies", "The Soul Collector",
 					"The King of Rot",	"The Vermilion Herald", "The Sovereign",
@@ -179,7 +148,7 @@ class Warlock(Progression):
 					""",
 					"Class: Warlock"))
 			if subclass == "Great Old One":
-				patron = random.choice([
+				patron = character.Dice_Bag("training.warlock.patron", namespace="GenLegendLusoris").choice([
 					"Tharizdun, the Chained God", "Zargon, the Returner",
 					"Hadar, the Dark Hunger", 'Cthulhu, The Great One',
 					"Yugiax, the Sleeper", "Karunash, The Fractured One",
@@ -217,8 +186,8 @@ class Warlock(Progression):
 					""",
 					"Class: Warlock"))
 			if subclass == "Genie":
-				random.seed(character.seed)
-				patron = random.choice([
+				# The same bag the Pact spells are read from in Grimoire_of_Spellcasters.
+				patron = character.Dice_Bag("Warlock.Genie.Patron").choice([
 					"Dao", "Djinni", "Efreeti", "Marid"
 					])
 
@@ -228,7 +197,7 @@ class Warlock(Progression):
 					"Class: Warlock"))
 				if patron == "Djinni":
 					extra_damage = "thunder"
-					vessel = random.choice([
+					vessel = character.Dice_Bag("training.warlock.vessel", namespace="GenLegendLusoris").choice([
 						"ring", "necklace", "lamp", "bottle", "horn",
 						'bone flute', 'pan flute', 'astrolabe',
 						'mirror', 'vial of sand', 'perfume bottle',
@@ -239,7 +208,7 @@ class Warlock(Progression):
 						])
 				if patron == "Efreeti":
 					extra_damage = "fire"
-					vessel = random.choice([
+					vessel = character.Dice_Bag("training.warlock.vessel", namespace="GenLegendLusoris").choice([
 						"ring", "necklace", "lamp", "bottle", 'incense censer',
 						'lantern', 'lighter', 'spice censer', 'snuffbox',
 						'spice jar', 'teapot', 'spice grinder', 'grinder',
@@ -249,7 +218,7 @@ class Warlock(Progression):
 						])
 				if patron == "Marid":
 					extra_damage = "cold"
-					vessel = random.choice([
+					vessel = character.Dice_Bag("training.warlock.vessel", namespace="GenLegendLusoris").choice([
 						"ring", "necklace", "lamp", "bottle", 'conch shell',
 						'chalice', 'calligraphy pen', 'goblet', 'coral',
 						'teapot', 'flask', 'shell horn', 'mirror',
@@ -257,7 +226,7 @@ class Warlock(Progression):
 						])
 				if patron == "Dao":
 					extra_damage = "bludgeoning"
-					vessel = random.choice([
+					vessel = character.Dice_Bag("training.warlock.vessel", namespace="GenLegendLusoris").choice([
 						"ring", "necklace", "lamp", "bottle", "diamond",
 						'hourglass', 'game piece', 'vial of sand', 'diadem',
 						'tiara', 'crown', 'book',  'amulet', 'coin', 'salt shaker',
@@ -305,7 +274,7 @@ class Warlock(Progression):
 					""",
 					"Class: Warlock"))
 			if subclass == "Archfey":
-				patron = random.choice([
+				patron = character.Dice_Bag("training.warlock.patron", namespace="GenLegendLusoris").choice([
 	"Aranella, the Spring Warden",
 	"Sylvenor, the Summer Flame",
 	"Cormora, the Autumn Harbinger",
@@ -658,6 +627,15 @@ finish 1d4 long rests.
 """,
 					"Class: Warlock"))
 
+		# Before the increases and the Boon, so nothing learned at level 19 can
+		# change what an Invocation of level 2 taught.
+		from AtlasLusoris.InvocationKit import Apply_Warlock_Invocations
+		Apply_Warlock_Invocations(character)
+
+		for asi_level in (4, 8, 12, 16):
+			if level >= asi_level:
+				features.extend(ApplyRandomFeats(character, level=asi_level))
+
 		if level >= 19:
 			feats = ApplyEpicBoon(character)
 			features.extend(feats)
@@ -666,12 +644,5 @@ finish 1d4 long rests.
 			features.append(Feature("Eldritch Master", 
 				"""When you use your Magical Cunning feature, you regain all your expended Pact Magic spell slots.""",
 				"Class: Warlock"))
-
-		self.prepare_invocations()
-		features.extend(getattr(character, "invocations", []))
-
-		for asi_level in [4,8,12,16,19]:
-			if level >= asi_level:
-				features.extend(ApplyRandomFeats(character, n=1))
 
 		return features

@@ -43,6 +43,13 @@ smoke-player: setup
 replay-player: setup
 	$(VENV_PYTHON) scripts/verify_player_replay.py
 
+# Every Guild from level 1 to 20: no level may lose or re-roll a choice.
+# SEEDS is how many Characters per Guild; CI runs the default.
+SEEDS ?= 2
+.PHONY: verify-leveling
+verify-leveling: setup
+	$(VENV_PYTHON) scripts/verify_leveling.py $(SEEDS)
+
 # The Aasimar page is locked and owns its code.  This proves the code still
 # agrees with it; if it fails, the page is right.
 verify-aasimar: setup

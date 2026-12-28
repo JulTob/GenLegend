@@ -1,40 +1,17 @@
-from ..Grimoire_of_Health  import roll_health, HIT_DIE_TABLE
+from ..Grimoire_of_Health import roll_health
 from ..Codex_of_Progression import Progression
 
 from AtlasLusoris.Grimoire_of_Features import *
-from random import choice, sample
-import random
 from typing import List
-from AtlasLusoris.Map_of_Classes.Scroll_of_Constants import SUBCLASSES
-from AtlasActorLudi.Grimoire_of_Skills import Skill
 class Druid(Progression):
 	HIT_DIE = 8
 
 	def features(self, character):
 		feats: List[Feature] = []
 		level = character.Level
-		subclass = character.Subclass or choice(SUBCLASSES["Druid"])
+		subclass = character.Subclass
 		if level >= 2:
 			roll_health(character)
-
-		if level >= 1:
-
-			if random.choice([True,False]):
-				feats.append(Feature("Primal Order: Magician",
-					"""You learnt one extra cantrip.
-					Your Wisdom modifier (min +1) is added to Arcana or Nature checks.""",
-					"Class: Druid"))
-				character.Primal_Order = "Magician"
-				character.skills.Nature.bonus = Skill('Nature', character.AS.INT , character.proficiency_bonus + character.AS.WIS)
-				character.skills.Arcana.bonus = Skill('Arcana', character.AS.INT , character.proficiency_bonus + character.AS.WIS)
-
-			else:
-				feats.append(Feature("Primal Order: Warden",
-					"Trained for battle, you gain proficiency with Martial weapons and training with Medium armor.",
-					"Class: Druid"))
-				character.skills.Martial_Weapons.set_proficiency()
-				character.skills.Medium.set_proficiency()
-				character.Primal_Order = "Warden"
 
 		if level >= 2:
 			feats.append(Feature("Wild Companion",
@@ -48,13 +25,14 @@ class Druid(Progression):
 
 			uses = 2 + (1 if level >= 6 else 0) + (1 if level >= 17 else 0)
 
-			cr = "1:4"
+			cr = "1/4"
+			known_forms = "four"
 			fly = False
 			if level >= 4:
-				known_forms = 6
+				known_forms = "six"
 				cr = "1/2"
 			if level >= 8:
-				known_forms = 8
+				known_forms = "eight"
 				cr = "1"
 				fly = True
 			canSpells = "can't"
@@ -76,7 +54,7 @@ class Druid(Progression):
 				"""))
 			feats.append(Feature("Known Forms of Wild Shape",
 				f"""
-				You know four Beast forms for Wild Shapes
+				You know {known_forms} Beast forms for Wild Shapes
 				chosen from among Beast stat blocks that have a
 				maximum Challenge Rating of {cr}.
 				{'You can adopt a form that has a Fly Speed.' if fly else ''}
@@ -160,7 +138,7 @@ class Druid(Progression):
 					powers of the cosmos.
 					""",
 					"Class: Druid"))
-				MapForm = random.choice([
+				MapForm = character.Dice_Bag("training.druid.star_map", namespace="GenLegendLusoris").choice([
 					"A scroll bearing depictions of constellations.",
 					"A stone tablet with fine holes drilled through it.",
 					"An owlbear hide tooled with stellar symbols.",
@@ -244,7 +222,7 @@ class Druid(Progression):
 						You can use this Reaction a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.
 						""",
 						"Class: Druid"))
-					if random.choice([True, False]):
+					if character.Dice_Bag("training.druid.cosmic_omen", namespace="GenLegendLusoris").choice([True, False]):
 						feats.append(Feature(f"Cosmic Omen: Weal (even).",
 							f"""
 							Whenever a creature you can see within 30 feet of you is about to make a D20 Test, you can take a Reaction to roll 1d6 and add the number rolled to the total.
@@ -268,7 +246,7 @@ class Druid(Progression):
 					f"You gain the subclass features of the Circle of the {subclass}.",
 					"Class: Druid"))
 		if level >= 4:
-			feats += ApplyRandomFeats(character, n=1)
+			feats += ApplyRandomFeats(character, level=4)
 		if level >= 5:
 			feats.append(Feature(f"Wild Resurgence",
 				f"""
@@ -282,20 +260,13 @@ class Druid(Progression):
 				""",
 				"Class: Druid"))
 		if level >= 7:
-			if random.choice([True, False]):
+			if character.Dice_Bag("training.druid.elemental_fury", namespace="GenLegendLusoris").choice([True, False]):
 				feats.append(Feature(f"Elemental Fury: Potent Spellcasting.",
 				f"""
 				The might of the elements flows through you.
 				Add your Wisdom modifier to the damage you deal with any Druid cantrip.
 				""",
 				"Class: Druid"))
-				if level >= 15:
-					feats.append(Feature(f"Elemental Fury: Potent Spellcasting.",
-						f"""
-						The might of the elements flows through you.
-						Add your Wisdom modifier to the damage you deal with any Druid cantrip.
-						""",
-						"Class: Druid"))
 			else:
 				nd = 1
 				if level >= 15: nd = 2
@@ -306,11 +277,11 @@ class Druid(Progression):
 					"Class: Druid"))
 
 		if level >= 8:
-			feats += ApplyRandomFeats(character, n=1)
+			feats += ApplyRandomFeats(character, level=8)
 		if level >= 12:
-			feats += ApplyRandomFeats(character, n=1)
+			feats += ApplyRandomFeats(character, level=12)
 		if level >= 16:
-			feats += ApplyRandomFeats(character, n=1)
+			feats += ApplyRandomFeats(character, level=16)
 		if level >= 19:
 			feats += ApplyEpicBoon(character)
 		if level >= 20:

@@ -1,4 +1,4 @@
-from ..Grimoire_of_Health  import roll_health, HIT_DIE_TABLE
+from ..Grimoire_of_Health import roll_health
 from ..Codex_of_Progression import Progression
 
 class Multiclass(Progression):

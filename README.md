@@ -20,7 +20,7 @@ make run
 make smoke-player
 ```
 
-Boot and generate seed 42. `make replay-player` proves a seeded request replays exactly; `make sweep-player` builds every Guild at levels 1 and 5 (`WIDE=1` builds every level, Species, Background and Specialization and renders every sheet, about nine minutes). The pre-push hook runs the smoke.
+Boot and generate seed 42. `make replay-player` proves a seeded request replays exactly; `make sweep-player` builds every Guild at levels 1 and 5 (`WIDE=1` builds every level, Species, Background and Specialization and renders every sheet, about nine minutes); `make verify-leveling` raises Characters of every Guild from level 1 to 20 and checks that no choice is lost or re-rolled (`SEEDS=2` by default, about four minutes). The pre-push hook runs the smoke.
 
 ## One line: `main`
 

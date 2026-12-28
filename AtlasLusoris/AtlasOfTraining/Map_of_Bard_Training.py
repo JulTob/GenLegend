@@ -390,25 +390,6 @@ def _apply_bonus_proficiencies(
 			)
 
 
-def _Highest_Spell_Rank(
-		char,
-		) -> int:
-	"""
-	The highest spell rank this Bard holds a slot for.
-
-	The Bard is a full caster, so the rank climbs by one every second
-	Guild level and stops at nine: rank 1 at Bard 1 and 2, rank 2 at 3
-	and 4, and so on.
-	"""
-	level = _rank(
-			char,
-			)
-	return min(
-			9,
-			(level + 1) // 2,
-			)
-
-
 def _Borrowable_Spells(
 		char,
 		):
@@ -416,13 +397,12 @@ def _Borrowable_Spells(
 	Cleric, Druid and Wizard spells this Bard could actually cast.
 
 	A cantrip, or a spell of a rank they hold a slot for, exactly as the
-	lesson's own wording requires.
+	lesson's own wording requires.  The lesson is learned at Bard 6, so the
+	rank stops at three whatever the Bard's level now.
 	"""
 	from AtlasLusoris.Grimoire_of_Spellcasters import SPELL_LISTS
 
-	ceiling = _Highest_Spell_Rank(
-			char,
-			)
+	ceiling = 3
 	borrowable = {}
 	for guild in (
 			"Cleric",
@@ -449,7 +429,6 @@ def _apply_magical_discoveries(
 		char,
 		) -> None:
 	"""College of Lore: two spells lifted from the other traditions."""
-	from AtlasLusoris.Grimoire_of_Spellcasters import _pick_distinct
 
 	held = {
 		spell.name
@@ -466,8 +445,11 @@ def _apply_magical_discoveries(
 				)
 		if spell.name not in held
 		]
-	taken = _pick_distinct(
-			char,
+	taken = char.Dice_Bag(
+			"training.bard.magical_discoveries",
+			version="2024",
+			namespace="GenLegendMagic",
+			).sample(
 			pool,
 			2,
 			)

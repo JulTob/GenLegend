@@ -1,9 +1,6 @@
 # AtlasLusoris/Grimoire_of_Features.py
 # from AtlasLusoris.Grimoire_of_Features import Feature
-from dataclasses import dataclass
-import app.random as random
-from dataclasses import dataclass, field
-from typing import Callable, Optional, Any
+from typing import Optional
 ABILITY_NAMES = {
 	"STR": "Strength",  "DEX": "Dexterity", "CON": "Constitution",
 	"INT": "Intelligence", "WIS": "Wisdom", "CHA": "Charisma",
@@ -118,7 +115,7 @@ def increase_two_highest_below_20(char):
 def _ability_to_increase(char, cap: int = 30):
 	"""
 	Pick an ability to raise: prefer the *highest* one that is still < 30,
-	break ties randomly.
+	break ties by the Character's dice.
 	"""
 	scores = all_ability_scores(char)
 
@@ -127,16 +124,19 @@ def _ability_to_increase(char, cap: int = 30):
 	if not candidates:
 		raise ValueError("All six abilities have reached the cap")
 
-	# ---------- 1. Look for the best *odd* score ----------
-	odd_max = max((v for v in candidates.values() if v % 2), default=None)
-	if odd_max is not None:
-		bucket = [k for k, v in candidates.items() if v == odd_max and v % 2]
-		return random.choice(bucket)
+	# The best odd score, or without one the highest score.
+	pool = [v for v in candidates.values() if v % 2] or list(candidates.values())
+	return _feat_dice(char, "epic_boon.ability").choice(
+			[k for k, v in candidates.items() if v == max(pool)]
+			)
 
-	# ---------- 2. No odd numbers?  Use the highest score ----------
-	even_max = max(candidates.values())                    # guaranteed to exist
-	bucket = [k for k, v in candidates.items() if v == even_max]
-	return random.choice(bucket)
+def _feat_dice(char, purpose: str):
+	"""The Character's own dice for one feat decision."""
+	return char.Dice_Bag(
+			f"feat.{purpose}",
+			version="2024",
+			namespace="GenLegendFeat",
+			)
 
 def raise_stat( char, key: str,	amount: int = 1, cap: int = 30):
 	"""
@@ -194,7 +194,7 @@ def grant_all_skill_proficiency(char):
 def grant_expertise_in_one_skill(char):
 	candidates = [skill for skill in char.skills.get_all_skills() if skill.proficiency_level == 1]
 	if candidates:
-		random.choice(candidates).set_expertise()
+		_feat_dice(char, "epic_boon.expertise").choice(candidates).set_expertise()
 
 # -------- Spell Granting ----------------#
 def grant_spell(spell_name: str, casting_stat: str, uses_per_day: Optional[int] = None):
@@ -328,7 +328,7 @@ def BuildAvailableFeats(char):
 	if char.abilities.STR < 19 and (IsStrong):
 		yield Feat("Increased Strength", 		add_strength, 		"You gain +2 Strength.")
 	if char.abilities.INT < 19 and (IsIntelligent):
-		yield Feat("Increased Intellicence", 	add_intelligence, 	"You gain +2 Intelligence.")
+		yield Feat("Increased Intelligence", 	add_intelligence, 	"You gain +2 Intelligence.")
 	if char.abilities.CHA < 19 and IsCharismatic:
 		yield Feat("Increased Charisma", 		add_charisma, 		"You gain +2 Charisma.")
 	if char.abilities.WIS < 19 and IsWise:
@@ -371,13 +371,13 @@ def BoonDimensionalTravel():
 		level=19,
 		)
 
-def BoonEnergyResistance():
+def BoonEnergyResistance(char):
 	def Damages():
 		dmg_types = [
 			"Acid", "Cold", "Fire", "Lightning", "Necrotic",
 			"Poison", "Psychic", "Radiant", "Thunder",
 			]
-		chosen = random.sample(dmg_types, 2)
+		chosen = _feat_dice(char, "epic_boon.resistances").sample(dmg_types, 2)
 		return chosen[1], chosen[0]
 
 	def _apply(c):
@@ -425,9 +425,7 @@ def BoonFortitude():
 		key = _ability_to_increase(char)
 		raise_stat(char, key, 1, cap=30)
 		# Add +40 to maximum health
-		print(char.base_health)
 		char.base_health += 40
-		print(char.base_health)
 	return Feat(
 		name="Boon of Fortitude",
 		apply=_apply,
@@ -444,7 +442,7 @@ def BoonFortitude():
 def BoonSpellRecall():
 	def _apply(c):
 		# caster gate is enforced by BuildAvailableBoon
-		key = random.choice(["INT", "WIS", "CHA"])
+		key = _feat_dice(c, "epic_boon.ability").choice(["INT", "WIS", "CHA"])
 		raise_stat(c, key, 1, cap=30)
 
 	return Feat(
@@ -549,13 +547,14 @@ def BoonTruesight():
 	)
 
 # ------------- Selector ------------
-def ApplyRandomFeats(char, n=1):
-	print("Random Feat!")
-	available = list(BuildAvailableFeats(char))
-	chosen = random.sample(available, n)
-	for feat in chosen:
-		feat(char)   # apply .apply() mutation
-	return chosen
+def ApplyRandomFeats(char, level):
+	"""Take the Ability Score Improvement a Guild grants at ``level``."""
+	feat = _feat_dice(char, f"increase.{level}").choice(
+			list(BuildAvailableFeats(char))
+			)
+	feat.level = level
+	feat(char)   # apply .apply() mutation
+	return [feat]
 
 def BuildAvailableBoon(char):
 	"""Yield every epic boon the character is eligible for."""
@@ -566,7 +565,7 @@ def BuildAvailableBoon(char):
 	if "Fighter" in char:
 		yield BoonIrresistibleOffense()
 		yield BoonCombatProwess()
-		yield BoonEnergyResistance()
+		yield BoonEnergyResistance(char)
 		yield BoonFortitude()
 		yield BoonRecovery()
 		yield BoonNightSpirit()
@@ -594,7 +593,7 @@ def BuildAvailableBoon(char):
 	if 'Paladin' in char:
 		yield BoonIrresistibleOffense()
 		yield BoonCombatProwess()
-		yield BoonEnergyResistance()
+		yield BoonEnergyResistance(char)
 		yield BoonFortitude()
 		yield BoonRecovery()
 		yield BoonSpellRecall()
@@ -608,21 +607,21 @@ def BuildAvailableBoon(char):
 		yield BoonIrresistibleOffense()
 		yield BoonCombatProwess()
 		yield BoonDimensionalTravel()
-		yield BoonEnergyResistance()
+		yield BoonEnergyResistance(char)
 		yield BoonFortitude()
 		yield BoonRecovery()
 		yield BoonNightSpirit()
 	if 'Druid' in char:
 		yield BoonCombatProwess()
 		yield BoonDimensionalTravel()
-		yield BoonEnergyResistance()
+		yield BoonEnergyResistance(char)
 		yield BoonRecovery()
 		yield BoonSpellRecall()
 		yield BoonNightSpirit()
 	if 'Warlock' in char:
 		yield BoonCombatProwess()
 		yield BoonDimensionalTravel()
-		yield BoonEnergyResistance()
+		yield BoonEnergyResistance(char)
 		yield BoonRecovery()
 		yield BoonNightSpirit()
 	if 'Sorcerer' in char:
@@ -631,7 +630,7 @@ def BuildAvailableBoon(char):
 		yield BoonNightSpirit()
 	if 'Barbarian' in char:
 		yield BoonIrresistibleOffense()
-		yield BoonEnergyResistance()
+		yield BoonEnergyResistance(char)
 		yield BoonFortitude()
 		yield BoonRecovery()
 		yield BoonNightSpirit()
@@ -641,14 +640,21 @@ def BuildAvailableBoon(char):
 	yield BoonSpeed()
 	yield BoonTruesight()
 
-def ApplyEpicBoon(char, n=1):
-	print("Epic Boom!")
-	available = list(BuildAvailableBoon(char))
-	chosen = random.sample(available, n)
-	for boon in chosen:
-		boon(char)
-		char.features.append(boon)
-	return chosen
+def ApplyEpicBoon(char):
+	"""Take the Epic Boon a Guild grants at level 19."""
+	boon = _feat_dice(char, "epic_boon").choice(
+			list(BuildAvailableBoon(char))
+			)
+	boon(char)
+	return [boon]
+
+def _style_cantrips(char, guild: str):
+	"""The two cantrips a spellcasting Fighting Style teaches."""
+	from AtlasLusoris.Grimoire_of_Spellcasters import SPELL_LISTS
+	return _feat_dice(char, "fighting_style.cantrips").sample(
+			SPELL_LISTS[guild][0],
+			k=2,
+			)
 
 def Fighting_Styles(char=None):
 	styles = {
@@ -676,10 +682,7 @@ def Fighting_Styles(char=None):
 
 	# Only Rangers get access to Druidic Warrior:
 	if char and "Ranger" in char:
-		from AtlasLusoris.Grimoire_of_Spellcasters import SPELL_LISTS
-		# pick two distinct druid cantrips:
-		druid_cantrips = SPELL_LISTS["Druid"][0]
-		chosen = random.sample(druid_cantrips, k=2)
+		chosen = _style_cantrips(char, "Druid")
 
 		# render them as HTML blocks:
 		cantrip_html = "".join(f"<div class='spell'>{c}</div>" for c in chosen)
@@ -689,15 +692,10 @@ def Fighting_Styles(char=None):
 			"They count as Ranger spells for you, and Wisdom is your spellcasting ability for them."
 			+ cantrip_html
 		)
-		if char.level >= 18:
-			styles.pop("Blind Fighting", None)
 
 	# Paladins get access to Blessed Warrior (TCoE, and 2024 PHB):
 	if char and "Paladin" in char:
-		from AtlasLusoris.Grimoire_of_Spellcasters import SPELL_LISTS
-		# pick two distinct cleric cantrips:
-		cleric_cantrips = SPELL_LISTS["Cleric"][0]
-		chosen = random.sample(cleric_cantrips, k=2)
+		chosen = _style_cantrips(char, "Cleric")
 
 		# render them as HTML blocks:
 		cantrip_html = "".join(f"<div class='spell'>{c}</div>" for c in chosen)
@@ -710,164 +708,21 @@ def Fighting_Styles(char=None):
 
 	return styles
 
-def character_fighting_styles(char):
-	"""Return a set of fighting style names the character already has."""
-	style_names = set()
-	for feat in getattr(char, "features", []):
-		if getattr(feat, "name", "") in Fighting_Styles(char):
-			style_names.add(feat.name)
-	return style_names
-
 def add_new_fighting_style(char):
-	# Find styles not possessed yet
-	owned = character_fighting_styles(char)
-	available = [name for name in Fighting_Styles(char) if name not in owned]
-	if not available:
-		print("No new fighting styles to grant!")
-		return None
-	chosen = random.choice(available)
-	
-	# Special handling for Blessed Warrior
-	if chosen == "Blessed Warrior":
-		from AtlasLusoris.Grimoire_of_Spellcasters import SPELL_LISTS
-		cleric_cantrips = SPELL_LISTS["Cleric"][0]
-		chosen_cantrips = random.sample(cleric_cantrips, k=2)
-		
-		def apply_blessed_warrior(c):
-			"""Apply Blessed Warrior cantrips to character's spellcaster."""
-			if hasattr(c, 'spellcaster') and c.spellcaster:
-				if not hasattr(c.spellcaster, 'cantrips_known'):
-					c.spellcaster.cantrips_known = []
-				c.spellcaster.cantrips_known.extend(chosen_cantrips)
-			else:
-				# If no spellcaster exists yet, add to known_spells for later integration
-				if not hasattr(c, 'known_spells'):
-					c.known_spells = []
-				c.known_spells.extend(chosen_cantrips)
-		
-		apply_func = apply_blessed_warrior
-	else:
-		apply_func = lambda c: None  # No mutation needed, pure feature
-	
-	feat = Feat(
+	"""Take one more Fighting Style, never one the Character already has."""
+	owned = char.fighting_styles = getattr(char, "fighting_styles", [])
+	styles = Fighting_Styles(char)
+	available = [name for name in styles if name not in owned]
+	chosen = _feat_dice(char, f"fighting_style.{len(owned) + 1}").choice(available)
+	owned.append(chosen)
+
+	return Feat(
 		name=chosen,
-		apply=apply_func,
-		description=Fighting_Styles(char)[chosen],
+		apply=lambda c: None,
+		description=styles[chosen],
 		source="Fighting Style"
 	)
-	return feat
 
-
-# ── Weapon-Mastery properties (PHB ’24, p. 214) ───────────────────────────
-def Weapon_Masteries():
-	return {
-		"Weapon Mastery: Cleave":
-			"""After you hit, you may make one extra melee attack
-			against a second creature
-			within 5 ft of the first (once per turn, no ability-mod
-			to damage).""",
-		"Weapon Mastery: Graze":
-			"""If your attack roll misses, the target still
-			takes damage equal to the
-			ability modifier you used for the attack.""",
-		"Weapon Mastery: Nick":
-			"""The Light-property extra attack can be made
-			during the Attack action instead
-			of as a Bonus Action (once per turn).""",
-		"Weapon Mastery: Push":
-			"""On a hit you may push the target
-			(Large or smaller) up to 10 ft
-			 straight away.""",
-		"Weapon Mastery: Sap":
-			"""On a hit the target has
-			Disadvantage on its next attack
-			roll before your next turn.""",
-		"Weapon Mastery: Slow":
-			"""On a hit the target’s speed
-			is reduced by 10 ft until the
-			 start of your next turn.""",
-		"Weapon Mastery: Topple":
-			"""On a hit you may force a CON save
-			(DC 8 + ability-mod + PB);
-			on a fail the target falls Prone.""",
-		"Weapon Mastery: Vex":
-			"""On a hit you have Advantage on your next attack roll
-			against that creature before the end of your next turn.""",
-	}
-
-def character_weapon_masteries(char):
-	"""Return the set of Weapon-Mastery names the character already has."""
-	owned = set()
-	for feat in getattr(char, "features", []):
-		if feat.name in Weapon_Masteries():
-			owned.add(feat.name)
-	return owned
-
-def add_new_weapon_mastery(char):
-	"""
-	Give the character ONE random Weapon-Mastery property they don’t yet own.
-	Returns the `Feat` object, or `None` if no masteries remain.
-	"""
-	owned     = character_weapon_masteries(char)
-	available = [name for name in Weapon_Masteries() if name not in owned]
-	if not available:
-		print("No new weapon masteries to grant!")
-		return None
-
-	name = random.choice(available)
-	feat = Feat(
-		name=name,
-		apply=lambda c: None,                          # pure feature, no mutation
-		description=Weapon_Masteries()[name],
-		source="Weapon Mastery",
-	)
-	char.features.append(feat)
-	print(f"Gained Weapon Mastery: {name}")
-	return feat
-
-def _raise_stat(char, key: str, amount: int = 4):
-	"""Increase char.abilities.KEY by <amount>, capping at 25."""
-	new_val = min(getattr(char.abilities, key) + amount, 25)
-	setattr(char.abilities, key, new_val)
-
-	# keep char.stats dict (if present) in sync
-	if hasattr(char, "stats"):
-		full = {
-			"STR": "Strength",
-			"DEX": "Dexterity",
-			"CON": "Constitution",
-			"INT": "Intelligence",
-			"WIS": "Wisdom",
-			"CHA": "Charisma",
-		}[key]
-		char.stats[full] = new_val
-
-def PrimalChampionFeat():
-	return Feat(
-		name="Primal Champion",
-		apply=lambda c: (_raise_stat(c, "STR"), _raise_stat(c, "CON")),
-		description="Strength and Constitution each increase by 4, up to a maximum of 25.",
-		source="Class: Barbarian",
-		level=20,
-	)
-
-def BodyAndMindFeat():
-	"""
-	Monk 20th-level capstone: Increase Dexterity and Wisdom by 4, to a maximum of 25.
-	"""
-	def _apply(char):
-		print(f"Before Body and Mind: DEX={char.abilities.DEX}, WIS={char.abilities.WIS}")
-		raise_stat(char, "DEX", 4, cap=25)
-		raise_stat(char, "WIS", 4, cap=25)
-		print(f"After Body and Mind: DEX={char.abilities.DEX}, WIS={char.abilities.WIS}")
-	return Feat(
-		name="Body and Mind",
-		apply=_apply,
-		description="You have developed your body and mind to new heights. "
-					"Your Dexterity and Wisdom scores increase by 4, to a maximum of 25.",
-		source="Class: Monk",
-		level=20,
-	)
 
 # Ratial Features
 def HealingHands():
@@ -910,195 +765,6 @@ def LightBearer():
 		source="Species Feature"
 	)
 
-
-
-@dataclass
-class Invocation(Feature):
-	condition: Optional[Callable[[Any], bool]] = None
-	pact_required: Optional[str] = None
-	apply: Callable[[Any], None] = field(default_factory=lambda: (lambda c: None))  # Always a no-op by default
-
-	def __init__(
-		self,
-		name: str,
-		level: int = 2,
-		description: str = "",
-		source: str = "Warlock Invocation",
-		condition: Optional[Callable[[Any], bool]] = None,
-		pact_required: Optional[str] = None,
-		apply: Optional[Callable[[Any], None]] = None,
-	):
-		super().__init__(
-			name=name,
-			description=description,
-			apply=apply,
-			source=source,
-			level=level,
-			)
-		self.condition = condition
-		self.pact_required = pact_required
-		# Always a callable; avoids bugs!
-		self.apply = apply if apply is not None else (lambda c: None)
-
-	def is_valid_for(self, character) -> bool:
-		if self.condition and not self.condition(character):
-			return False
-		if self.pact_required and self.pact_required != getattr(character, "pact", None):
-			return False
-		return True
-
-	def __call__(self, character):
-		# Will never crash: always a callable!
-		self.apply(character)
-
-	def __str__(self):
-		return self.html()
-
-	def html(self):
-		s = f"""<div class="npc-textbox" style="grid-column: span 1;">"""
-		s += f"""<h2 style="font-family: 'Iglesia'; font-size: 2.1em;">{self.name}</h2>"""
-		#s += f" <sub>{self.source}</sub>" if self.source else ""
-		s += f"<br>{self.description}"
-		s += f"""</div>"""
-		return s
-
-def InvAgonizingBlast():
-	return Invocation(
-		name="Agonizing Blast",
-		level=2,
-		description=(
-			"Choose one of your known Warlock cantrips that deals damage. "
-			"You can add your Charisma modifier to that spell's damage rolls."
-		),
-		condition=lambda c: getattr(c, "level", 0) >= 2 and "Warlock" in c.char_class,
-		apply=None  # Just a feature for the sheet
-	)
-
-def InvArmorOfShadows():
-	from AtlasMagia.Lodge_of_Spells import MageArmor
-	return Invocation(
-		name="Armor of Shadows",
-		level=2,
-		description= f"""
-			You can cast Mage Armor on yourself at will, without expending a spell slot.
-			<div class="spell">{MageArmor}</div>
-			""",
-		condition=lambda c: "Warlock" in c.char_class,
-		apply=None
-	)
-
-def InvAscendantStep():
-	from AtlasMagia.Lodge_of_Spells import Levitate
-	return Invocation(
-		name="Ascendant Step",
-		level=5,
-		description=f"""You can cast Levitate on yourself at will, no slot. <div class="spell">{Levitate}</div>""",
-		condition=lambda c: getattr(c, "level", 0) >= 5 and "Warlock" in c.char_class,
-		apply=lambda c: None
-	)
-
-def InvDevilsSight():
-	def apply(c):
-		# For printout, set the character's darkvision/range if relevant
-		if hasattr(c, "senses"):
-			pass
-	return Invocation(
-		name="Devil's Sight",
-		level=2,
-		description=(
-			"You can see normally in darkness (magical and nonmagical) to a range of 120 feet."
-		),
-		condition=lambda c: getattr(c, "level", 0) >= 2 and "Warlock" in c.char_class,
-		apply=apply,
-	)
-
-def InvFiendishVigor():
-	from AtlasMagia.Lodge_of_Spells import FalseLife
-	return Invocation(
-		name="Fiendish Vigor",
-		level=2,
-		description= f"""
-			You can cast False Life on yourself at will. Always max HP on False Life.<br> <div class="spell">{FalseLife}</div>
-			""",
-		condition=lambda c: getattr(c, "level", 0) >= 2 and "Warlock" in c.char_class,
-		apply=lambda c: None
-	)
-
-def InvEldritchMind():
-	return Invocation(
-		name="Eldritch Mind",
-		level=2,
-		description="You have advantage on Constitution saving throws you make to maintain concentration on a spell.",
-		condition=lambda c: "Warlock" in c.char_class,
-		apply=lambda c: None,  # No mutation, just a sheet feature
-	)
-
-def InvPactOfTheBlade():
-	return Invocation(
-		name="Pact of the Blade",
-		level=2,
-		description="Conjure/bond a pact weapon as a bonus action; use CHA for attack/damage.",
-		condition=lambda c: "Warlock" in c.char_class,
-		pact_required="Blade",
-		apply=lambda c: None
-	)
-
-def InvPactOfTheChain():
-	return Invocation(
-		name="Pact of the Chain",
-		level=2,
-		description="Learn Find Familiar; cast at will; access special forms.",
-		condition=lambda c: "Warlock" in c.char_class,
-		pact_required="Chain",
-		apply=lambda c: None
-	)
-
-def InvPactOfTheTome():
-	return Invocation(
-		name="Pact of the Tome",
-		level=2,
-		description="Book of Shadows (3 cantrips + 2 ritual spells from any list, not already prepared).",
-		condition=lambda c: "Warlock" in c.char_class,
-		pact_required="Tome",
-		apply=lambda c: None
-	)
-
-
-def BuildAvailableInvocations(char):
-	# Return all invocations char qualifies for
-	invocations = [
-		InvAgonizingBlast(),
-		InvArmorOfShadows(),
-		InvAscendantStep(),
-		InvDevilsSight(),
-		InvFiendishVigor(),
-		InvEldritchMind(),
-		InvPactOfTheBlade(),
-		InvPactOfTheChain(),
-		InvPactOfTheTome(),
-		]
-	for inv in invocations:
-		if inv.is_valid_for(char):
-			yield inv
-
-
-
-
-
-
-# Blueprints
-# ---- General Pattern for Features/Boons ----
-def generic_stat_boost_boon(name, desc):
-	def _apply(char):
-		key = _ability_to_increase(char)
-		raise_stat(char, key, 1, cap=30)
-	return Feat(
-		name=name,
-		apply=_apply,
-		description=desc,
-		source="Epic Boon",
-		level=19,
-	)
 
 
 def Lucky():
@@ -1400,77 +1066,3 @@ def Resourceful():
 		description="You have Heroic Inspiration after every Long Rest.",
 		source="Species Feature",
 		)
-
-def MagicInitiate(class_name: str):
-	"""
-	Build a Magic-Initiate feat for Cleric / Druid / Wizard.
-	"""
-
-	from AtlasLusoris.Grimoire_of_Spellcasters import spellcaster, SPELL_LISTS
-	import html   # std-lib; we’ll use html.escape for safety
-	import random
-
-	# ---------- skeleton feat (description will be patched later) ----------
-	feat = Feat(
-		name = f"Magic Initiate ({class_name})",
-		apply = None,   # we overwrite below
-		description = (
-			f"You learn two cantrips and one 1st-level spell from the "
-			f"{class_name} list (shown once you take the feat). "
-			"You can cast the 1st-level spell once without a spell slot "
-			"and regain that use after a Long Rest."
-		),
-		source = "Feat",
-		level  = 1,
-	)
-
-	# ---------- real apply()  ---------------------------------------------
-	def apply(char, _feat = feat):
-		# Ensure the character has a Spellcaster object
-		if not getattr(char, "spellcaster", None):
-			char.spellcaster = spellcaster(char)
-
-		sc  = char.spellcaster
-		if char.spellcaster is None:
-			return
-		lst = SPELL_LISTS.get(class_name, {})
-
-		cantrips_pool = lst.get(0, [])
-		first_pool    = lst.get(1, [])
-
-		chosen_cantrips = random.sample(cantrips_pool, min(2, len(cantrips_pool)))
-		chosen_first    = random.choice(first_pool) if first_pool else None
-
-		# Record on the spell-list
-		sc.spells_known.extend(chosen_cantrips)
-		if chosen_first:
-			sc.spells_known.append(chosen_first)
-
-		# Update feat text so it prints the actual spells
-		bullets  = "".join(f"<div class='spell'>{s}</div>" for s in chosen_cantrips)
-		mod = "Wisdom"
-		if class_name == "Wizard": mod = "Intelligence"
-		if chosen_first:
-			bullets += f"<div class='spell'>{chosen_first}</div>"
-		_feat.description = (
-			f"You learn two cantrips and one 1st-level spell from the "
-			f"{class_name} list (shown once you take the feat). "
-			"You can cast the 1st-level spell once without a spell slot "
-			"and regain that use after a Long Rest. <br> "
-			f"""<b>Gained Spells:</b>
-			{bullets}"""
-			"You can cast the 1st-level spell in this list once per Long Rest.<br> "
-			f"<b>{mod}</b> is your spellcasting ability for these spells."
-		)
-
-		# Track limited use so your casting logic can check it
-		char.magic_initiate_uses = { "spell": chosen_first, "remaining": 1 }
-
-	# plug the real apply function into the feat object
-	feat.apply = apply
-	return feat
-
-
-MagicInitiateCleric = lambda: MagicInitiate("Cleric")
-MagicInitiateDruid  = lambda: MagicInitiate("Druid")
-MagicInitiateWizard = lambda: MagicInitiate("Wizard")

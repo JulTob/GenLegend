@@ -4,7 +4,7 @@ Artificer Training Tags — 2024 core Guild lessons + all Specialties.
 Thought pattern
         1. Core lessons belong to the Artificer Guild (no Specialty).
         2. Specialty lessons set path=… and awaken only for that Specialty.
-        3. Infusion counts live as Chips.
+        3. Replicate Magic Item counts live as Chips.
         4. Artificer has no legacy Progression — all lessons live here.
 """
 
@@ -32,29 +32,35 @@ def _rank(
 			)
 
 
-def _infusions_known(
+def _plans_known(
 		char,
 		) -> int:
-	level = _rank(
-			char
+	"""
+	Replicate Magic Item: the Plans Known column.
+
+	From the Artificer table of Eberron: Forge of the Artificer (2025), which
+	starts at 4 plans and 2 Magic Items at level 2.
+	"""
+	return 4 + sum(
+			_rank(
+					char
+					) >= level
+			for level in (
+				6,
+				10,
+				14,
+				18,
+				)
 			)
-	if level >= 20:
-		return 12
-	if level >= 18:
-		return 11
-	if level >= 14:
-		return 10
-	if level >= 12:
-		return 9
-	if level >= 10:
-		return 8
-	if level >= 8:
-		return 7
-	if level >= 6:
-		return 6
-	if level >= 4:
-		return 4
-	return 2
+
+
+def _magic_items(
+		char,
+		) -> int:
+	"""The Magic Items column: always two fewer than the plans."""
+	return _plans_known(
+			char
+			) - 2
 
 
 def _core(
@@ -138,8 +144,13 @@ Replicate_Magic_Item = _core(
 		chips=(
 				Chip(
 					"✦",
-					"Infusions Known",
-					_infusions_known,
+					"Plans Known",
+					_plans_known,
+					),
+				Chip(
+					"✦",
+					"Magic Items",
+					_magic_items,
 					),
 				),
 		)
@@ -214,10 +225,15 @@ Soul_of_Artifice = _core(
 		name="Soul of Artifice",
 		min_level=20,
 		description=(
-			"For each magic item you are currently attuned to, you gain a "
-			"+1 bonus to all saving throws (maximum +6). In addition, if "
-			"you're reduced to 0 Hit Points, you can use your Reaction to "
-			"end one of your Artificer infusions, dropping to 1 HP instead."
+			"You have a mystical connection to your magic items."
+			"\n\n**Cheat Death.** If you are reduced to 0 Hit Points but not "
+			"killed outright, you can disintegrate any number of Uncommon or "
+			"Rare magic items created by your Replicate Magic Item feature. "
+			"Your Hit Points instead change to 20 times the number of magic "
+			"items disintegrated."
+			"\n\n**Magical Guidance.** When you finish a Short Rest, you regain "
+			"all expended uses of your Flash of Genius if you are attuned to "
+			"at least one magic item."
 			),
 		)
 

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from AtlasLusoris.FeaturesKit import Grant_Resistance
 from AtlasLusoris.TrainingKit import Make_Training
+from AtlasLusoris.TrainingKit import Wisdom_Check_Bonus
 
 
 GUILD = "Druid"
@@ -110,6 +111,14 @@ def _apply_primal_order(
 					namespace="GenLegendClass",
 					),
 			)
+	if char.primal_order == "Warden":
+		char.skills.Martial_Weapons.set_proficiency()
+		char.skills.Medium.set_proficiency()
+	else:
+		char.wisdom_checks = (
+				"Arcana",
+				"Nature",
+				)
 
 
 def _primal_order_entry(
@@ -123,7 +132,11 @@ def _primal_order_entry(
 	if order == "Magician":
 		return (
 			"\n\n**Primal Order: Magician.** You know one extra cantrip "
-			"from the Druid spell list and lean into primal spellcraft."
+			"from the Druid spell list. In addition, your mystical connection "
+			"to nature gives you a "
+			f"**+{Wisdom_Check_Bonus(char)}** bonus to your Intelligence "
+			"(Arcana or Nature) checks (equal to your Wisdom modifier, "
+			"minimum +1)."
 			)
 	return (
 		"\n\n**Primal Order: Warden.** You gain proficiency with Martial "
@@ -137,14 +150,21 @@ def _wild_shape_entry(
 	level = _rank(
 			char
 			)
-	if level < 4:
+	# Circle Forms: the Moon reaches a third of the Druid level instead.
+	if level >= 3 and getattr(
+			char,
+			"subclass",
+			None,
+			) == "Moon":
+		cr = str(
+				level // 3
+				)
+	elif level < 4:
 		cr = "1/4"
 	elif level < 8:
 		cr = "1/2"
 	else:
-		cr = str(
-				level // 3
-				)
+		cr = "1"
 	fly = level >= 8
 	fly_line = (
 			" You can adopt a form with a Fly Speed."
@@ -170,15 +190,16 @@ def _elemental_fury_entry(
 	level = _rank(
 			char
 			)
-	die = "2d6" if level >= 15 else "1d6"
+	die = "2d8" if level >= 15 else "1d8"
 	return (
 		"The might of the elemental world infuses your Wild Shape and "
 		"spells. Once per turn, choose one option:"
 		"\n\n**Potent Spellcasting.** When you cast a Druid cantrip "
 		"that deals damage, add your Wisdom modifier to one damage roll."
-		"\n\n**Primal Strike.** Once per turn when you hit a creature "
-		"while in Wild Shape, deal an extra "
-		f"**{die}** Force or Necrotic damage."
+		"\n\n**Primal Strike.** Once on each of your turns when you hit a "
+		"creature with a weapon, or with a Beast form's attack in Wild "
+		"Shape, deal an extra "
+		f"**{die}** Cold, Fire, Lightning, or Thunder damage."
 		)
 
 
@@ -278,10 +299,11 @@ Improved_Elemental_Fury = _core(
 		min_level=15,
 		description=(
 			"Your Elemental Fury grows more powerful."
-			"\n\n**Potent Spellcasting** now adds double your Wisdom "
-			"modifier to cantrip damage."
-			"\n\n**Primal Strike** now deals an extra **2d6** Force "
-			"or Necrotic damage."
+			"\n\n**Potent Spellcasting.** When you cast a Druid cantrip with "
+			"a range of 10 feet or greater, the spell's range increases by "
+			"300 feet."
+			"\n\n**Primal Strike** now deals an extra **2d8** Cold, "
+			"Fire, Lightning, or Thunder damage."
 			),
 		)
 

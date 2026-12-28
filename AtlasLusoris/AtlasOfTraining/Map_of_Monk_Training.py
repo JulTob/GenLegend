@@ -73,14 +73,12 @@ def _unarmored_speed_bonus(
 		) -> int:
 	level = _rank(char)
 	if level >= 18:
-		return 35
-	if level >= 14:
 		return 30
-	if level >= 10:
+	if level >= 14:
 		return 25
-	if level >= 6:
+	if level >= 10:
 		return 20
-	if level >= 2:
+	if level >= 6:
 		return 15
 	return 10
 

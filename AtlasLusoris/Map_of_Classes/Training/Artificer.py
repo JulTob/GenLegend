@@ -47,7 +47,7 @@ class Artificer(Progression):
 					feats.extend(
 						ApplyRandomFeats(
 							self.char,
-							n=1,
+							level=asi_level,
 							)
 						)
 
@@ -55,7 +55,6 @@ class Artificer(Progression):
 				feats.extend(
 					ApplyEpicBoon(
 						self.char,
-						n=1,
 						)
 					)
 
