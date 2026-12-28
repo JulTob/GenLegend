@@ -79,6 +79,7 @@ def _controls(parameters: dict[str, Any]) -> Tag:
                 "class": "invocation",
                 "action": "/character",
                 "data-summons": "",
+                "data-gained": "New at level",
                 "data-specializations": json.dumps(
                         {
                             name: [(specialization, specialization) for specialization in names]
@@ -173,6 +174,7 @@ async def show(request: Request) -> Response:
             str(data["name"]),
             _controls(resolved),
             build_character_sheet(data),
+            guild=resolved["char_class"],
             )
 
 

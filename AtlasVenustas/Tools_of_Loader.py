@@ -12,7 +12,8 @@ from pathlib import Path
 import htmltools as ui
 
 
-CIRCLE_PATH = Path(__file__).resolve().parents[1] / "app" / "static" / "img" / "circle.svg"
+IMAGE_PATH = Path(__file__).resolve().parents[1] / "app" / "static" / "img"
+CIRCLE_PATH = IMAGE_PATH / "circle.svg"
 
 STATUS_LINES: tuple[str, ...] = (
     "Summoning your legend...",
@@ -37,6 +38,17 @@ STATUS_LINES: tuple[str, ...] = (
 def summoning_circle() -> ui.HTML:
     """The circle, inline so its lines can catch fire one layer at a time."""
     return ui.HTML(CIRCLE_PATH.read_text(encoding="utf-8"))
+
+
+def guild_emblem(guild: str) -> ui.Tag | None:
+    """What a Guild shows when a level is gained, for the browser to copy.
+
+    The Wizard has no drawing: theirs is the summoning circle itself.
+    """
+    drawing = IMAGE_PATH / "omens" / f"{guild}.svg"
+    if not drawing.is_file():
+        return None
+    return ui.tags.template({"id": "emblem"}, ui.HTML(drawing.read_text(encoding="utf-8")))
 
 
 def loader_panel(lines: tuple[str, ...] = STATUS_LINES) -> ui.Tag:

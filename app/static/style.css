@@ -346,6 +346,64 @@ body::after {
 .is-summoning .leaf:has(.ritual) > :not(.ritual), .is-summoning .node { opacity: 0; }
 .is-summoning .die { background: none; }
 
+/* Levels: an omen covers the sheet while it is rewritten. Clicks pass through,
+   so the level can be pressed again meanwhile. */
+#level-omen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#level-omen > * { grid-area: 1 / 1; }
+#level-omen b { font: 400 6.5rem/1 var(--font-value); }
+
+/* Each class has its own emblem, drawn in its ink on the cleared page. */
+[data-omen~="cover"]:not([data-omen^="fade"]) .leaf > * { opacity: 0; transition: opacity 0.25s; }
+[data-omen~="uncover"] .leaf > * { transition: opacity 0.35s 0.25s; }
+#level-omen { --vellum: #dcc290; }
+#level-omen svg { display: block; opacity: 1; width: min(25rem, 82vw); height: auto; color: var(--pigment); overflow: visible; }
+#level-omen b { font-size: 5.6rem; color: var(--pigment); text-shadow: 0 0 5px var(--vellum), 0 0 5px var(--vellum); }
+#level-omen.omen-Warlock b { font-size: 4.9rem; }
+#level-omen.omen-Warlock b { color: var(--vellum); text-shadow: none; }
+
+#level-omen.omen-Wizard .c-core { visibility: hidden; }
+#level-omen b { display: grid; place-items: center; }
+#level-omen b > span { grid-area: 1 / 1; }
+#level-omen .level-from { opacity: 0; }
+#level-omen .omen-mark { position: relative; }
+
+/* The ring a blow sends through the page. */
+:is(.omen-Barbarian, .omen-Fighter, .omen-Paladin) .omen-mark::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border: 2px solid var(--pigment);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* A level lost: the ink drains out of the sheet and settles again. */
+#level-omen.omen-fade { display: none; }
+
+/* What a new level brought. */
+.has-changed { color: var(--rubric) !important; font-weight: 700; text-decoration: underline 2px; text-underline-offset: 0.18em; }
+
+.feature-lead[data-gained]::after {
+  content: attr(data-gained);
+  margin-left: 0.8em;
+  padding: 0.1em 0.7em;
+  border-radius: 1em 0.8em 1.1em 0.7em;
+  background: var(--rubric);
+  color: var(--cream);
+  font: 0.55em/1.6 var(--font-ui);
+  vertical-align: 0.25em;
+  white-space: nowrap;
+}
+
 /* ---- The incantation above a sheet ---- */
 
 .invocation {
@@ -669,12 +727,96 @@ a.step:hover { background: var(--rubric); color: var(--cream); }
 @keyframes ignite { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
 @keyframes tumble { to { transform: rotate(1080deg); } }
 @keyframes ink-in { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
+@keyframes climb {
+  0% { opacity: 0; transform: perspective(900px) translateY(60vh) rotateX(72deg) scale(1.3); }
+  45% { opacity: 1; transform: perspective(900px) translateY(12vh) rotateX(58deg) scale(1.1); }
+  80%, 100% { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0) scale(1); }
+}
+@keyframes number-out { 0%, 20% { opacity: 0; filter: none; } 32%, 48% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: translateY(-0.45em); filter: blur(4px); } }
+@keyframes number-in { from { opacity: 0; transform: translateY(0.45em); filter: blur(4px); } }
+@keyframes dry { to { opacity: 0; filter: blur(3px); transform: scale(1.03); } }
+@keyframes impact { from { opacity: 0.7; transform: scale(0.75); } to { opacity: 0; transform: scale(1.7); } }
+@keyframes veil { from { opacity: 0; } }
+@keyframes unveil { to { opacity: 0; } }
+@keyframes shudder { 0%, 100% { transform: none; } 20% { transform: translate(5px, 7px); } 45% { transform: translate(-3px, -4px); } 70% { transform: translate(2px, 2px); } }
+/* Tooth by tooth: 18 degrees of the wheel are 51.43 of the pinion. */
+@keyframes cog { 0%, 8% { transform: rotate(-54deg); } 24%, 36% { transform: rotate(-36deg); } 52%, 64% { transform: rotate(-18deg); } 80%, 100% { transform: none; } }
+@keyframes pinion { 0%, 8% { transform: rotate(154.29deg); } 24%, 36% { transform: rotate(102.86deg); } 52%, 64% { transform: rotate(51.43deg); } 80%, 100% { transform: none; } }
+@keyframes chop {
+  0% { opacity: 0; transform: rotate(-38deg); }
+  45% { opacity: 1; transform: rotate(-58deg); animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6); }
+  72% { transform: rotate(3deg); }
+  84% { transform: rotate(-1.5deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes sound { 0% { opacity: 0; transform: scale(0.86); } 40% { opacity: 1; } 100% { transform: none; } }
+@keyframes appear { from { opacity: 0; transform: scale(0.92); } }
+@keyframes dilate { 0%, 50% { transform: scale(0.35); } }
+@keyframes flex { 0% { opacity: 0; transform: none; } 20% { opacity: 1; } 55% { transform: scale(0.965, 1.05); } 62% { transform: scale(1.012, 0.985); } 72%, 100% { transform: none; } }
+@keyframes pluck { 0%, 100% { transform: none; } 12% { transform: translateX(3px); } 26% { transform: translateX(-2.6px); } 40% { transform: translateX(2px); } 54% { transform: translateX(-1.5px); } 70% { transform: translateX(1px); } 85% { transform: translateX(-0.5px); } }
+@keyframes dawn { from { opacity: 0; transform: scale(0.5) rotate(-30deg); } }
+@keyframes sprout { from { opacity: 0; transform: scale(0.1) rotate(-35deg); } }
+@keyframes clash { from { opacity: 0; transform: translateY(300px); } 30% { opacity: 1; } 60% { transform: translateY(-10px); } 78% { transform: translateY(5px); } }
+@keyframes descend { from { opacity: 0; transform: translateY(260px); } 30% { opacity: 1; } 85% { transform: translateY(-5px); } }
+@keyframes loose { 0% { opacity: 0; transform: translateY(-30px); } 20% { opacity: 1; } 50%, 56% { opacity: 1; transform: translateY(8px); animation-timing-function: linear; } 72%, 100% { opacity: 0; transform: translateY(-420px); } }
+@keyframes pulled { 0% { opacity: 0; transform: scaleY(0.6); } 20% { opacity: 1; } 50%, 56% { opacity: 1; transform: scaleY(1.08); } 57%, 100% { opacity: 0; } }
+@keyframes loosed { 0%, 56% { opacity: 0; } 57% { opacity: 1; transform: translateY(7px); } 63% { transform: translateY(-5px); } 70% { transform: translateY(3px); } 78% { transform: translateY(-1.5px); } 88%, 100% { opacity: 1; transform: none; } }
+@keyframes throw { from { opacity: 0; transform: translateY(240px); } 45% { opacity: 1; transform: translateY(-6px); } 58% { transform: rotate(2.5deg); } 72% { transform: rotate(-1.8deg); } 86% { transform: rotate(0.8deg); } }
+@keyframes eye-open { 0%, 12% { transform: scaleY(0.02); } 45% { transform: scaleY(0.55); } 56% { transform: scaleY(0.4); } }
+@keyframes flare-out { from { opacity: 0; transform: scale(0.6) rotate(-55deg); } 70% { transform: scale(1.03) rotate(-4deg); } }
+@keyframes smoulder { 0%, 25% { opacity: 0; } from { transform: scale(0.8) rotate(-80deg); } 45% { opacity: 1; } 80% { transform: rotate(3deg); } }
+@keyframes drain { to { opacity: 0.06; filter: blur(5px); transform: translateY(26px); } }
+@keyframes settle { from { opacity: 0.06; filter: blur(5px); transform: translateY(-18px); } }
+@keyframes flare { from { color: var(--ember); text-shadow: 0 0 14px var(--ember); } }
 @keyframes land { from { opacity: 0; transform: rotate(-150deg) scale(0.5); } }
 
 @media (prefers-reduced-motion: no-preference) {
   .is-summoning .circle [pathLength] { animation: ignite 0.8s ease-out both; }
   .is-summoning .c-web > * { animation-delay: 0.2s !important; }
   .is-summoning .circle .c-runes { animation-duration: 9s; }
+  #level-omen { animation: veil 0.25s both; }
+  #level-omen .level-from { animation: number-out 0.85s both; }
+  #level-omen .level-to { animation: number-in 0.4s 0.72s ease-out both; }
+  [data-omen$="uncover"] #level-omen { animation: dry 0.4s ease-in both; }
+
+  #level-omen.omen-Wizard .omen-mark { animation: climb 1.3s cubic-bezier(0.3, 0, 0.2, 1) both; }
+  #level-omen .circle [pathLength] { animation: ignite 0.6s ease-out both; }
+
+  .o-draw { stroke-dasharray: 1; animation: ignite 0.6s ease-out both; }
+  .o-brush { animation: ignite 1.1s cubic-bezier(0.65, 0, 0.15, 1) both; }
+  .o-brush + .o-brush { animation-delay: 0.12s; }
+  .o-cog { animation: cog 1.25s ease-in-out both; }
+  .o-pinion { animation: pinion 1.25s ease-in-out both; }
+  .o-axe { transform-origin: 200px 450px; animation: chop 1s ease-out both; }
+  .o-string { animation: pluck 0.9s 0.2s ease-out both; }
+  .o-sound { transform-origin: 200px 206px; animation: sound 0.6s ease-out both; }
+  .o-rays { transform-origin: 200px 200px; animation: dawn 1.3s cubic-bezier(0.15, 0.7, 0.2, 1) both; }
+  .omen-Cleric .o-rays { transform-origin: 0 0; }
+  .o-leaf { animation: sprout 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+  .o-clash { animation: clash 0.9s cubic-bezier(0.5, 0, 0.6, 1) both; }
+  .o-guard { transform-origin: 200px 200px; animation: appear 0.35s ease-out both; }
+  .o-descend { animation: descend 0.72s cubic-bezier(0.6, 0, 0.7, 1) both; }
+  .o-limb { transform-origin: 200px 262px; animation: flex 1.25s ease-out both; }
+  .o-arrow { animation: loose 1.25s ease-out both; }
+  .o-pulled { transform-origin: 200px 261px; animation: pulled 1.25s ease-out both; }
+  .o-loosed { animation: loosed 1.25s both; }
+  .o-throw { animation: throw 0.6s ease-out both; }
+  .o-eye { transform-origin: 200px 200px; animation: eye-open 1.1s ease-out both; }
+  .o-pupil { transform-origin: 200px 200px; animation: dilate 1.3s cubic-bezier(0.3, 0, 0.2, 1) both; }
+  .o-fire { animation: flare-out 1.2s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
+  .o-fire-back { animation: smoulder 1.3s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
+
+  .omen-Barbarian .omen-mark::after { animation: impact 0.5s 0.7s ease-out; }
+  .omen-Fighter .omen-mark::after { animation: impact 0.5s 0.52s ease-out; }
+  .omen-Paladin .omen-mark::after { animation: impact 0.6s 0.62s ease-out; }
+  [data-omen="Barbarian cover"] .leaf { animation: shudder 0.3s 0.7s both; }
+  [data-omen="Fighter cover"] .leaf { animation: shudder 0.25s 0.52s both; }
+
+  [data-omen="fade cover"] .sheet { animation: drain 0.7s ease-in both; }
+  [data-omen="fade uncover"] .sheet { animation: settle 0.65s ease-out both; }
+  .has-changed { animation: flare 1.8s ease-out; }
+  .feature-lead[data-gained]::after { animation: flare 1.8s ease-out; }
+
   .is-summoning .die::before { animation: tumble 0.9s cubic-bezier(0.15, 0.6, 0.3, 1); }
 
   .sheet .character-name {
@@ -683,6 +825,8 @@ a.step:hover { background: var(--rubric); color: var(--cream); }
   }
 
   .medallion strong::before { animation: land 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) backwards; }
+  .is-same-person .sheet .character-name,
+  .is-same-person .medallion strong::before { animation: none; }
 
   .medallion:nth-child(2) strong::before { animation-delay: 0.07s; }
   .medallion:nth-child(3) strong::before { animation-delay: 0.14s; }
@@ -797,6 +941,6 @@ a.step:hover { background: var(--rubric); color: var(--cream); }
   html, body { background: none; }
   .leaf { width: 100%; }
   body:not(.print-original) .leaf { padding: 0; }
-  .masthead, .colophon, .invocation, .margin-contents, #loader, body::before, body::after, .leaf::before, .leaf::after { display: none !important; }
+  .masthead, .colophon, .invocation, .margin-contents, #loader, #level-omen, body::before, body::after, .leaf::before, .leaf::after { display: none !important; }
   .feature-entry, .medallion { break-inside: avoid; }
 }

@@ -48,6 +48,7 @@ def level_stepper(level: int, address_at) -> Tag:
                     "class": "step",
                     "href": address_at(target),
                     "aria-label": title,
+                    "data-step": target - level,
                     },
                 sign,
                 )
@@ -55,7 +56,7 @@ def level_stepper(level: int, address_at) -> Tag:
     return tags.span(
             {"class": "level-stepper"},
             step(level - 1, "−", "Level down"),
-            tags.span({"class": "level-value"}, f"level {level}"),
+            tags.span({"class": "level-value", "aria-live": "polite"}, f"level {level}"),
             step(level + 1, "+", "Level up"),
             )
 

@@ -241,6 +241,13 @@
   });
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const step = event.target.closest('a[data-step]');
+    if (step && LEVEL_IN_ADDRESS.test(step.pathname)) {
+      event.preventDefault();
+      const level = Math.min(20, Math.max(1, (wanted?.level ?? shownLevel()) + Number(step.dataset.step)));
+      travel(step.href.replace(LEVEL_IN_ADDRESS, `$1${level}`), true);
+      return;
+    }
     const link = event.target.closest('a[data-summons]');
     if (!link) return;
     event.preventDefault();
@@ -248,6 +255,180 @@
     kindle('summon');
     timers.push(window.setTimeout(() => { window.location.assign(link.href); }, still.matches ? 0 : SHOWN_MS.summon));
   });
+
+  // ---- Levels: the sheet is rewritten in place, under an omen ----
+  // An omen covers the sheet, holds until the next one has been written, and
+  // then uncovers it, so it is never cut. A level gained shows the emblem of
+  // the class; a level lost drains the ink.
+  const COVER_MS = 1400;
+  const UNCOVER_MS = 600;
+  const LEVEL_IN_ADDRESS = /(\/character\/)(\d+)/;
+  let wanted = null;    // the latest level asked for, while travelling
+
+  const nap = (ms) => new Promise((wake) => { window.setTimeout(wake, ms); });
+  const shownLevel = () => Number(document.querySelector('.invocation [name="level"]').value);
+
+  async function travel(address, isNew) {
+    const isTravelling = wanted !== null;
+    wanted = { address, isNew, level: Number(address.match(LEVEL_IN_ADDRESS)[2]) };
+    document.querySelector('.level-value').textContent = document.querySelector('.level-value').textContent.replace(/\d+/, wanted.level);
+    if (isTravelling) {
+      document.querySelector('#level-omen .level-to')?.replaceChildren(wanted.level);
+      return;
+    }
+    let aim = null;
+    while (aim !== wanted) {
+      const from = shownLevel();
+      const omen = document.createElement('div');
+      omen.id = 'level-omen';
+      omen.setAttribute('aria-hidden', 'true');
+      const kind = wanted.level < from ? 'fade' : document.body.dataset.guild;
+      omen.className = `omen-${kind}`;
+      const mark = document.createElement('span');
+      mark.className = 'omen-mark';
+      // The old level gives way to the new one.
+      const number = document.createElement('b');
+      [['level-from', from], ['level-to', wanted.level]].forEach(([part, level]) => {
+        const figure = document.createElement('span');
+        figure.className = part;
+        figure.textContent = level;
+        number.append(figure);
+      });
+      if (kind === 'Wizard') mark.append(document.querySelector('#loader .circle').cloneNode(true));
+      else if (kind !== 'fade') mark.append(document.getElementById('emblem')?.content.cloneNode(true) ?? '');
+      omen.append(mark, number);
+      if (!still.matches) {
+        document.body.append(omen);
+        document.body.dataset.omen = `${kind} cover`;
+      }
+      const covered = still.matches ? null : nap(COVER_MS);
+      let next = null;
+      while (aim !== wanted) {
+        aim = wanted;
+        next = await fetch(aim.address).then((answer) => (answer.ok ? answer.text() : null), () => null);
+        if (aim === wanted) await covered;
+      }
+      if (next === null) {
+        settle();
+        window.location.assign(aim.address);
+        return;
+      }
+      rewrite(new DOMParser().parseFromString(next, 'text/html'), aim, from);
+      if (!still.matches) {
+        document.body.dataset.omen = `${kind} uncover`;
+        await nap(UNCOVER_MS);
+      }
+      if (aim !== wanted) clearOmen();
+    }
+    settle();
+  }
+
+  function clearOmen() {
+    delete document.body.dataset.omen;
+    document.getElementById('level-omen')?.remove();
+  }
+
+  function settle() {
+    clearOmen();
+    wanted = null;
+  }
+
+  // The selections as the server wrote them, to tell which ones the reader has
+  // changed since and must keep.
+  const SELECTIONS = ['species', 'char_class', 'specialization', 'background'];
+  const writtenIn = (page) => Object.fromEntries(SELECTIONS.map((name) => [
+    name, page.querySelector(`.invocation [name="${name}"] [selected]`)?.value ?? '',
+  ]));
+  let written = document.querySelector('.sheet') && writtenIn(document);
+
+  function rewrite(next, { address, isNew, level }, from) {
+    const before = rememberSheet();
+    const focused = document.activeElement?.dataset?.step;
+    document.documentElement.classList.add('is-same-person');
+    if (isNew && level !== from) window.history.pushState(null, '', address);
+    document.title = next.title;
+    ['.sheet', '.level-stepper'].forEach((part) => {
+      document.querySelector(part).replaceWith(next.querySelector(part));
+    });
+    const form = document.querySelector('.invocation').elements;
+    const rewritten = writtenIn(next);
+    form.level.value = level;
+    SELECTIONS.filter((name) => form[name].value === written[name] && rewritten[name] !== written[name]).forEach((name) => {
+      form[name].value = rewritten[name];
+      form[name].dispatchEvent(new Event('change'));
+    });
+    written = rewritten;
+    // The first and last levels have only the other step to stand on.
+    if (focused) (document.querySelector(`[data-step="${focused}"]`) ?? document.querySelector('[data-step]')).focus({ preventScroll: true });
+    markChanges(before, level === from + 1 ? `${catalogued.dataset.gained} ${level}` : null);
+    document.dispatchEvent(new Event('sheet-rewritten'));
+  }
+
+  window.addEventListener('popstate', () => {
+    if (document.querySelector('.sheet') && LEVEL_IN_ADDRESS.test(window.location.pathname)) travel(window.location.href, false);
+    else window.location.reload();
+  });
+
+  // ---- After a level: show what changed ----
+  // Every figure on the sheet under a stable name, as it was before.
+  function figures() {
+    const found = new Map();
+    document.querySelectorAll('.medallion').forEach((node) => {
+      const name = node.querySelector('.medallion-name').textContent;
+      found.set(`score ${name}`, node.querySelector('.medallion-score'));
+      found.set(`modifier ${name}`, node.querySelector('strong'));
+    });
+    document.querySelectorAll('.stat-chip').forEach((node) => {
+      found.set(`chip ${node.querySelector('.record').textContent}`, node.querySelector('.value'));
+    });
+    document.querySelectorAll('.skills-table tr, .attack-rolls-table tbody tr').forEach((row) => {
+      const table = row.closest('table').className;
+      const cells = [...row.cells];
+      const name = cells.find((cell) => /[a-z]{2}/i.test(cell.textContent));
+      cells.filter((cell) => /\d/.test(cell.textContent)).forEach((cell, index) => {
+        found.set(`${table} ${name?.textContent} ${index}`, cell);
+      });
+    });
+    return found;
+  }
+
+  function rememberSheet() {
+    const texts = (selector) => new Set([...document.querySelectorAll(selector)].map((node) => node.textContent));
+    return {
+      figures: new Map([...figures()].map(([name, node]) => [name, node.textContent])),
+      features: texts('.feature-lead'),
+      spells: texts('.known-spells li'),
+    };
+  }
+
+  function count(node, from, to) {
+    const sign = node.textContent.trim().startsWith('+') ? '+' : '';
+    const start = performance.now();
+    const tick = (now) => {
+      const part = Math.min(1, (now - start) / 900);
+      const value = Math.round(from + (to - from) * (1 - (1 - part) ** 3));
+      node.textContent = (value >= 0 ? sign : '') + value;
+      if (part < 1) window.requestAnimationFrame(tick);
+    };
+    window.requestAnimationFrame(tick);
+  }
+
+  // `gained` names the level just reached, when only one was climbed.
+  function markChanges(before, gained) {
+    figures().forEach((node, name) => {
+      const now = node.textContent;
+      if (before.figures.get(name) === now) return;
+      node.classList.add('has-changed');
+      const [was, is] = [before.figures.get(name), now].map((text) => (/^\s*[+-]?\d+\s*$/.test(text ?? '') ? Number(text) : null));
+      if (was !== null && is !== null && !still.matches) count(node, was, is);
+    });
+    document.querySelectorAll('.feature-lead').forEach((node) => {
+      if (gained && !before.features.has(node.textContent)) node.dataset.gained = gained;
+    });
+    document.querySelectorAll('.known-spells li').forEach((node) => {
+      if (!before.spells.has(node.textContent)) node.classList.add('has-changed');
+    });
+  }
 
   // ---- The margin: what each long section holds, and where the reader is ----
   const contents = [];    // [section, its nav, [[heading, its link], ...]]
@@ -309,9 +490,14 @@
     window.requestAnimationFrame(() => { isFollowing = false; followReader(); });
   }, { passive: true });
   window.addEventListener('resize', fitContents);
+  document.addEventListener('sheet-rewritten', writeContents);
   writeContents();
   document.fonts?.ready.then(fitContents);
 
   // Going back can restore a page frozen mid-ritual.
-  window.addEventListener('pageshow', (event) => { if (event.persisted) quench(); });
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    quench();
+    settle();
+  });
 })();
