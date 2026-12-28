@@ -7249,7 +7249,7 @@ def Place(lusor):
 
 	return random.choice(place)
 
-def Element(lusor):
+def Element(lusor, salt):
 	"""
 	Selects an elemental modifier for places and origins.
 	For "The Fortress of X", or "The X Fortress",this function would select the "X".
@@ -7299,10 +7299,9 @@ def Element(lusor):
 			"Blood",
 			"Spirits",
 			]
-	random.shuffle(element)
-	while True:
-		yield element[0]
-		random.shuffle(element)
+	#-- Drawn from dice of its own: the shared ones keep their place, so every
+	#-- other title stays as it was.
+	return random.Random(salt).choice(element)
 
 def Artifact(lusor):
 	artifact = []
@@ -7430,7 +7429,7 @@ def Origin(lusor):
 	place = Place(lusor)
 
 	artifact = Artifact(lusor)
-	element = Element(lusor)
+	element = Element(lusor, f"{descriptor} {rank} {place} {artifact}")
 	master = Master(lusor)
 
 	origin = []

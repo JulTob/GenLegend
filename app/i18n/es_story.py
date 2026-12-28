@@ -229,7 +229,8 @@ _TOKEN = re.compile(r"\{(\w+)(?::(\w+))?\}")
 _PIECE = re.compile(r"(\{\w+(?::\w+)?\}|~[^~]+~)")
 _SPACE = re.compile(r"\s+")
 _FREE = frozenset(("name", "full_name", "hero"))
-_FREE_END = re.compile(r"[.,;:!?«»<>\"]")
+#-- A colon inside a name, as in "Minesh:Cixci", does not end it.
+_FREE_END = re.compile(r"[.,;!?«»<>\"]|:(?!\w)")
 _LONGEST_NAME = 100
 #-- A Backstory has sentences and its heading starts like this, so a bare name is neither.
 _HEADING = "The story of "
