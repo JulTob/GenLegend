@@ -744,7 +744,7 @@ def build_npc_sheet(
                                     ),
                             ),
                     ui.h1(
-                            f"{race}: {subrace}"
+                            race if subrace == race else f"{race}: {subrace}"
                             ),
                     ui.h1(
                             f"{guild} · {background}"
