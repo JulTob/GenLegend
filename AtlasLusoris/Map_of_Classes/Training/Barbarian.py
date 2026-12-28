@@ -2,7 +2,7 @@ from ..Grimoire_of_Health  import roll_health, HIT_DIE_TABLE
 from ..Codex_of_Progression import Progression
 
 from AtlasLusoris.Grimoire_of_Features import (
-	Feature,	ApplyRandomFeats,	ApplyEpicBoon,	PrimalChampionFeat)
+	Feature,	ApplyRandomFeats,	ApplyEpicBoon)
 
 import random
 
@@ -175,6 +175,7 @@ class Barbarian(Progression):
 			feats.extend(ApplyRandomFeats(self.char, n=1))
 		# ---------------- Level 5 ----------------
 		if lvl >= 5:
+			self.char.speed += 10
 			feats.extend([
 				Feature("Extra Attack",
 					"You can attack twice instead of once whenever you take the Attack action on your turn."),
@@ -295,16 +296,6 @@ class Barbarian(Progression):
 		# ---------------- Level 19 ----------------
 		if lvl >= 19:
 			feats.extend(ApplyEpicBoon(self.char, n=1))
-		# ---------------- Level 20 ----------------
-		if lvl >= 20:
-			champ = PrimalChampionFeat()
-			features.append(champ)   # so it appears on the sheet
-			champ(self.char)         # apply the mutation immediately
-
-
-
-
-
 		if subclass == "Wildheart":
 			WILDHEART_FLAVOR = {
 					"Bear": "You carry the calm, immovable strength of the forest.",

@@ -194,14 +194,6 @@ class Monk(Progression):
 		if level >= 19:
 			character.set()
 			feats += ApplyEpicBoon(character, n=1)
-		# Level 20
-		if level >= 20:
-			from AtlasLusoris.Grimoire_of_Features import BodyAndMindFeat
-			body_and_mind = BodyAndMindFeat()
-			feats.append(body_and_mind)
-			body_and_mind(character)  # This should apply DEX+4 and WIS+4, up to 25
-
-
 		return feats
 
 class Way:

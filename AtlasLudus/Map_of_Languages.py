@@ -1283,16 +1283,21 @@ def Language(npc):
 	return f"<i> {'<br> '.join(languages)} </i>"
 
 
-all_languages = {
-		"Dwarvish", "Elvish", "Giant", "Gnomish", "Goblin", "Halfling", "Orc",
-		"Abyssal", "Celestial", "Draconic", "Deep Speech", "Infernal",
-		"Primordial", "Sylvan", "Undercommon", "Common Sign Language",
-		}
-standard_languages = {
-		"Dwarvish", "Elvish", "Giant", "Gnomish", "Goblin", "Halfling", "Orc",
-		"Common Sign Language",
-		}
-exotic_languages = all_languages.difference(standard_languages)
+STANDARD_LANGUAGES = (
+		"Common Sign Language", "Dwarvish", "Elvish", "Giant", "Gnomish",
+		"Goblin", "Halfling", "Orc",
+		)
+
+ALL_LANGUAGES = tuple(
+		sorted(
+				STANDARD_LANGUAGES
+				+ (
+					"Abyssal", "Celestial", "Draconic", "Deep Speech",
+					"Infernal", "Primordial", "Sylvan", "Undercommon",
+					)
+				)
+		)
+
 
 class Linguistics:
 	def __init__(lingua):
@@ -1302,6 +1307,9 @@ class Linguistics:
 		if language is None:
 		    return
 		    # Guard
+		if isinstance(language, Linguistics):
+			lingua.langs |= language.langs
+			return
 		if isinstance(language, str):
 			name = language.strip()
 			if name:
@@ -1324,17 +1332,24 @@ class Linguistics:
 			# Last resort: coerce to string
 			lingua.langs.add(str(language))
 
-	def AddAnyLanguage(lingua, langs=None, n = 1):
-		if langs is None:  
-			langs = all_languages
-		lang_set = langs - lingua.langs
-		if not lang_set or n <= 0:	return
-		k = min(n, len(lang_set))
-		l = lang_set.pop()
-		if l in lingua.langs: lingua.AddAnyLanguage(lang_set)
-		if l:
-			lingua.langs |= {l}
-			lingua.AddAnyLanguage(lang_set, n-1)
+	def AddAnyLanguage(lingua, dice, langs=ALL_LANGUAGES, n=1):
+		"""Learn ``n`` unknown languages from ``langs``, drawn from ``dice``."""
+		unknown = [
+				language
+				for language in langs
+				if language not in lingua.langs
+				]
+		lingua.langs.update(
+				dice.sample(
+						unknown,
+						min(
+								n,
+								len(
+										unknown
+										),
+								),
+						)
+				)
 
 
 	def AsListHTML(linguistics):
@@ -1360,15 +1375,6 @@ class Linguistics:
 		return linguistics.AsHTML()
 
 
-def choose_new_languages(known: set, options: set, n: int) -> set:
-	"""
-	Choose up to n new languages from options, ignoring already known ones.
-	"""
-	available = options.difference(known)
-		# set difference
-	num_choices = min(n, len(available))
-	return set(random.sample(available, num_choices)) if available and n > 0 else set()
-
 def Character_Languages(char):
 	"""
 	Build and return a Linguistics object representing all language choices.
@@ -1391,12 +1397,27 @@ def Character_Languages(char):
 	if char == "Goliath":	ling.Add("Giant")
 	if char == "Aasimar":	ling.Add("Celestial")
 
+	def Learn(reason, langs=ALL_LANGUAGES, n=1):
+		ling.AddAnyLanguage(
+				char.Dice_Bag(
+						f"languages.{reason}",
+						namespace="GenLegendLudus",
+						),
+				langs,
+				n,
+				)
+
 	# 3. Class languages
 	if char == "Rogue":
 		ling.Add("Thieves' Cant")
-		ling.AddAnyLanguage(all_languages)
-	if char == "Druid":		ling.Add("Druidic")
-	if char == "Ranger" and char >= 2:  ling.AddAnyLanguage(all_languages,2)
+		Learn("rogue")
+	if char == "Druid":
+		ling.Add("Druidic")
 
-	ling.AddAnyLanguage(standard_languages)
-	return ling  # Return the Linguistics object itself
+	Learn("standard", STANDARD_LANGUAGES)
+
+	# 4. Languages learned later never displace the ones known from level 1.
+	if char == "Ranger" and char.level >= 2:
+		Learn("ranger", n=2)
+
+	return ling

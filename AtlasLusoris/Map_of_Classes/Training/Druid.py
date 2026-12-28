@@ -6,7 +6,6 @@ from random import choice, sample
 import random
 from typing import List
 from AtlasLusoris.Map_of_Classes.Scroll_of_Constants import SUBCLASSES
-from AtlasActorLudi.Grimoire_of_Skills import Skill
 class Druid(Progression):
 	HIT_DIE = 8
 
@@ -16,25 +15,6 @@ class Druid(Progression):
 		subclass = character.Subclass or choice(SUBCLASSES["Druid"])
 		if level >= 2:
 			roll_health(character)
-
-		if level >= 1:
-
-			if random.choice([True,False]):
-				feats.append(Feature("Primal Order: Magician",
-					"""You learnt one extra cantrip.
-					Your Wisdom modifier (min +1) is added to Arcana or Nature checks.""",
-					"Class: Druid"))
-				character.Primal_Order = "Magician"
-				character.skills.Nature.bonus = Skill('Nature', character.AS.INT , character.proficiency_bonus + character.AS.WIS)
-				character.skills.Arcana.bonus = Skill('Arcana', character.AS.INT , character.proficiency_bonus + character.AS.WIS)
-
-			else:
-				feats.append(Feature("Primal Order: Warden",
-					"Trained for battle, you gain proficiency with Martial weapons and training with Medium armor.",
-					"Class: Druid"))
-				character.skills.Martial_Weapons.set_proficiency()
-				character.skills.Medium.set_proficiency()
-				character.Primal_Order = "Warden"
 
 		if level >= 2:
 			feats.append(Feature("Wild Companion",
@@ -48,13 +28,14 @@ class Druid(Progression):
 
 			uses = 2 + (1 if level >= 6 else 0) + (1 if level >= 17 else 0)
 
-			cr = "1:4"
+			cr = "1/4"
+			known_forms = "four"
 			fly = False
 			if level >= 4:
-				known_forms = 6
+				known_forms = "six"
 				cr = "1/2"
 			if level >= 8:
-				known_forms = 8
+				known_forms = "eight"
 				cr = "1"
 				fly = True
 			canSpells = "can't"
@@ -76,7 +57,7 @@ class Druid(Progression):
 				"""))
 			feats.append(Feature("Known Forms of Wild Shape",
 				f"""
-				You know four Beast forms for Wild Shapes
+				You know {known_forms} Beast forms for Wild Shapes
 				chosen from among Beast stat blocks that have a
 				maximum Challenge Rating of {cr}.
 				{'You can adopt a form that has a Fly Speed.' if fly else ''}
@@ -289,13 +270,6 @@ class Druid(Progression):
 				Add your Wisdom modifier to the damage you deal with any Druid cantrip.
 				""",
 				"Class: Druid"))
-				if level >= 15:
-					feats.append(Feature(f"Elemental Fury: Potent Spellcasting.",
-						f"""
-						The might of the elements flows through you.
-						Add your Wisdom modifier to the damage you deal with any Druid cantrip.
-						""",
-						"Class: Druid"))
 			else:
 				nd = 1
 				if level >= 15: nd = 2

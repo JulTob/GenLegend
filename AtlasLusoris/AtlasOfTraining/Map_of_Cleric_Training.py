@@ -10,6 +10,7 @@ from __future__ import annotations
 import random
 
 from AtlasLusoris.TrainingKit import Make_Training
+from AtlasLusoris.TrainingKit import Wisdom_Check_Bonus
 from AtlasVenustas import Chip
 
 
@@ -29,25 +30,6 @@ def _rank(
 			char,
 			GUILD,
 			)
-
-
-def _wis_mod(
-		char,
-		) -> int:
-	score = int(
-		getattr(
-			getattr(
-				char,
-				"AS",
-				None,
-				),
-			"WIS",
-			10,
-			) or 10
-		)
-	return (
-		score - 10
-		) // 2
 
 
 def _channel_uses(
@@ -296,32 +278,10 @@ def _apply_divine_order(
 		return
 
 	# Thaumaturge: Wis mod (min +1) to Intelligence (Arcana or Religion) checks.
-	bonus = max(
-		1,
-		_wis_mod(
-			char
-			),
-		)
-	char.thaumaturge_check_bonus = bonus
-	for skill_name in (
+	char.wisdom_checks = (
 			"Arcana",
 			"Religion",
-			):
-		skill = getattr(
-			skills,
-			skill_name,
-			None,
 			)
-		if skill is None:
-			continue
-		prior = int(
-			getattr(
-				skill,
-				"flat_bonus",
-				0,
-				) or 0
-			)
-		skill.flat_bonus = prior + bonus
 
 
 def _divine_order_entry(
@@ -336,18 +296,9 @@ def _divine_order_entry(
 			"\n\n**Protector.** Trained for battle, you gain proficiency with "
 			"Martial weapons and training with Heavy armor."
 			)
-	bonus = getattr(
-		char,
-		"thaumaturge_check_bonus",
-		None,
+	bonus = Wisdom_Check_Bonus(
+		char
 		)
-	if bonus is None:
-		bonus = max(
-			1,
-			_wis_mod(
-				char
-				),
-			)
 	return (
 		"\n\n**Thaumaturge.** You know one extra cantrip from the Cleric spell "
 		"list. In addition, your mystical connection to the divine gives you a "

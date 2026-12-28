@@ -1,9 +1,7 @@
 # AtlasLusoris/Grimoire_of_Features.py
 # from AtlasLusoris.Grimoire_of_Features import Feature
-from dataclasses import dataclass
 import app.random as random
-from dataclasses import dataclass, field
-from typing import Callable, Optional, Any
+from typing import Optional
 ABILITY_NAMES = {
 	"STR": "Strength",  "DEX": "Dexterity", "CON": "Constitution",
 	"INT": "Intelligence", "WIS": "Wisdom", "CHA": "Charisma",
@@ -328,7 +326,7 @@ def BuildAvailableFeats(char):
 	if char.abilities.STR < 19 and (IsStrong):
 		yield Feat("Increased Strength", 		add_strength, 		"You gain +2 Strength.")
 	if char.abilities.INT < 19 and (IsIntelligent):
-		yield Feat("Increased Intellicence", 	add_intelligence, 	"You gain +2 Intelligence.")
+		yield Feat("Increased Intelligence", 	add_intelligence, 	"You gain +2 Intelligence.")
 	if char.abilities.CHA < 19 and IsCharismatic:
 		yield Feat("Increased Charisma", 		add_charisma, 		"You gain +2 Charisma.")
 	if char.abilities.WIS < 19 and IsWise:
@@ -825,50 +823,6 @@ def add_new_weapon_mastery(char):
 	print(f"Gained Weapon Mastery: {name}")
 	return feat
 
-def _raise_stat(char, key: str, amount: int = 4):
-	"""Increase char.abilities.KEY by <amount>, capping at 25."""
-	new_val = min(getattr(char.abilities, key) + amount, 25)
-	setattr(char.abilities, key, new_val)
-
-	# keep char.stats dict (if present) in sync
-	if hasattr(char, "stats"):
-		full = {
-			"STR": "Strength",
-			"DEX": "Dexterity",
-			"CON": "Constitution",
-			"INT": "Intelligence",
-			"WIS": "Wisdom",
-			"CHA": "Charisma",
-		}[key]
-		char.stats[full] = new_val
-
-def PrimalChampionFeat():
-	return Feat(
-		name="Primal Champion",
-		apply=lambda c: (_raise_stat(c, "STR"), _raise_stat(c, "CON")),
-		description="Strength and Constitution each increase by 4, up to a maximum of 25.",
-		source="Class: Barbarian",
-		level=20,
-	)
-
-def BodyAndMindFeat():
-	"""
-	Monk 20th-level capstone: Increase Dexterity and Wisdom by 4, to a maximum of 25.
-	"""
-	def _apply(char):
-		print(f"Before Body and Mind: DEX={char.abilities.DEX}, WIS={char.abilities.WIS}")
-		raise_stat(char, "DEX", 4, cap=25)
-		raise_stat(char, "WIS", 4, cap=25)
-		print(f"After Body and Mind: DEX={char.abilities.DEX}, WIS={char.abilities.WIS}")
-	return Feat(
-		name="Body and Mind",
-		apply=_apply,
-		description="You have developed your body and mind to new heights. "
-					"Your Dexterity and Wisdom scores increase by 4, to a maximum of 25.",
-		source="Class: Monk",
-		level=20,
-	)
-
 # Ratial Features
 def HealingHands():
 	def apply(char):
@@ -909,180 +863,6 @@ def LightBearer():
 			) ,
 		source="Species Feature"
 	)
-
-
-
-@dataclass
-class Invocation(Feature):
-	condition: Optional[Callable[[Any], bool]] = None
-	pact_required: Optional[str] = None
-	apply: Callable[[Any], None] = field(default_factory=lambda: (lambda c: None))  # Always a no-op by default
-
-	def __init__(
-		self,
-		name: str,
-		level: int = 2,
-		description: str = "",
-		source: str = "Warlock Invocation",
-		condition: Optional[Callable[[Any], bool]] = None,
-		pact_required: Optional[str] = None,
-		apply: Optional[Callable[[Any], None]] = None,
-	):
-		super().__init__(
-			name=name,
-			description=description,
-			apply=apply,
-			source=source,
-			level=level,
-			)
-		self.condition = condition
-		self.pact_required = pact_required
-		# Always a callable; avoids bugs!
-		self.apply = apply if apply is not None else (lambda c: None)
-
-	def is_valid_for(self, character) -> bool:
-		if self.condition and not self.condition(character):
-			return False
-		if self.pact_required and self.pact_required != getattr(character, "pact", None):
-			return False
-		return True
-
-	def __call__(self, character):
-		# Will never crash: always a callable!
-		self.apply(character)
-
-	def __str__(self):
-		return self.html()
-
-	def html(self):
-		s = f"""<div class="npc-textbox" style="grid-column: span 1;">"""
-		s += f"""<h2 style="font-family: 'Iglesia'; font-size: 2.1em;">{self.name}</h2>"""
-		#s += f" <sub>{self.source}</sub>" if self.source else ""
-		s += f"<br>{self.description}"
-		s += f"""</div>"""
-		return s
-
-def InvAgonizingBlast():
-	return Invocation(
-		name="Agonizing Blast",
-		level=2,
-		description=(
-			"Choose one of your known Warlock cantrips that deals damage. "
-			"You can add your Charisma modifier to that spell's damage rolls."
-		),
-		condition=lambda c: getattr(c, "level", 0) >= 2 and "Warlock" in c.char_class,
-		apply=None  # Just a feature for the sheet
-	)
-
-def InvArmorOfShadows():
-	from AtlasMagia.Lodge_of_Spells import MageArmor
-	return Invocation(
-		name="Armor of Shadows",
-		level=2,
-		description= f"""
-			You can cast Mage Armor on yourself at will, without expending a spell slot.
-			<div class="spell">{MageArmor}</div>
-			""",
-		condition=lambda c: "Warlock" in c.char_class,
-		apply=None
-	)
-
-def InvAscendantStep():
-	from AtlasMagia.Lodge_of_Spells import Levitate
-	return Invocation(
-		name="Ascendant Step",
-		level=5,
-		description=f"""You can cast Levitate on yourself at will, no slot. <div class="spell">{Levitate}</div>""",
-		condition=lambda c: getattr(c, "level", 0) >= 5 and "Warlock" in c.char_class,
-		apply=lambda c: None
-	)
-
-def InvDevilsSight():
-	def apply(c):
-		# For printout, set the character's darkvision/range if relevant
-		if hasattr(c, "senses"):
-			pass
-	return Invocation(
-		name="Devil's Sight",
-		level=2,
-		description=(
-			"You can see normally in darkness (magical and nonmagical) to a range of 120 feet."
-		),
-		condition=lambda c: getattr(c, "level", 0) >= 2 and "Warlock" in c.char_class,
-		apply=apply,
-	)
-
-def InvFiendishVigor():
-	from AtlasMagia.Lodge_of_Spells import FalseLife
-	return Invocation(
-		name="Fiendish Vigor",
-		level=2,
-		description= f"""
-			You can cast False Life on yourself at will. Always max HP on False Life.<br> <div class="spell">{FalseLife}</div>
-			""",
-		condition=lambda c: getattr(c, "level", 0) >= 2 and "Warlock" in c.char_class,
-		apply=lambda c: None
-	)
-
-def InvEldritchMind():
-	return Invocation(
-		name="Eldritch Mind",
-		level=2,
-		description="You have advantage on Constitution saving throws you make to maintain concentration on a spell.",
-		condition=lambda c: "Warlock" in c.char_class,
-		apply=lambda c: None,  # No mutation, just a sheet feature
-	)
-
-def InvPactOfTheBlade():
-	return Invocation(
-		name="Pact of the Blade",
-		level=2,
-		description="Conjure/bond a pact weapon as a bonus action; use CHA for attack/damage.",
-		condition=lambda c: "Warlock" in c.char_class,
-		pact_required="Blade",
-		apply=lambda c: None
-	)
-
-def InvPactOfTheChain():
-	return Invocation(
-		name="Pact of the Chain",
-		level=2,
-		description="Learn Find Familiar; cast at will; access special forms.",
-		condition=lambda c: "Warlock" in c.char_class,
-		pact_required="Chain",
-		apply=lambda c: None
-	)
-
-def InvPactOfTheTome():
-	return Invocation(
-		name="Pact of the Tome",
-		level=2,
-		description="Book of Shadows (3 cantrips + 2 ritual spells from any list, not already prepared).",
-		condition=lambda c: "Warlock" in c.char_class,
-		pact_required="Tome",
-		apply=lambda c: None
-	)
-
-
-def BuildAvailableInvocations(char):
-	# Return all invocations char qualifies for
-	invocations = [
-		InvAgonizingBlast(),
-		InvArmorOfShadows(),
-		InvAscendantStep(),
-		InvDevilsSight(),
-		InvFiendishVigor(),
-		InvEldritchMind(),
-		InvPactOfTheBlade(),
-		InvPactOfTheChain(),
-		InvPactOfTheTome(),
-		]
-	for inv in invocations:
-		if inv.is_valid_for(char):
-			yield inv
-
-
-
 
 
 

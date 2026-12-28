@@ -210,7 +210,10 @@ class Character(Character_Skeleton):
 		Resolve_Order_Features(
 				char
 				)
+		learned = getattr(char, "languages", None)
 		char.languages = Character_Languages(char)
+		# What the Background taught before the sheet had a language line.
+		char.languages.Add(learned)
 		char.lineage = getattr(
 				char,
 				"lineage",
@@ -263,6 +266,8 @@ class Character(Character_Skeleton):
 		char.features = unique
 
 		char.skills.sync_with_abilities(char.AS)
+		from AtlasLusoris.TrainingKit import Settle_Wisdom_Checks
+		Settle_Wisdom_Checks(char)
 		char.other_proficiencies = get_other_proficiencies(char.skills, char)
 		# AC stays DERIVED from what is equipped, so an artifact's bonus is
 		# summed rather than written over the natural formula.

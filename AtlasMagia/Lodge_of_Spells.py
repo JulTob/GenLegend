@@ -4143,7 +4143,7 @@ The spell doesn't enable plants to uproot themselves and move about, but they ca
 <br>
 If a Plant creature is in the area, you can communicate with it as if you shared a common language.
 			""")
-	FountofMoonlight = Spell("Fount of Moonlight", 3,
+	FountofMoonlight = Spell("Fount of Moonlight", 4,
 			school="Evocation",
 			casting_time="Action",
 			ranges = "Self",

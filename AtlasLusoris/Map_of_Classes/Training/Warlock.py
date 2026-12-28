@@ -3,7 +3,6 @@ from ..Codex_of_Progression import Progression
 
 from AtlasLusoris.Grimoire_of_Features import (
 	Feature,
-	BuildAvailableInvocations,
 	ApplyRandomFeats,
 	ApplyEpicBoon
 	)
@@ -18,30 +17,6 @@ class Warlock(Progression):
 
 	HIT_DIE = 8
 
-	@staticmethod
-	def warlock_invocations_known(level):
-		# These tables match 2024 PHB progression
-		if level <= 1: return 1
-		if level < 5: return 3
-		if level < 7: return 5
-		if level < 9: return 6
-		if level <= 11: return 7
-		if level <= 14: return 8
-		if level < 17: return 9
-		return 10
-
-	def prepare_invocations(self):
-		n = Warlock.warlock_invocations_known(self.character.level)
-		available = list(BuildAvailableInvocations(self.character))
-		chosen = random.sample(available, min(n, len(available)))
-
-		self.character.invocations = []
-
-		# Here is the magic:
-		for inv in chosen:
-			inv(self.character)  # applies effect if needed
-			self.character.invocations.append(inv)
-
 	def features(self, character):
 		features = []
 		# Assign subclass if not already set
@@ -52,7 +27,6 @@ class Warlock(Progression):
 			subclass = character.Subclass
 
 		level = character.level
-		n_inv = Warlock.warlock_invocations_known(level)
 
 
 		# Level 1:
@@ -658,6 +632,15 @@ finish 1d4 long rests.
 """,
 					"Class: Warlock"))
 
+		# Before the increases and the Boon, so nothing learned at level 19 can
+		# change what an Invocation of level 2 taught.
+		from AtlasLusoris.InvocationKit import Apply_Warlock_Invocations
+		Apply_Warlock_Invocations(character)
+
+		for asi_level in (4, 8, 12, 16):
+			if level >= asi_level:
+				features.extend(ApplyRandomFeats(character, n=1))
+
 		if level >= 19:
 			feats = ApplyEpicBoon(character)
 			features.extend(feats)
@@ -666,12 +649,5 @@ finish 1d4 long rests.
 			features.append(Feature("Eldritch Master", 
 				"""When you use your Magical Cunning feature, you regain all your expended Pact Magic spell slots.""",
 				"Class: Warlock"))
-
-		self.prepare_invocations()
-		features.extend(getattr(character, "invocations", []))
-
-		for asi_level in [4,8,12,16,19]:
-			if level >= asi_level:
-				features.extend(ApplyRandomFeats(character, n=1))
 
 		return features
