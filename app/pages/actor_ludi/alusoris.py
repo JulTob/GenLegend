@@ -69,6 +69,11 @@ def _controls(race: str | None, guild: str | None, background: str | None, level
                     " ", t("path, once"), " ", choice("npc_background", "Background", NONPLAYER_BACKGROUND_CHOICES, background),
                     *((", ", t("risen to"), " ", stepper) if stepper else ()),
                     ),
+            tags.p(
+                    {"class": "for-the-master"},
+                    t("For the Dungeon Master. Playing one yourself?"), " ",
+                    tags.a({"href": local("/character")}, t("Summon a Character instead")), ".",
+                    ),
             tags.input(type="hidden", name="level", value=level),
             seal_button("Reroll NPC"),
             )

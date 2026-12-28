@@ -416,6 +416,7 @@ body::after {
 }
 
 .invocation p { margin: 0; }
+.invocation .for-the-master { font-size: 0.95rem; }
 .invocation .share { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.6rem; font-size: 0.95rem; }
 
 .level-stepper { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
