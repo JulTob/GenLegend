@@ -251,6 +251,7 @@ _ERASED = {
         "heroic_class": "aventurero|Aventureros",
         "hometown": "su hogar",
         "kingdom": "m Reino",
+        "fantasy_full_name": "local",
         "metal": "metal",
         "nation": "m Reino",
         "noble_house": "sus mayores",

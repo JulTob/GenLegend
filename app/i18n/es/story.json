@@ -1184,7 +1184,7 @@ null
 ],
 [
 "A traveler from beyond the {kingdom}, {hero} journeys across realms. {Archetype}",
-"Venido de más allá de {kingdom:the}, el viaje de {hero} atraviesa los reinos. {Archetype}"
+"Desde más allá de {kingdom:the}, el viaje de {hero} atraviesa los reinos. {Archetype}"
 ],
 [
 "Once a mighty {godlike_entity}, {full_name} was cast down and bound into a fragile mortal form: a newborn {species}. With no memory of that former glory, {name} is haunted by cryptic dreams and flashes of impossible power. {Archetype} Yet as {name} grows in power, the presence of the {godlike_entity} stirs within the mortal body. The echoes of power are never truly silent.",
@@ -2512,7 +2512,7 @@ null
 ],
 [
 "Abandoning the {faction} and adopting the title of {hero}, {name} now strikes alone, ready to be the deadly weapon the {kingdom} needs.",
-"Tras dejar las filas de {faction:the} y adoptar el título de {hero}, {name} golpea ahora en solitario, con la voluntad de ser el arma letal que {kingdom:the} necesita."
+"Tras dejar las filas de {faction:the} y adoptar el título de {hero}, {name} golpea ahora en solitario, con la voluntad de ser el arma letal que hace falta en {kingdom:the}."
 ],
 [
 "Innately connected to the magic of the {magic_realm}, {name} is a young {species} who {MagicPower}.",
@@ -4212,7 +4212,7 @@ null
 ],
 [
 "earn the respect of the famous professor {fantasy_full_name}",
-"ganarse el respeto de {fantasy_full_name}, eminencia de renombre"
+"ganarse el respeto de la célebre eminencia {fantasy_full_name}"
 ],
 [
 "find the the Vanished Library, and a specific tome it contains.",
@@ -5638,7 +5638,7 @@ null
 ],
 [
 "Book Lodge",
-"m Libro de a Bordo"
+"m Libro de la Logia"
 ],
 [
 "Captain’s Log",

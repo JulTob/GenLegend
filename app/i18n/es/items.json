@@ -26,7 +26,7 @@
 "tools": {
 "Alchemist's Supplies": "Suministros de alquimista", "Brewer's Supplies": "Suministros de cervecero",
 "Calligrapher's Supplies": "Suministros de calígrafo", "Painter's Supplies": "Suministros de pintor",
-"Woodworker's Tools": "Herramientas de carpintero", "Carpenter's Tools": "Herramientas de carpintero",
+"Woodworker's Tools": "Herramientas de ebanista", "Carpenter's Tools": "Herramientas de carpintero",
 "Woodcarver's Tools": "Herramientas de tallista", "Cartographer's Tools": "Herramientas de cartógrafo",
 "Navigator's Tools": "Herramientas de navegante", "Cobbler's Tools": "Herramientas de zapatero",
 "Cook's Utensils": "Utensilios de cocinero", "Glassblower's Tools": "Herramientas de soplador de vidrio",
@@ -57,7 +57,7 @@
 },
 "goods": {
 "Backpack": "Mochila", "Ball Bearings": "Bolas de acero", "Bedroll": "Petate", "Bell": "Campanilla", "Blanket": "Manta",
-"Book": "Libro", "Bullseye Lantern": "Linterna sorda", "Caltrops": "Abrojos", "Candle": "Vela",
+"Book": "Libro", "Bullseye Lantern": "Linterna de ojo de buey", "Caltrops": "Abrojos", "Candle": "Vela",
 "Map or Scroll Case": "Estuche para mapas o pergaminos", "Chest": "Cofre", "Fine Clothes": "Ropas finas",
 "Costume": "Disfraz", "Crowbar": "Palanca", "Holy Water": "Agua bendita", "Hooded Lantern": "Linterna con capucha",
 "Ink": "Tinta", "Ink Pen": "Pluma de escribir", "Lamp": "Lámpara", "Mirror": "Espejo", "Oil": "Aceite", "Paper": "Papel",
@@ -71,7 +71,7 @@
 "Cloak of Protection": "Capa de protección", "Ring of Protection": "Anillo de protección",
 "Bracers of Defense": "Brazales de defensa", "Boots of Striding": "Botas de zancadas",
 "Amulet of Health": "Amuleto de salud", "Circlet of Insight": "Diadema de lucidez",
-"Brooch of Shielding": "Broche escudo", "Bag of Holding": "Bolsa de contención", "Goggles of Night": "Anteojos de la noche",
+"Brooch of Shielding": "Broche de escudo", "Bag of Holding": "Bolsa de contención", "Goggles of Night": "Anteojos de la noche",
 "Gauntlets of Might": "Guanteletes de poderío",
 "Potion of Healing": "Poción de curación", "Potion of Greater Healing": "Poción de curación mayor",
 "Antitoxin": "Antitoxina", "Oil Flask": "Frasco de aceite", "Scroll of Protection": "Pergamino de protección",
