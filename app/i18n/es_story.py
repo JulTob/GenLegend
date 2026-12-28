@@ -188,11 +188,14 @@ def _origin(phrase: str) -> str | None:
 
 def _ranked(phrase: str) -> tuple[str, str] | None:
     """A rank, alone or after its descriptor: gender and Spanish."""
+    #-- A whole rank first: "high priest" is not a tall priest.
+    if phrase in _RANKS:
+        return _noun(_RANKS[phrase])
     for descriptor, rank in _splits(phrase):
         if descriptor in _DESCRIPTORS and rank in _RANKS:
             gender, text = _noun(_RANKS[rank])
             return gender, f"{text} {_agreeing(_DESCRIPTORS[descriptor], gender)}"
-    return _noun(_RANKS[phrase]) if phrase in _RANKS else None
+    return None
 
 
 @lru_cache(maxsize=512)

@@ -109,7 +109,7 @@
  "Verbal, Somatic, Material (a ranged weapon worth at least {0} sp)": "Verbal, Somático, Material (un arma a distancia que valga al menos {0} pp)",
  "You launch a spray of spectral missiles that deals {0}d{1} damage of the weapon's type to creatures in a wide cone, Dexterity half.": "Lanzas una rociada de proyectiles espectrales que inflige {0}d{1} de daño del tipo del arma a las criaturas en un amplio cono; una salvación de Destreza lo reduce a la mitad.",
  "Magic Initiate (Cleric).": "Iniciado en la magia (clérigo).",
- "Two cantrips and one {0}st-level spell from the Cleric list; cast the {1}st-level spell once without a slot per Long Rest.": "Dos trucos y un conjuro de nivel {0} de la lista de clérigo; puedes lanzar el conjuro de nivel {1} una vez por descanso largo sin gastar espacio de conjuro.",
+ "Two cantrips and one {0}st-level spell from the Cleric list; cast the {1}st-level spell once without a slot per Long Rest.": "Dos trucos y un conjuro de nivel {0} de la lista de clérigo; puedes lanzar el conjuro de nivel {1} una vez por descanso largo sin gastar un espacio de conjuro.",
  "You have proficiency in Religion.": "Tienes competencia en Religión.",
  "Improved Defender.": "Defensor mejorado.",
  "Arcane Jolt damage and healing both increase to <strong>{0}d{1}</strong>. Your Steel Defender gains a +{2} bonus to AC. Whenever your Steel Defender uses its Deflect Attack, the attacker takes {3}d{4} + your Intelligence modifier Force damage.": "Tanto el daño como la curación de Sacudida arcana aumentan a <strong>{0}d{1}</strong>. Tu defensor de acero obtiene un bonificador de +{2} a la CA. Cada vez que tu defensor de acero usa Desviar ataque, el atacante sufre {3}d{4} + tu modificador por Inteligencia de daño de fuerza.",
