@@ -13,29 +13,6 @@ from app.publish_scope import PLAYER_ONLY_PUBLISH
 
 STATIC_PATH = Path(__file__).resolve().parent / "static"
 
-FONTS_URL = "https://fonts.googleapis.com/css2?" + "&".join(
-        f"family={family}"
-        for family in (
-            "Cinzel:wght@600",
-            "Eagle+Lake",
-            "IM+Fell+DW+Pica:ital@0;1",
-            "IM+Fell+DW+Pica+SC",
-            "IM+Fell+Double+Pica+SC",
-            "IM+Fell+English+SC",
-            "IM+Fell+French+Canon+SC",
-            "IM+Fell+Great+Primer:ital@0;1",
-            "IM+Fell+Great+Primer+SC",
-            "Grenze+Gotisch:wght@500",
-            "Manufacturing+Consent",
-            "Spectral+SC:wght@400;600;700",
-            "UnifrakturMaguntia",
-            )
-        ) + "&display=swap"
-
-#-- The Fell types' old-style 1 reads as a capital I, so "12" looks like "I2".
-#-- This face carries figures only and stands first in their stacks.
-FIGURES_URL = "https://fonts.googleapis.com/css2?family=Spectral:ital@0;1&text=0123456789%2B&display=swap"
-
 NAVIGATION = (
         ("Home", "/"),
         ("Character", "/character"),
@@ -64,10 +41,7 @@ def _head(title: str) -> Tag:
             tags.meta(name="viewport", content="width=device-width, initial-scale=1"),
             tags.title(title),
             tags.link(rel="icon", type="image/svg+xml", href=static_url("img/wax.svg")),
-            tags.link(rel="preconnect", href="https://fonts.googleapis.com"),
-            tags.link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin=""),
-            tags.link(rel="stylesheet", href=FONTS_URL),
-            tags.link(rel="stylesheet", href=FIGURES_URL),
+            tags.link(rel="stylesheet", href=static_url("fonts.css")),
             tags.link(rel="stylesheet", href=static_url("style.css")),
             *(tags.script(src=static_url(name), defer="") for name in SCRIPTS),
             )
