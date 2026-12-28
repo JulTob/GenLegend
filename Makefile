@@ -43,6 +43,11 @@ smoke-player: setup
 replay-player: setup
 	$(VENV_PYTHON) scripts/verify_player_replay.py
 
+# How much of the sheet the Spanish catalogue knows; fails below 95%.
+.PHONY: verify-spanish
+verify-spanish: setup
+	$(VENV_PYTHON) scripts/verify_spanish.py
+
 # The Aasimar page is locked and owns its code.  This proves the code still
 # agrees with it; if it fails, the page is right.
 verify-aasimar: setup

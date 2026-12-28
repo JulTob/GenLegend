@@ -63,6 +63,10 @@ jobs:
       - name: Sweep
         run: make sweep-player
 
+      # New or reworded sheet text needs its Spanish: see app/i18n/es/README.md.
+      - name: Spanish
+        run: make verify-spanish
+
   # Not configured and half configured are different things, and the job
   # treats them differently.
   #

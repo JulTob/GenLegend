@@ -9,12 +9,17 @@ and numbers folded to {0}, {1}... A key may also hold slots for the values that
 change from one Character to the next (`es_templates`). Text the generator
 composes from random pieces cannot be listed, so `es_story` and `es_items`
 translate it by pattern. What is left is tried piece by piece, and a block
-nobody knows stays in English.
+nobody knows stays in English, with a debug line in this module's log.
+
+The catalogue is read once and every lookup is cached for the life of the
+process: restart the server after editing it. The caches hold Spanish only, so
+a third language would need the language in their keys.
 """
 
 from __future__ import annotations
 
 import json
+import logging
 import re
 from collections.abc import Callable
 from contextvars import ContextVar
@@ -30,6 +35,8 @@ from htmltools import Tag
 
 ENGLISH = "en"
 SPANISH = "es"
+
+_log = logging.getLogger(__name__)
 
 _language: ContextVar[str] = ContextVar("language", default=ENGLISH)
 _path: ContextVar[str] = ContextVar("path", default="/")
@@ -71,7 +78,9 @@ class Language_Prefix:
                         "raw_path": _without_prefix(scope.get("raw_path"), path),
                         }
             _language.set(language)
-            _path.set(scope.get("raw_path", scope["path"].encode()).decode("latin-1").split("?")[0])
+            address = scope.get("raw_path", scope["path"].encode()).decode("latin-1").split("?")[0]
+            query = scope.get("query_string", b"").decode("latin-1")
+            _path.set(f"{address}?{query}" if query else address)
         await self.wrapped_app(scope, receive, send)
 
 
@@ -221,6 +230,7 @@ def _translated_run(source: str) -> str:
             plain.append(unescape(piece))
     found = _spanish(re.sub(r"\s+", " ", "".join(plain)).strip())
     if found is None:
+        _log.debug("No Spanish for: %s", source)
         return source
 
     #-- Give the inline tags their attributes back, in order.
