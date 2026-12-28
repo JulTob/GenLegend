@@ -20,13 +20,12 @@ def Language(npc):
 	Substracting the inteligence modifier of the npc represents a
 		higher (or lower) chance of knowing more languages than the average.
 	"""
+	from AtlasActorLudi.AtlasAlusoris.Map_of_Archetypes import Identity_Names
 	race = npc.race
-	archetype = npc.archetype
+	identity = Identity_Names(npc)
 	INT = npc.ability_scores.int_mod
 	if race == "":
 		race = "base"
-	if archetype == "":
-		archetype = "base"
 
 	languages = []
 
@@ -629,7 +628,7 @@ def Language(npc):
 			add_language(languages, lang, chance,INT)
 
 	# BACKGROUNDS
-	if archetype == "base":
+	if not identity:
 		langs = {
 			"Common": 1,
 			"Dwarvish": 20,
@@ -651,7 +650,7 @@ def Language(npc):
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
 
-	if archetype == "Druid":
+	if "Druid" in identity:
 		langs = {
 			"Common": 1,
 			"Druidic":1,
@@ -675,7 +674,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Bandit":
+	if "Bandit" in identity:
 		langs = {
 			"Common": 1,
 			"Dwarvish": 20,
@@ -697,7 +696,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Bard":
+	if "Bard" in identity:
 		langs = {
 			"Common": 1,
 			"Dwarvish": 6,
@@ -718,7 +717,7 @@ def Language(npc):
 		}
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Berserker":
+	if "Berserker" in identity:
 		langs = {
 			"Common": 	5,
 			"Dwarvish": 6,
@@ -740,7 +739,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Charlatan":
+	if "Charlatan" in identity:
 		langs = {
 			"Common": 1,
 			"Dwarvish": 6,
@@ -762,7 +761,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Cultist":
+	if "Cultist" in identity:
 		langs = {
 			"Common": 3,
 			"Dwarvish": 20,
@@ -784,7 +783,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Criminal":
+	if "Criminal" in identity:
 		langs = {
 			"Common": 5,
 			"Thieve's Cant":1,
@@ -807,7 +806,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Expert":
+	if "Expert" in identity:
 		langs = {
 			"Common": 1,
 			"Dwarvish": 5,
@@ -829,7 +828,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Explorer":
+	if "Explorer" in identity:
 		langs = {
 			"Common": 1,
 			"Dwarvish": 4,
@@ -851,7 +850,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Fighter":
+	if "Fighter" in identity:
 		langs = {
 			"Common": 20,
 			"Dwarvish": 20,
@@ -873,7 +872,7 @@ def Language(npc):
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
 
-	if archetype == "Healer":
+	if "Healer" in identity:
 		langs = {
 			"Common": 5,
 			"Dwarvish": 20,
@@ -895,7 +894,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Hero":
+	if "Hero" in identity:
 		langs = {
 			"Common": 2,
 			"Dwarvish": 20,
@@ -917,7 +916,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Hunter":
+	if "Hunter" in identity:
 		langs = {
 			"Common": 10,
 			"Dwarvish": 20,
@@ -939,7 +938,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Knight":
+	if "Knight" in identity:
 		langs = {
 			"Common": 2,
 			"Dwarvish": 20,
@@ -961,7 +960,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Mage":
+	if "Mage" in identity:
 		langs = {
 			"Common": 3,
 			"Dwarvish": 6,
@@ -983,7 +982,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Monk":
+	if "Monk" in identity:
 		langs = {
 			"Common": 5,
 			"Dwarvish": 10,
@@ -1007,7 +1006,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Noble":
+	if "Noble" in identity:
 		langs = {
 			"Common": 1,
 			"Dwarvish": 6,
@@ -1029,7 +1028,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Priest":
+	if "Priest" in identity:
 		langs = {
 			"Common": 1,
 			"Dwarvish": 20,
@@ -1051,7 +1050,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Pirate":
+	if "Pirate" in identity:
 		langs = {
 			"Common": 1,
 			"Thieve's Cant": 1,
@@ -1074,7 +1073,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Ranger":
+	if "Ranger" in identity:
 		langs = {
 			"Common": 1,
 			"Dwarvish": 20,
@@ -1096,7 +1095,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Scholar":
+	if "Scholar" in identity:
 		langs = {
 			"Common": 1,
 			"Dwarvish": 20,
@@ -1118,7 +1117,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Shaman":
+	if "Shaman" in identity:
 		langs = {
 			"Common": 5,
 			"Druidic":1,
@@ -1142,7 +1141,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Spy":
+	if "Spy" in identity:
 		langs = {
 			"Common": 1,
 			"Thieve's Cant":1,
@@ -1165,7 +1164,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Traveler":
+	if "Traveler" in identity:
 		langs = {
 			"Common": 1,
 			"Dwarvish": 5,
@@ -1187,7 +1186,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Prankster":
+	if "Prankster" in identity:
 		langs = {
 			"Common": 1,
 			"Dwarvish": 20,
@@ -1209,7 +1208,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Warrior":
+	if "Warrior" in identity:
 		langs = {
 			"Common": 2,
 			"Dwarvish": 6,
@@ -1231,7 +1230,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Warlock":
+	if "Warlock" in identity:
 		langs = {
 			"Common": 4,
 			"Dwarvish": 20,
@@ -1253,7 +1252,7 @@ def Language(npc):
 
 		for lang, chance in langs.items():
 			add_language(languages, lang, chance,INT)
-	if archetype == "Witch":
+	if "Witch" in identity:
 		langs = {
 			"Common": 1,
 			"Dwarvish": 20,

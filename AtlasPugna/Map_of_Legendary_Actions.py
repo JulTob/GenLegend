@@ -89,17 +89,18 @@ def LegendaryActions(npc, num) -> str:
 	''' Returns:
 		<<	A string with the Actions put together.
 		'''
-	actions = set()
+	actions = []
 	result = ""
 	for i in range(num):
-		actions.add(LegendaryAction(npc))
-	for action in actions:
+		actions.append(LegendaryAction(npc))
+	for action in dict.fromkeys(actions):
 		result += f"{action}\n"
 	return result
 
 def LegendaryAction(npc = None) -> str:
 	from AtlasScriptum.Map_of_Formats import Entry_Text
 	from AtlasAlusoris.Map_of_Archetypes import Archetype
+	from AtlasActorLudi.AtlasAlusoris.Map_of_Archetypes import Identity_Names
 	from AtlasAlusoris.Map_of_Races import Race, Subrace
 
 	if not npc:
@@ -107,7 +108,7 @@ def LegendaryAction(npc = None) -> str:
 
 	race = npc.race if npc else Race()
 	subrace = npc.subrace if npc else Subrace()
-	background = npc.archetype if npc else Archetype()
+	identity = Identity_Names(npc) if npc else (Archetype(),)
 	lvl = npc.level if npc else Dice(20)
 	actions = []
 	num = NumLegendaryAction(npc) if npc else 1
@@ -512,23 +513,23 @@ def LegendaryAction(npc = None) -> str:
 		actions += racial_actions[race]
 	if  subrace    	in racial_actions:
 		actions += racial_actions[subrace]
-	if  background  in background_actions:
-		actions     += background_actions[background]
+	for name in identity:
+		actions += background_actions.get(name, [])
 
 	# Add general actions
 	if not actions:
 		actions += [Attack, Move]
 
-	actions = list(set(actions))
+	actions = list(dict.fromkeys(actions))
 
 	action = f"\n{random.choice(actions)}"
 	#print(action)
 	return  action
 
 def Lair(npc):
+	from AtlasActorLudi.AtlasAlusoris.Map_of_Archetypes import Identity_Names
 
 	race = npc.race if npc else Race()
-	background = npc.archetype if npc else Background()
 	title = npc.title  if npc else "The character"
 	name = title
 	lvl = npc.level if npc else Dice(20)
@@ -688,9 +689,10 @@ def Lair(npc):
 		}
 
 	# Fetch the extra skills for the selected race and background
-	extra_actions = list(set(extra_actions_race.get(npc.race, []) +
+	extra_actions = list(dict.fromkeys(extra_actions_race.get(npc.race, []) +
 							extra_actions_subrace.get(npc.subrace, []) +
-							extra_actions_background.get(npc.archetype, [])))
+							[action for name in Identity_Names(npc)
+								for action in extra_actions_background.get(name, [])]))
 
 	# Eliminate redundancies
 	number_of_actions = min(len(extra_actions),
@@ -718,14 +720,13 @@ def Lair(npc):
 	return r
 
 def Region(npc):
+	from AtlasActorLudi.AtlasAlusoris.Map_of_Archetypes import Identity_Names
 
 	title = getattr(npc, "title", "Unknown Entity")
 	race = getattr(npc, "race", "Unknown Race")
-	archetype = getattr(npc, "archetype", "Unknown Archetype")
 	dc = getattr(npc, "spell_save_dc", 10)
 	subrace = getattr(npc, "subrace", "Unknown")
 	actions = []
-	creature_type = race + ' ' + subrace + ' ' + archetype
 
 	pre = ""
 	pre += f"{npc.title} has an effect on its domains that may include any of the following magical effects:\n"
@@ -1057,7 +1058,8 @@ def Region(npc):
 	# Fetch the extra effects for the selected race and background
 	effects += list(effects_race.get(race, []) +
 					effects_subrace.get(subrace, []) +
-					effects_background.get(archetype, []))
+					[effect for name in Identity_Names(npc)
+						for effect in effects_background.get(name, [])])
 
 	if "Dragon Turtle" in subrace and pests not in effects:
 		effects.append(pests)
@@ -1068,7 +1070,7 @@ def Region(npc):
 
 	# Select and format effects
 	effects = random.sample(effects, number_of_effects) if effects else []
-	effects = list(set(effects))
+	effects = list(dict.fromkeys(effects))
 	result_list = '\n\n'.join(effects) if effects else None
 	if result_list:
 		result = (
