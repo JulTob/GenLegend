@@ -1307,6 +1307,9 @@ class Linguistics:
 		if language is None:
 		    return
 		    # Guard
+		if isinstance(language, Linguistics):
+			lingua.langs |= language.langs
+			return
 		if isinstance(language, str):
 			name = language.strip()
 			if name:

@@ -551,10 +551,13 @@ def Apply_Warlock_Invocations(
 				rank + 1,
 				):
 			char.level = level
-			while len(
-					applied
-					) < warlock_invocations_known(
-					level
+			for number in range(
+					len(
+							applied
+							) + 1,
+					warlock_invocations_known(
+							level
+							) + 1,
 					):
 				pool = available_invocations(
 						char
@@ -565,7 +568,7 @@ def Apply_Warlock_Invocations(
 						char.Accept(
 								pool,
 								dice=char.Dice_Bag(
-										f"warlock.invocation.{len(applied) + 1}",
+										f"warlock.invocation.{number}",
 										version="2024",
 										namespace="GenLegendMagic",
 										),

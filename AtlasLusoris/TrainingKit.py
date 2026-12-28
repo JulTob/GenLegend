@@ -481,7 +481,7 @@ def Settle_Wisdom_Checks(
 		getattr(
 				char.skills,
 				skill_name,
-				).flat_bonus += Wisdom_Check_Bonus(
+				).flat_bonus = Wisdom_Check_Bonus(
 				char
 				)
 
