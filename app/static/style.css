@@ -14,7 +14,7 @@
   --burn:        rgba(122, 74, 28, 0.45);
 
   --font-header:       'Cinzel', serif;
-  /* Spectral is loaded with figures only: see FIGURES_URL in app/shell.py. */
+  /* Spectral is loaded with figures only: see fonts.css. */
   --font-text:         'Spectral', 'IM Fell DW Pica', serif;
   --font-impact:       'Spectral', 'IM Fell DW Pica SC', serif;
   --font-ui:           'Spectral', 'Spectral SC', serif;
