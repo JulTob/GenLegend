@@ -210,14 +210,14 @@ if you have the Incapacitated condition.
 			if character.subclass == "Arcane Trickster":
 				from AtlasMagia.Lodge_of_Spells import MageHand
 				feats.append(_lesson(
-					"Magical Ambush", 3,
+					"Magical Ambush", 9,
 					f"""
 If you have the Invisible condition when you cast a spell on a creature, it has Disadvantage on any saving throw it makes against the spell on the same turn.
 					"""
 					))
 
 			if character.subclass == "Assassin":
-				feats.append(_lesson(	"Infiltration Expertise", 3,
+				feats.append(_lesson(	"Infiltration Expertise", 9,
 					f"""
 You are expert at the following techniques that aid your infiltrations.
 <br>
@@ -229,7 +229,7 @@ handwriting, or both if you have spent at least 1 hour studying them.
 					))
 
 			if character.subclass == "Thief":
-				feats.append(_lesson(	"Supreme Sneak", 3,
+				feats.append(_lesson(	"Supreme Sneak", 9,
 					f"""
 You gain the following Cunning Strike option. <br>
 <b>Stealth Attack (Cost: 1d6).</b> If you have the Hide action's Invisible condition, this attack doesn't end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover.
@@ -240,7 +240,7 @@ You gain the following Cunning Strike option. <br>
 		# === LEVEL 11 ===
 		if level >= 11:
 			feats.append(_lesson(
-				"Improved Cunning Strike", 10,
+				"Improved Cunning Strike", 11,
 				"""
 You can use up to two Cunning Strike effects when you deal Sneak Attack damage, paying the die cost for each effect.
 				"""
@@ -254,7 +254,7 @@ You can use up to two Cunning Strike effects when you deal Sneak Attack damage, 
 
 			if character.subclass == "Arcane Trickster":
 
-				feats.append(_lesson("Versatile Trickster", 3,
+				feats.append(_lesson("Versatile Trickster", 13,
 					f"""
 					You gain the ability to distract targets with your Mage Hand.
 					When you use the Trip option of your Cunning Strike on a
@@ -264,7 +264,7 @@ You can use up to two Cunning Strike effects when you deal Sneak Attack damage, 
 					))
 
 			if character.subclass == "Assassin":
-				feats.append(_lesson(	"Envenom Weapons", 3,
+				feats.append(_lesson(	"Envenom Weapons", 13,
 					f"""
 					When you use the Poison option of your Cunning Strike,
 					the target also takes 2d6 Poison damage whenever it fails
@@ -274,7 +274,7 @@ You can use up to two Cunning Strike effects when you deal Sneak Attack damage, 
 					))
 
 			if character.subclass == "Thief":
-				feats.append(_lesson( "Use Magic Device", 3,
+				feats.append(_lesson( "Use Magic Device", 13,
 					f"""
 You've learned how to maximize use of magic items, granting you the following benefits.
 <ul style="list-style-type: '🎩'; align:'left'">
@@ -313,7 +313,7 @@ Your cunning mind is exceptionally difficult to control. You gain proficiency in
 		if level >= 17:
 			if character.subclass == "Arcane Trickster":
 
-				feats.append(_lesson("Spell Thief", 3,
+				feats.append(_lesson("Spell Thief", 17,
 					f"""
 You gain the ability to magically steal the knowledge of how to cast a spell from another spellcaster.
 <br>
@@ -328,14 +328,14 @@ Once you steal a spell with this feature, you can't use this feature again until
 					))
 
 			if character.subclass == "Assassin":
-				feats.append(_lesson(	"Death Strike", 3,
+				feats.append(_lesson(	"Death Strike", 17,
 					f"""
 When you hit with your Sneak Attack on the first round of a combat, the target must succeed on a Constitution saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus), or the attack's damage is doubled against the target.
 					"""
 					))
 
 			if character.subclass == "Thief":
-				feats.append(_lesson( "Thief's Reflexes", 3,
+				feats.append(_lesson( "Thief's Reflexes", 17,
 					f"""
 You are adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal Initiative and your second turn at your Initiative minus 10.
 					"""))

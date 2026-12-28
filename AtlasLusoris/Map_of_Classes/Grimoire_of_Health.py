@@ -28,4 +28,10 @@ def health_dice(class_name: str) -> int:
 	"""
 	Return the size of this class’s hit die (e.g. 10 → d10).
 	"""
-	return HIT_DIE_TABLE[class_name.title()]
+	try:
+		return HIT_DIE_TABLE[class_name.title()]
+	except KeyError:
+		raise ValueError(
+				f"No Hit Die for the class {class_name!r}. "
+				"Add it to HIT_DIE_TABLE."
+				) from None

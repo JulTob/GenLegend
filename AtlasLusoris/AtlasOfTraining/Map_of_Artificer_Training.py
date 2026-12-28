@@ -35,7 +35,12 @@ def _rank(
 def _plans_known(
 		char,
 		) -> int:
-	"""Replicate Magic Item, 2024: the Plans Known column."""
+	"""
+	Replicate Magic Item: the Plans Known column.
+
+	From the Artificer table of Eberron: Forge of the Artificer (2025), which
+	starts at 4 plans and 2 Magic Items at level 2.
+	"""
 	return 4 + sum(
 			_rank(
 					char
