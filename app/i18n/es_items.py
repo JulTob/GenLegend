@@ -143,7 +143,7 @@ def _title(text: str) -> str | None:
     return None
 
 
-def _damage_property(text: str) -> str | None:
+def damage_property(text: str) -> str | None:
     known = _POOLS["properties"].get(text)
     if known is not None:
         return known
@@ -172,7 +172,7 @@ def _clause(text: str) -> str | None:
     if found:
         parts = [DAMAGE.get(found[2])]
         if found[3]:
-            parts += [_damage_property(part) for part in found[3].split(", ")]
+            parts += [damage_property(part) for part in found[3].split(", ")]
         return f"{found[1]} {', '.join(parts)}" if all(parts) else None
 
     grants = []
@@ -363,6 +363,7 @@ def translate(block: str) -> str | None:
 
 
 __all__ = (
+        "damage_property",
         "translate",
         )
 

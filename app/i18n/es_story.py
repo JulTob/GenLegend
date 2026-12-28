@@ -196,7 +196,7 @@ def _ranked(phrase: str) -> tuple[str, str] | None:
 
 
 @lru_cache(maxsize=512)
-def _title(title: str) -> str | None:
+def titled(title: str) -> str | None:
     if len(title) > _LONGEST_TITLE:
         return None
     phrase = " ".join(title.replace("'", "").replace("-", " ").lower().split())
@@ -391,7 +391,7 @@ def _value(token: str, form: str | None, found: _Found) -> tuple[str | None, str
                 or found.get("hero")
                 or "esta alma errante"
                 )
-        return None, _title(name) or name if token == "hero" else name
+        return None, titled(name) or name if token == "hero" else name
     option = found.get(token) or _ERASED_OPTIONS.get(token)
     if option is None:
         return None, ""
@@ -430,7 +430,7 @@ def _spaced(name: str, block: str) -> str:
 
 def translate(block: str) -> str | None:
     """A Backstory or title block in Spanish, or None when it is neither."""
-    return _title(block) or _story(block)
+    return titled(block) or _story(block)
 
 
 if __name__ == "__main__":

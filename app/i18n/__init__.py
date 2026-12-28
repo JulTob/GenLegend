@@ -7,8 +7,8 @@ finished markup is looked up, block by block, in `app/i18n/es/*.json`.
 A catalogue key is the inner HTML of one block, inline tags without attributes
 and numbers folded to {0}, {1}... A key may also hold slots for the values that
 change from one Character to the next (`es_templates`). Text the generator
-composes from random pieces cannot be listed, so `es_story` and `es_items`
-translate it by pattern. What is left is tried piece by piece, and a block
+composes from random pieces cannot be listed, so `es_story`, `es_items`
+and `es_npc` translate it by pattern. What is left is tried piece by piece, and a block
 nobody knows stays in English, with a debug line in this module's log.
 
 The catalogue is read once and every lookup is cached for the life of the
@@ -138,9 +138,10 @@ def _entries():
 @lru_cache(maxsize=1)
 def _composers() -> tuple[Callable[[str], str | None], ...]:
     from app.i18n import es_items
+    from app.i18n import es_npc
     from app.i18n import es_story
 
-    return (es_story.translate, es_items.translate)
+    return (es_story.translate, es_items.translate, es_npc.translate)
 
 
 def _fold(block: str) -> tuple[str, list[str]]:

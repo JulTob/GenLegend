@@ -5,6 +5,8 @@ Character: a name, an ability, a list of spells. Their keys hold a slot there,
 and so does the Spanish side:
 
     {name}           the Character's own name, copied as it is
+    {title}          the title they are known by, said in Spanish
+    {race}           a species, which the Spanish side may leave out
     {term} {terms}   anything the catalogue already knows by itself, or a list
     {damage} ...     a value of the pool with that name in `es/slots.json`
     {damage2}        a second value of the same pool
@@ -19,15 +21,19 @@ from collections.abc import Mapping
 
 from app.i18n.es_items import joined
 from app.i18n.es_story import contracted
+from app.i18n.es_story import titled
 
 
 _SLOT = re.compile(r"\{([a-z]+)(\d*)\}")
 _OPEN = {
         #-- Letters of any script, with their marks, apostrophes, hyphens and spaces.
         "name": r"[^\W\d_][^\d<>{}\",;:!?]*?",
+        "title": r"[A-Z][^\d<>{}\".,;:!?]*?",
+        "race": r"[A-Z][\w' -]*?",
         "term": r"[^<>{}.]+?",
         "terms": r"[^<>{}.]+?",
         }
+_ARTICLE = re.compile(r"(El|La|Los|Las) ")
 _SEPARATOR = re.compile(r"(, and | and |, )")
 
 
@@ -58,7 +64,7 @@ class Entries:
             if match:
                 values = match.groupdict()
                 return contracted(
-                        _SLOT.sub(lambda m: self._value(m[1], values[m[1] + m[2]]), spanish)
+                        _SLOT.sub(lambda m: self._placed(m, values[m[1] + m[2]]), spanish)
                         )
         return None
 
@@ -84,9 +90,17 @@ class Entries:
             pattern += f"(?P<{label}>{values})" if captured else f"(?:{values})"
         return pattern + re.escape(english[at:])
 
+    def _placed(self, slot: re.Match, text: str) -> str:
+        found = self._value(slot[1], text)
+        opens = slot.string[:slot.start()].rstrip()[-1:] in ("", ".", "!", "?", ":")
+        #-- "La Hidra" opens a sentence, but in the middle of one it is "la Hidra".
+        return found if slot[1] != "title" or opens else _ARTICLE.sub(lambda m: m[0].lower(), found)
+
     def _value(self, slot: str, text: str) -> str:
         if slot == "name":
             return text
+        if slot == "title":
+            return titled(text) or text
         if slot == "term":
             return self._term(text) or text
         if slot == "terms":

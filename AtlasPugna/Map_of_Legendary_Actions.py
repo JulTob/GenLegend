@@ -266,7 +266,7 @@ def LegendaryAction(npc = None) -> str:
 			]))
 	SneakyStab = Entry_Text(
 		f"Sneaky Stab",
-		f"{title} makes a sudden simple melee attack with advantage on its attack roll."),
+		f"{title} makes a sudden simple melee attack with advantage on its attack roll.")
 	Disappear = Entry_Text(
 		f"Disappear",
 		f"{title} blends into its surroundings, becoming hidden to its enemies. Any wisdomm check to discern his location and Ranged attack rolls have disadvantage.")
@@ -820,7 +820,7 @@ def Region(npc):
 		)
 	AncestralGuidance = Entry_Text(
 		"Ancestral Guidance",
-		"The spirits of the ancestors can guide their champions on this sacred land. {alignment} creatures within the 1 mile feel an uplifting presence from ancestral entities. {alignment} creatures are under the Guidance spell while they stay in the area."
+		f"The spirits of the ancestors can guide their champions on this sacred land. {npc.alignment} creatures within the 1 mile feel an uplifting presence from ancestral entities. {npc.alignment} creatures are under the Guidance spell while they stay in the area."
 		)
 	GravityDistortion = Entry_Text(
 		"Gravity Distortion",

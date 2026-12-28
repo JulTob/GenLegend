@@ -27,7 +27,9 @@ def Language(npc):
 	if race == "":
 		race = "base"
 
-	languages = []
+	#-- What a Feature already taught, such as the Rogue's Thieves' Cant.
+	learned = getattr(npc, "languages", None)
+	languages = list(learned) if isinstance(learned, list) else []
 
 
 	if race == "base":

@@ -785,9 +785,10 @@ def build_npc_sheet(
                                     ),
                             _rail_text_box(
                                     "Languages",
-                                    _legacy_attribute(
+                                    _render_optional_section(
                                             npc,
-                                            "languages",
+                                            "attribute.languages",
+                                            lambda character: character.ResolveLanguages(),
                                             ),
                                     trusted_html=True,
                                     ),

@@ -13,6 +13,7 @@ Each file maps English to Spanish. A key is the inner HTML of one block of the s
 | `templates.json` | Sentences with slots, and `slots.json` the values that fill them |
 | `items.json` | Pieces of item names and descriptions |
 | `story.json`, `story_titles.json` | Pieces of the backstory and of its titles |
+| `npc.json` | The sheet of an NPC, piece by piece: creatures, weapons, tags, conditions and texts |
 | `ui.json` | Buttons, labels and notices |
 
 When an English sentence changes, its key must change with it. `make verify-spanish` lists what is missing and fails below 95%.
