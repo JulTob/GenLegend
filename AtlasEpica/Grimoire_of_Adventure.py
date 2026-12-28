@@ -1,13 +1,13 @@
 '''
-Grimoire of Adventure — TOP substrate for AtlasEpica (BBEG Oracle).
+Grimoire of Adventure — TOP substrate for AtlasEpica (DM Character Oracle).
 
-An Adventure is a stable Target: seed, level, and one BBEG. Meaning grows by
+An Adventure is a stable Target: seed, level, and one DM Character. Meaning grows by
 Tags. Session frame = Area (biome/place) + Lair (specific seat), collapsed when
-the BBEG is set. Theme Tags remain for a later soft layer (QST-0037.13 / .16).
+the DM Character is set. Theme Tags remain for a later soft layer (QST-0037.13 / .16).
 
 	Forest(adventure)          # Area
 	Tower(adventure)           # Lair
-	adventure.bbeg             # the DM character (NPC)
+	adventure.dm_character             # whoever frames the session (NPC)
 
 Wave collapse here means Tag-gated seeded choice — same spirit as Titles —
 not the WorldBuild grid WFC kit. Tracked under QST-0037.16.
@@ -23,7 +23,7 @@ from TopKit import Tag, Pre, Record
 
 """		Adventure — the Epica root    """
 class Adventure:
-	"""Seeded BBEG oracle session for the dungeon master (not a grid map)."""
+	"""Seeded oracle session for the dungeon master (not a grid map)."""
 
 	TAG_ROOTS = ()
 
@@ -34,7 +34,7 @@ class Adventure:
 		adventure.seed = int(seed) if seed is not None else random.randint(0, 2**31 - 1)
 		adventure.level = int(level)
 		adventure._rng = random.Random(adventure.seed)
-		adventure.bbeg = None
+		adventure.dm_character = None
 		adventure.card_index = 0  # how many inspiration cards drawn
 
 	def choose(adventure, options):
@@ -49,18 +49,18 @@ class Adventure:
 		digest = hashlib.md5(material.encode("utf-8")).hexdigest()
 		return random.Random(int(digest[:8], 16))
 
-	def bind_bbeg(adventure, npc):
+	def bind_dm_character(adventure, npc):
 		"""Attach the DM character. Caller should Collapse_Frame after."""
-		adventure.bbeg = npc
+		adventure.dm_character = npc
 		return npc
 
 	def __repr__(adventure):
-		bbeg = getattr(adventure.bbeg, "name", None) or "—"
+		dm_character = getattr(adventure.dm_character, "name", None) or "—"
 		area = getattr(adventure, "area", None) or "—"
 		lair = getattr(adventure, "lair", None) or "—"
 		return (
 			f"Adventure(seed={adventure.seed!r}, level={adventure.level}, "
-			f"bbeg={bbeg!r}, area={area!r}, lair={lair!r})"
+			f"dm_character={dm_character!r}, area={area!r}, lair={lair!r})"
 		)
 
 
@@ -172,7 +172,7 @@ AREAS = {
 }
 
 
-"""		Lair — the BBEG's specific seat inside the Area    """
+"""		Lair — the DM Character's specific seat inside the Area    """
 class Lair(Adventure_Tag):
 	NAME = "Lair"
 	DESCRIPTION = (
@@ -369,9 +369,9 @@ def Assign_Theme(adventure, name):
 
 
 def npc_keys(npc) -> str:
-	"""Titles-style probe string: race, archetype, title, name."""
+	"""Titles-style probe string: race, Class, Background, title, name."""
 	bits = []
-	for attr in ("race", "subrace", "archetype", "title", "name"):
+	for attr in ("race", "subrace", "char_class", "background", "title", "name"):
 		value = getattr(npc, attr, None)
 		if value:
 			bits.append(str(value))
@@ -380,11 +380,11 @@ def npc_keys(npc) -> str:
 
 def Collapse_Frame(adventure):
 	"""
-	When the BBEG is set: collapse Area + Lair from their keys (Titles-style).
-	Requires adventure.bbeg. Idempotent if Area/Lair already applied.
+	When the DM Character is set: collapse Area + Lair from their keys (Titles-style).
+	Requires adventure.dm_character. Idempotent if Area/Lair already applied.
 	"""
-	if adventure.bbeg is None:
-		raise ValueError("Collapse_Frame requires adventure.bbeg")
+	if adventure.dm_character is None:
+		raise ValueError("Collapse_Frame requires adventure.dm_character")
 
 	# Lodge tables live with the Map so vocabulary grows artistically there
 	try:
@@ -392,7 +392,7 @@ def Collapse_Frame(adventure):
 	except ImportError:
 		from Map_of_Scenes import pick_area, pick_lair  # type: ignore
 
-	keys = npc_keys(adventure.bbeg)
+	keys = npc_keys(adventure.dm_character)
 	rng = adventure.fork_rng("frame", keys)
 
 	if adventure not in Area:
@@ -402,12 +402,12 @@ def Collapse_Frame(adventure):
 	return adventure
 
 
-def Forge_Oracle(bbeg, *, seed=None, level=None):
-	"""Fresh Adventure bound to this BBEG with Area + Lair collapsed."""
-	level = int(level if level is not None else getattr(bbeg, "level", 5) or 5)
-	seed = int(seed if seed is not None else getattr(bbeg, "seed", random.randint(0, 2**16)))
+def Forge_Oracle(dm_character, *, seed=None, level=None):
+	"""Fresh Adventure bound to this DM Character with Area + Lair collapsed."""
+	level = int(level if level is not None else getattr(dm_character, "level", 5) or 5)
+	seed = int(seed if seed is not None else getattr(dm_character, "seed", random.randint(0, 2**16)))
 	adventure = Adventure(seed=seed, level=max(1, level))
-	adventure.bind_bbeg(bbeg)
+	adventure.bind_dm_character(dm_character)
 	Collapse_Frame(adventure)
 	return adventure
 
@@ -418,32 +418,34 @@ Adventure.TAG_ROOTS = (Adventure_Tag,)
 if __name__ == "__main__":
 	from TopKit import TagCompositionError, TagPreconditionError
 
-	class StubBBEG:
+	class StubHost:
 		def __init__(self):
 			self.seed = 42
 			self.level = 5
 			self.race = "Elf"
 			self.subrace = "Wood Elf"
-			self.archetype = "Druid"
+			self.char_class = "Druid"
+			self.background = "Hermit"
 			self.title = "The Verdant"
 			self.name = "Alaxandar"
 
-	bbeg = StubBBEG()
-	adv = Forge_Oracle(bbeg)
-	assert adv.bbeg is bbeg
+	host = StubHost()
+	adv = Forge_Oracle(host)
+	assert adv.dm_character is host
 	assert adv in Area and adv in Lair
 	assert adv.area == "Forest"
 	assert adv.lair in ("Circle", "Tower", "Cave", "Temple")
 
-	criminal = StubBBEG()
-	criminal.archetype = "Criminal"
+	criminal = StubHost()
+	criminal.char_class = "Rogue"
+	criminal.background = "Criminal"
 	criminal.race = "Human"
 	criminal.subrace = ""
 	urban = Forge_Oracle(criminal, seed=99)
 	assert urban.area in AREAS
 	assert urban.lair in LAIRS
 
-	again = Forge_Oracle(bbeg, seed=42)
+	again = Forge_Oracle(host, seed=42)
 	assert again.area == adv.area and again.lair == adv.lair
 
 	class NotAnAdventure:

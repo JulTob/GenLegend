@@ -76,9 +76,9 @@ def _render_optional_section(
         npc: Any,
         section: str,
         renderer: SectionRenderer | None,
-        ) -> str:
+        ) -> str | None:
     if renderer is None:
-        return "Unavailable"
+        return None
     try:
         return str(
                 Resolve_Legacy_Section(
@@ -504,9 +504,43 @@ def _character_feature_sections(
     return [
             prose_section(
                     "Character Features",
-                    *entries,
+                    ui.tags.details(
+                            {"class": "fold"},
+                            ui.tags.summary("Read the features"),
+                            *entries,
+                            ),
                     )
             ]
+
+
+def _combat_section(
+        npc: Any,
+        ) -> ui.Tag:
+    """The attacks, set right under Hit Points and Armor Class."""
+    to_hit_bonus = safe_str(
+            _legacy_attribute(
+                    npc,
+                    "to_hit_bonus",
+                    )
+            )
+    return prose_section(
+            "Combat Actions",
+            ui.h4(
+                    f"To hit: +{to_hit_bonus}"
+                    ),
+            prose(
+                    _legacy_attribute(
+                            npc,
+                            "simple_attacks",
+                            )
+                    ),
+            prose(
+                    _legacy_attribute(
+                            npc,
+                            "special_attack",
+                            )
+                    ),
+            )
 
 
 def _prose_sections(
@@ -515,26 +549,60 @@ def _prose_sections(
         lair: Any,
         region: Any,
         ) -> list[Any]:
-    to_hit_bonus = safe_str(
-            _legacy_attribute(
-                    npc,
-                    "to_hit_bonus",
-                    )
-            )
     spellcasting_ability = safe_str(
             _legacy_attribute(
                     npc,
                     "spellcasting_ability",
                     )
             )
+    #-- What a fight needs comes first; who they are comes after.
     sections = []
     sections.extend(
-            _character_feature_sections(
+            _tactical_feature_sections(
                     npc
                     )
             )
+    sections.append(
+            prose_section(
+                    f"Spellcasting: {spellcasting_ability}",
+                    prose(
+                            _legacy_attribute(
+                                    npc,
+                                    "spells",
+                                    )
+                            ),
+                    accent=True,
+                    )
+            )
+    if legendary is not None:
+        sections.append(
+                prose_section(
+                        "Legendary",
+                        prose(
+                                legendary
+                                ),
+                        )
+                )
+    if lair is not None:
+        sections.append(
+                prose_section(
+                        "Lair",
+                        prose(
+                                lair
+                                ),
+                        )
+                )
+    if region is not None:
+        sections.append(
+                prose_section(
+                        "Region",
+                        prose(
+                                region
+                                ),
+                        )
+                )
     sections.extend(
-            _tactical_feature_sections(
+            _character_feature_sections(
                     npc
                     )
             )
@@ -579,62 +647,6 @@ def _prose_sections(
                                                     )
                                             )
                                     )
-                            ),
-                    )
-            )
-    sections.append(
-            prose_section(
-                    "Combat Actions",
-                    ui.h4(
-                            f"To hit: +{to_hit_bonus}"
-                            ),
-                    prose(
-                            _legacy_attribute(
-                                    npc,
-                                    "simple_attacks",
-                                    )
-                            ),
-                    prose(
-                            _legacy_attribute(
-                                    npc,
-                                    "special_attack",
-                                    )
-                            ),
-                    )
-            )
-    sections.append(
-            prose_section(
-                    f"Spellcasting: {spellcasting_ability}",
-                    prose(
-                            _legacy_attribute(
-                                    npc,
-                                    "spells",
-                                    )
-                            ),
-                    accent=True,
-                    )
-            )
-    sections.append(
-            prose_section(
-                    "Legendary",
-                    prose(
-                            legendary
-                            ),
-                    )
-            )
-    sections.append(
-            prose_section(
-                    "Lair",
-                    prose(
-                            lair
-                            ),
-                    )
-            )
-    sections.append(
-            prose_section(
-                    "Region",
-                    prose(
-                            region
                             ),
                     )
             )
@@ -744,6 +756,12 @@ def build_npc_sheet(
             ui.div(
                     {"class": "stat-flow"},
                     *_npc_stat_chips(
+                            npc
+                            ),
+                    ),
+            ui.div(
+                    {"class": "sheet-main"},
+                    _combat_section(
                             npc
                             ),
                     ),

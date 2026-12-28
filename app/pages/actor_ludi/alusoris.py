@@ -12,6 +12,7 @@ from starlette.responses import Response
 from AtlasActorLudi.AtlasAlusoris import nonplayer_hash
 from AtlasActorLudi.AtlasAlusoris import parse_nonplayer_path
 from AtlasActorLudi.AtlasAlusoris import summon_nonplayer
+from AtlasPugna.Map_of_Legendary_Actions import Is_Legendary
 from AtlasPugna.Map_of_Legendary_Actions import Lair
 from AtlasPugna.Map_of_Legendary_Actions import Legendary
 from AtlasPugna.Map_of_Legendary_Actions import Region
@@ -117,6 +118,11 @@ async def show(request: Request) -> Response:
         character = summon_from(parameters)
     except Exception as error:
         return _failure(parameters, error)
+    renderers = {
+            "legendary_renderer": Legendary,
+            "lair_renderer": Lair,
+            "region_renderer": Region,
+            } if Is_Legendary(character) else {}
     return page(
             str(character.name),
             _controls(
@@ -131,9 +137,7 @@ async def show(request: Request) -> Response:
                     ),
             localized(build_npc_sheet(
                     character,
-                    legendary_renderer=Legendary,
-                    lair_renderer=Lair,
-                    region_renderer=Region,
+                    **renderers,
                     )),
             guild=character.char_class,
             )

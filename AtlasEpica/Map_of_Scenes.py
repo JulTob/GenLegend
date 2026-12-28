@@ -554,15 +554,11 @@ def _npc_url(npc):
 
 def _occupant(npc, kind, why, link_dm_character=False):
 	"""One face in a scene, as a record the Companion can render and link."""
-	#-- `link_bbeg` carries the same answer as `link_dm_character` under the
-	#-- name it had before the DM Character stopped being assumed evil
-	#-- (QST-0081.9).  Both are written so an older reader still works.
 	return {
 			"kind": kind,
 			"name": str(getattr(npc, "name", "Someone")),
 			"why_here": why,
 			"link_dm_character": link_dm_character,
-			"link_bbeg": link_dm_character,
 			"npc_seed": int(getattr(npc, "seed", getattr(npc, "_seed", 0))),
 			"npc_level": int(getattr(npc, "level", 1)),
 			"npc_race": str(getattr(npc, "race", "Human")),
@@ -657,7 +653,6 @@ def _a_stranger(adventure, host_name, label, nseed):
 			"name": "A stranger",
 			"why_here": f"They are tangled with {host_name}'s affairs in the {adventure.area}.",
 			"link_dm_character": False,
-			"link_bbeg": False,
 			"npc_seed": nseed,
 			"npc_level": adventure.level,
 			"npc_race": "Human",
@@ -692,8 +687,6 @@ def _hooks_for(occupants, keys, rng):
 	for occ in occupants:
 		#-- The DM Character is not a hook for the party to recognise.
 		if occ.get("link_dm_character"):
-			continue
-		if occ.get("link_bbeg"):
 			continue
 
 		extra = soft_party_hooks(
@@ -798,7 +791,6 @@ Always includes at least one scene NPC (or the DM Character) with a sheet link.
 	kind = "plot" if rng.random() < PLOT_CHANCE else "incidental"
 	myth = {
 			"dm_character": host_name,
-			"bbeg": host_name,
 			"area": adventure.area,
 			"lair": adventure.lair,
 			"setting": _SETTING_LINES.get(
@@ -877,31 +869,12 @@ class _A_DM_Character:
 		self.trait = "Speaks to trees as equals."
 
 
-def _a_framed_session(host, seed=None):
-	"""An Adventure framed by this Character, in the shape this Map expects.
-
-	The `dm_character` seat is set here rather than by Forge_Oracle, because
-	live Adventure still stores `bbeg` and QST-0081.9 is the open question of
-	which name wins.  That questa says plainly: do not map the names in one
-	file only.  So this Map keeps reading `dm_character`, and its own proof
-	supplies one — which is also the honest statement of what is not yet true
-	in the running application.
-	"""
-	adventure = (
-		Forge_Oracle(host, seed=seed)
-		if seed is not None
-		else Forge_Oracle(host)
-		)
-	adventure.dm_character = host
-	return adventure
-
-
 def _self_test() -> None:
 	"""One DM Character frames one session, and the same seed frames it twice."""
 
 	#-- The original's own proof, kept (recovered from the .pyc).
 	host = _A_DM_Character()
-	adv = _a_framed_session(host)
+	adv = Forge_Oracle(host)
 	text = frame_briefing(adv)
 	assert "Area:" in text and "Lair:" in text
 	assert "DM Character" in text
@@ -913,7 +886,7 @@ def _self_test() -> None:
 	assert "Presentation only" in card["prose"]
 	inspiration_card(adv)
 
-	again = _a_framed_session(host, seed=7)
+	again = Forge_Oracle(host, seed=7)
 	assert again.area == adv.area and again.lair == adv.lair
 
 	#-- The Lair a card lands in is one the Area allows.
@@ -928,11 +901,9 @@ def _self_test() -> None:
 	for occ in card["occupants"]:
 		assert occ["npc_url"].startswith("/"), \
 				f"Every face carries a sheet link: {occ}"
-		assert occ["link_bbeg"] == occ["link_dm_character"], \
-				"The old and new link names must agree."
 
 	#-- Successive cards from one Adventure differ, because the count advances.
-	fresh = _a_framed_session(_A_DM_Character(), seed=99)
+	fresh = Forge_Oracle(_A_DM_Character(), seed=99)
 	drawn = [inspiration_card(fresh) for _ in range(4)]
 	assert len({ card["prose"] for card in drawn }) > 1, \
 			"Four cards in a row should not be one card."
@@ -946,7 +917,7 @@ def _self_test() -> None:
 	#-- card shared by seed does not yet read identically.  That draw is
 	#-- unseeded inside summon_nonplayer, not here; this Map already funnels
 	#-- every choice of its own through the Adventure's forked RNG.
-	twin = _a_framed_session(_A_DM_Character(), seed=99)
+	twin = Forge_Oracle(_A_DM_Character(), seed=99)
 	repeated = [inspiration_card(twin) for _ in range(4)]
 
 	def _what_this_map_decides(card):
@@ -1006,7 +977,7 @@ def _self_test() -> None:
 	assert len(soft_party_hooks("Druid Elf", _random.Random(5), at_most=1)) <= 1
 
 	#-- Both rites refuse a session with nobody framing it.
-	unframed = _a_framed_session(_A_DM_Character())
+	unframed = Forge_Oracle(_A_DM_Character())
 	unframed.dm_character = None
 	for rite in (frame_briefing, inspiration_card):
 		try:

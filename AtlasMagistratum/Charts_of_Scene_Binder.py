@@ -84,11 +84,6 @@ def bind_dm_character(
 			)
 
 
-bind_bbeg = bind_dm_character
-	#-- The name this rite carried before the DM Character stopped being assumed
-	#-- evil (QST-0081.9).  Kept so an older caller still binds.
-
-
 def briefing_for(
 		adventure: Any,
 		) -> str:
@@ -141,7 +136,6 @@ def card_as_namespace(
 
 
 __all__ = (
-		"bind_bbeg",
 		"bind_dm_character",
 		"briefing_for",
 		"card_as_namespace",
@@ -190,9 +184,6 @@ def _self_test() -> None:
 	assert peopled.occupants[0].kind == "scene", "An occupant keeps its part."
 
 	#-- The old name still binds to the same rite.
-	assert bind_bbeg is bind_dm_character, \
-			"The pre-rename name must not drift from the rite it aliases."
-
 	#-- The tier a session frames at, from each of its three sources.
 	told = SimpleNamespace(level=3, seed=11)
 	assert Framing_Level(told, 9) == 9, "The caller's word wins."

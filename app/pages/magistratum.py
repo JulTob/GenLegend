@@ -83,7 +83,7 @@ def _lines(text: str) -> list[Tag]:
 def _occupant_path(occupant: Any, host: Any) -> str | None:
     if any(
             getattr(occupant, mark, False)
-            for mark in ("link_dm_character", "link_bbeg", "link_master")
+            for mark in ("link_dm_character", "link_master")
             ):
         return nonplayer_path(host)
     seed = getattr(occupant, "npc_seed", None)

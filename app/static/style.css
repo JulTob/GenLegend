@@ -485,6 +485,8 @@ a.step:hover { background: var(--rubric); color: var(--cream); }
   font: 1.15rem var(--font-value);
 }
 
+.fold > summary { cursor: pointer; color: var(--rubric); font: italic 1rem var(--font-text); }
+
 .notice { max-width: 40rem; margin: 2rem auto; text-align: center; }
 
 /* ---- Title page of a sheet ---- */
@@ -878,6 +880,8 @@ a.step:hover { background: var(--rubric); color: var(--cream); }
 
 @media print {
   @page { size: A4; margin: 14mm; }
+  .fold > summary { display: none; }
+  .fold::details-content { content-visibility: visible; block-size: auto; }
   html { background: none; }
 
   /* Original: every page is its own torn leaf. A fixed box repeats per page,

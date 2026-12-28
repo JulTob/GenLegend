@@ -13,6 +13,16 @@ except ModuleNotFoundError:
 
 
 
+LEGENDARY_LEVEL = 11
+	#-- Legendary actions, a lair and a region belong to a boss, not to every
+	#-- Goblin: they start at the third tier of play.
+
+
+def Is_Legendary(npc) -> bool:
+	"""Whether this NonPlayer is boss enough for a lair of their own."""
+	return npc.level >= LEGENDARY_LEVEL
+
+
 def Num_Legendary_Actions(npc: NPC) -> int:
 	"""
 	Calculate the number of legendary actions an NPC can perform.
