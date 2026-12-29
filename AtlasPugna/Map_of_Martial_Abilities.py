@@ -21,12 +21,13 @@ def Skills(npc):
 	str: A formatted string of selected skills.
 	"""
 	# Select one protection randomly
-	selected = set()
+	#-- A dict keeps the order they were drawn in; a set reorders on every start.
+	selected = {}
 	number = PB(Dice(npc.pb))
 	for _ in range(number):
 		skill = Skill(npc)
-		selected.add(skill)
-	# Convert set to string for printing
+		selected[skill] = None
+	# Convert to string for printing
 	skills_string = '\n'.join(selected)
 	return skills_string
 
@@ -378,7 +379,7 @@ def Skill(npc):
 		if "Abominational" in subrace:
 			skills += [ Siege,	]
 		# Fetch the extra skills for the selected race and background
-		skills += list(set(extra_skills_race.get(npc.race, []) +
+		skills += list(dict.fromkeys(extra_skills_race.get(npc.race, []) +
 								extra_skills_subrace.get(npc.subrace, []) +
 								extra_skills_background.get(npc.background, [])))
 
