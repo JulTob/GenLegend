@@ -84,6 +84,25 @@ def _footer() -> Tag:
             away(t("About Us"), "https://github.com/JulTob/DnD#readme"),
             away("Lore Wiki", "https://github.com/JulTob/DnD/wiki"),
             tags.span(t("By"), " ", away("Julio Toboso", "https://github.com/JulTob")),
+            #-- CC-BY-4.0 asks for this statement word for word, so it stays in English.
+            tags.p(
+                    {"class": "attribution"},
+                    tags.span(
+                            {"lang": "en"},
+                            "This work includes material from the System Reference Document 5.2 "
+                            "(“SRD 5.2”) by Wizards of the Coast LLC, available at ",
+                            away("https://www.dndbeyond.com/srd", "https://www.dndbeyond.com/srd"),
+                            ". The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 "
+                            "International License, available at ",
+                            away(
+                                    "https://creativecommons.org/licenses/by/4.0/legalcode",
+                                    "https://creativecommons.org/licenses/by/4.0/legalcode",
+                                    ),
+                            ".",
+                            ),
+                    " ",
+                    t("Some of that material is modified here, and translated in the Spanish pages."),
+                    ),
             )
 
 

@@ -132,6 +132,7 @@ body::after {
 .masthead nav { display: flex; gap: 0.2rem 1.6rem; flex-wrap: wrap; }
 .masthead nav a { padding: 0.35rem 0; }
 .colophon { justify-content: center; gap: 0.4rem 2.4rem; padding: 1.2rem; font-size: 0.85rem; }
+.colophon .attribution { flex-basis: 100%; max-width: 70ch; margin: 0 auto; text-align: center; font-size: 0.75rem; overflow-wrap: anywhere; }
 
 /* ---- The leaf ----
    The sheet itself is ::after: vellum, minus whatever the torn strips cover.
