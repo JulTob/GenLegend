@@ -1858,7 +1858,6 @@ if CANTRIPS:
 		ranges = "Self (5-foot radius)",
 		duration = "1 round",
 		components = "Somatic, Material (a melee weapon worth at least 1 sp)",
-		concentration = "Concentration",
 		definition = """
 		You brandish the weapon used in the spell's casting and make a melee attack with it against one creature within 5 feet of you. On a hit, the target suffers the weapon attack's normal effects and then becomes sheathed in booming energy until the start of your next turn. If the target willingly moves 5 feet or more before then, the target takes <b>1d8 thunder damage</b>, and the spell ends.
 		<br>
@@ -5173,7 +5172,13 @@ When you cast the spell, any creature that is completely inside the cage's area 
 A creature inside the cage can't leave it by nonmagical means. If the creature tries to use teleportation or interplanar travel to leave, it must first make a Charisma saving throw. On a successful save, the creature can use that magic to exit the cage. On a failed save, the creature doesn't exit the cage and wastes the spell or effect. The cage also extends into the Ethereal Plane, blocking ethereal travel.
 <br>
 This spell can't be dispelled by Dispel Magic.""")
-	MagnificentMansion = Spell("Mordenkainen's Magnificent Mansion", 7, "Conjuration", "1 Minute", "300 feet", "24 hours", "Verbal, Somatic, Material")
+	MagnificentMansion = Spell("Mordenkainen's Magnificent Mansion", 7, "Conjuration", "1 Minute", "300 feet", "24 hours", "Verbal, Somatic, Material (a miniature door worth 15+ GP)", definition="""You conjure a shimmering door in range that lasts for the duration. The door leads to an extradimensional dwelling and is 5 feet wide and 10 feet tall. You and any creature you designate when you cast the spell can enter the dwelling as long as the door remains open. You can open or close it (no action required) if you are within 30 feet of it. While closed, the door is imperceptible.
+<br>
+Beyond the door is a magnificent foyer with numerous chambers beyond. The dwelling's atmosphere is clean, fresh, and warm. You can create any floor plan you like for the dwelling, but it can't exceed 50 contiguous 10-foot Cubes. The place is furnished and decorated as you choose. It contains sufficient food to serve a nine-course banquet for up to 100 people. Furnishings and other objects created by this spell dissipate into smoke if removed from it.
+<br>
+A staff of 100 near-transparent servants attends all who enter. You determine the appearance of these servants and their attire. They are invulnerable and obey your commands. Each servant can perform tasks that a human could perform, but they can't attack or take any action that would directly harm another creature. Thus the servants can fetch things, clean, mend, fold clothes, light fires, serve food, pour wine, and so on. The servants can't leave the dwelling.
+<br>
+When the spell ends, any creatures or objects left inside the extradimensional space are expelled into the unoccupied spaces nearest to the entrance.""")
 	MordenkainenSword = Spell("Mordenkainen's Sword", 7, "Evocation", "1 Action", "60 feet", "Concentration, up to 1 minute", "Verbal, Somatic, Material", definition="""You create a spectral sword that hovers within range. It lasts for the duration.
 <br>
 When the sword appears, you make a melee spell attack against a target within 5 feet of the sword. On a hit, the target takes Force damage equal to 4d12 plus your spellcasting ability modifier.
@@ -5202,7 +5207,29 @@ The simulacrum is Friendly to you and creatures you designate. It obeys your com
 If the simulacrum takes damage, the only way to restore its Hit Points is to repair it as you take a Long Rest, during which you expend components worth 100 GP per Hit Point restored. The simulacrum must stay within 5 feet of you for the repair.
 <br>
 The simulacrum lasts until it drops to 0 Hit Points, at which point it reverts to snow and melts away. If you cast this spell again, any simulacrum you created with this spell is instantly destroyed.""")
-	Teleport = Spell("Teleport", 7, "Conjuration", "1 Action", "10 feet", "Instantaneous", "Verbal")
+	Teleport = Spell("Teleport", 7, "Conjuration", "1 Action", "10 feet", "Instantaneous", "Verbal", definition="""This spell instantly transports you and up to eight willing creatures that you can see within range, or a single object that you can see within range, to a destination you select. If you target an object, it must be Large or smaller, and it can't be held or carried by an unwilling creature.
+<br>
+The destination you choose must be known to you, and it must be on the same plane of existence as you. Your familiarity with the destination determines whether you arrive there successfully. The GM rolls 1d100 and consults the outcomes below.
+<br>
+<b>Permanent circle</b> (a permanent teleportation circle whose sigil sequence you know): On Target 01-00.
+<br>
+<b>Linked object</b> (you possess an object taken from the destination within the last six months): On Target 01-00.
+<br>
+<b>Very familiar</b> (a place you have visited often, carefully studied, or can see when you cast the spell): Mishap 01-05, Similar Area 06-13, Off Target 14-24, On Target 25-00.
+<br>
+<b>Seen casually</b> (a place you have seen more than once but aren't very familiar with): Mishap 01-33, Similar Area 34-43, Off Target 44-53, On Target 54-00.
+<br>
+<b>Viewed once or described</b> (a place you have seen once, or know through a description or a map): Mishap 01-43, Similar Area 44-53, Off Target 54-73, On Target 74-00.
+<br>
+<b>False destination</b> (a place that doesn't exist): Mishap 01-50, Similar Area 51-00.
+<br>
+<b>Mishap.</b> Each teleporting creature (or the target object) takes 3d10 Force damage, and the GM rerolls on the table. Multiple mishaps can occur, dealing damage each time.
+<br>
+<b>Similar Area.</b> You appear in the closest area that is visually or thematically similar to the target area.
+<br>
+<b>Off Target.</b> You appear 2d12 miles away from the destination in a random direction. Roll 1d8: 1, east; 2, southeast; 3, south; 4, southwest; 5, west; 6, northwest; 7, north; 8, northeast.
+<br>
+<b>On Target.</b> You appear where you intended.""")
 	TempleOfTheGods = Spell("Temple of the Gods", 7, "Conjuration", "1 hour", "120 feet", "24 hours", "Verbal, Somatic, Material", definition="""You cause a temple to shimmer into existence on ground you can see within range. The temple must fit within an unoccupied cube of space, up to 120 feet on each side. The temple remains until the spell ends. It is dedicated to whatever god, pantheon, or philosophy is represented by the holy symbol used in the casting.
 <br>
 You make all decisions about the temple's appearance. The interior is enclosed by a floor, walls, and a roof, with one door granting access to the interior and as many windows as you wish. Only you and any creatures you designate when you cast the spell can open or close the door.
