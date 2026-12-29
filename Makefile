@@ -66,3 +66,8 @@ install-hooks:
 
 loss-check:
 	$(VENV_PYTHON) scripts/loss_detector.py --staged
+
+# No spell may print a bare number where a rules term belongs.
+.PHONY: verify-spells
+verify-spells: setup
+	$(VENV_PYTHON) scripts/verify_spells.py

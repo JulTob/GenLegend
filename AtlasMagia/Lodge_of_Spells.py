@@ -2501,7 +2501,7 @@ Once before the spell ends, you can give yourself advantage on one weapon attack
 	CauseFear =             	Spell("Cause Fear",	1,"Necromancy ","1 Action ","60 feet ","Concentration, up to 1 minute ","Verbal, Somatic", definition="""You awaken the sense of mortality in one creature you can see within range. A construct or an undead is immune to this effect. The target must succeed on a Wisdom saving throw or become frightened of you until the spell ends. The frightened target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
 <br>
 <b>At Higher Levels.</b> When you cast this spell using a spell slot of 2nd level or higher, you can target one additional creature for each slot level above 1st. The creatures must be within 30 feet of each other when you target them.""")
-	EarthTremor =       		Spell("Earth Tremor",	1,"Evocation ","1 Action ","Self (10-foot radius) ","Instantaneous ","Verbal, Somatic", definition="""You cause a tremor in the ground within range. Each creature other than you in that area must make a Dexterity saving throw. On a failed save, a creature takes 1d6 bludgeoning damage and is knocked prone. If the ground in that area is loose earth or stone, it becomes 3 until cleared, with each 5-foot-diameter portion requiring at least 1 minute to clear by hand.
+	EarthTremor =       		Spell("Earth Tremor",	1,"Evocation ","1 Action ","Self (10-foot radius) ","Instantaneous ","Verbal, Somatic", definition="""You cause a tremor in the ground within range. Each creature other than you in that area must make a Dexterity saving throw. On a failed save, a creature takes 1d6 bludgeoning damage and is knocked prone. If the ground in that area is loose earth or stone, it becomes Difficult Terrain until cleared, with each 5-foot-diameter portion requiring at least 1 minute to clear by hand.
 <br>
 <b>At Higher Levels.</b> When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d6 for each slot level above 1st.""")
 	Bless =                 	Spell("Bless",         	1,"Enchantment ","1 Action ","30 feet ","Concentration, up to 1 minute ","Verbal, Somatic, Material", definition="""You bless up to three creatures within range. Whenever a target makes an attack roll or a saving throw before the spell ends, the target adds 1d4 to the attack roll or save.
@@ -2574,7 +2574,7 @@ The spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a th
 <br>
 <b>Using a Higher-Level Spell Slot.</b> The damage increases by 1d6 for each spell slot level above 1.""")
 	DivineFavor =         	Spell("Divine Favor",1,"Evocation ","1 Bonus Action ","Self ","Concentration, up to 1 minute ","Verbal, Somatic", definition="""Until the spell ends, your attacks with weapons deal an extra 1d4 Radiant damage on a hit.""")
-	EarthTremor =       Spell("Earth Tremor",1,"Evocation ","1 Action ","Self (10-foot radius) ","Instantaneous ","Verbal, Somatic", definition="""You cause a tremor in the ground within range. Each creature other than you in that area must make a Dexterity saving throw. On a failed save, a creature takes 1d6 bludgeoning damage and is knocked prone. If the ground in that area is loose earth or stone, it becomes 3 until cleared, with each 5-foot-diameter portion requiring at least 1 minute to clear by hand.
+	EarthTremor =       Spell("Earth Tremor",1,"Evocation ","1 Action ","Self (10-foot radius) ","Instantaneous ","Verbal, Somatic", definition="""You cause a tremor in the ground within range. Each creature other than you in that area must make a Dexterity saving throw. On a failed save, a creature takes 1d6 bludgeoning damage and is knocked prone. If the ground in that area is loose earth or stone, it becomes Difficult Terrain until cleared, with each 5-foot-diameter portion requiring at least 1 minute to clear by hand.
 <br>
 <b>At Higher Levels.</b> When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d6 for each slot level above 1st.""")
 	EnsnaringStrike =   Spell("Ensnaring Strike",1,"Conjuration ","1 Bonus Action ","Self ","Concentration, up to 1 minute ","Verbal", definition="""As you hit the target, grasping vines appear on it, and it makes a Strength saving throw. A Large or larger creature has Advantage on this save. On a failed save, the target has the Restrained condition until the spell ends. On a successful save, the vines shrivel away, and the spell ends.
@@ -3169,7 +3169,7 @@ Your walking speed increases by 10 feet.
 <br>
 You don't provoke opportunity attacks.
 <br>
-You can move through the space of another creature, and it doesn't count as 3. If you end your turn in another creature's space, you are shunted to the last unoccupied space you occupied, and you take 1d8 force damage.""")
+You can move through the space of another creature, and it doesn't count as Difficult Terrain. If you end your turn in another creature's space, you are shunted to the last unoccupied space you occupied, and you take 1d8 force damage.""")
 	LocateAnimalsPlants = 	Spell("Locate Animals or Plants",2, "Divination", "1 Action", "Self", "Instantaneous", "Verbal, Somatic, Material", definition="""Describe or name a specific kind of Beast, Plant creature, or nonmagical plant. You learn the direction and distance to the closest creature or plant of that kind within 5 miles, if any are present.""")
 	LocateObject = 		Spell("Locate Object",2, "Divination", "1 Action", "Self", "Concentration, up to 10 minutes", "Verbal, Somatic, Material", definition="""Describe or name an object that is familiar to you. You sense the direction to the object's location if that object is within 1,000 feet of you. If the object is in motion, you know the direction of its movement.
 <br>
@@ -3208,7 +3208,7 @@ When the Cylinder appears, each creature in it makes a Constitution saving throw
 <br>
 3: Each creature in the cube must succeed on a Wisdom saving throw or begin giggling until the start of your next turn. A giggling creature is incapacitated and uses all its movement to move in a random direction.
 <br>
-4: Drops of molasses hover in the cube, making it 3 until the start of your next turn.""")
+4: Drops of molasses hover in the cube, making it Difficult Terrain until the start of your next turn.""")
 	MagicAura = 		Spell("Nystul's Magic Aura", 2,  "Illusion", "1 Action", "Touch", "24 hours", "Verbal, Somatic, Material", definition="""With a touch, you place an illusion on a willing creature or an object that isn't being worn or carried. A creature gains the Mask effect below, and an object gains the False Aura effect below. The effect lasts for the duration. If you cast the spell on the same target every day for 30 days, the illusion lasts until dispelled.
 <br>
 <b>Mask (Creature).</b> Choose a creature type other than the target's actual type. Spells and other magical effects treat the target as if it were a creature of the chosen type.
@@ -3276,7 +3276,7 @@ It extinguishes unprotected flames in its area that are torch-sized or smaller.
 <br>
 It hedges out vapor, gas, and fog that can be dispersed by strong wind.
 <br>
-The area is 3 for creatures other than you.
+The area is Difficult Terrain for creatures other than you.
 <br>
 The attack rolls of ranged weapon attacks have disadvantage if the attacks pass in or out of the wind.""")
 	WarpSense = 		Spell("Warp Sense", 2,  "Divination", "1 Action", "Self", "Concentration, up to 1 minute", "Verbal, Somatic, Material", definition="""For the duration, you sense the presence of portals, even inactive ones, within 30 feet of yourself.
@@ -3416,7 +3416,7 @@ Your walking speed increases by 10 feet.
 <br>
 You don't provoke opportunity attacks.
 <br>
-You can move through the space of another creature, and it doesn't count as 3. If you end your turn in another creature's space, you are shunted to the last unoccupied space you occupied, and you take 1d8 force damage.""")
+You can move through the space of another creature, and it doesn't count as Difficult Terrain. If you end your turn in another creature's space, you are shunted to the last unoccupied space you occupied, and you take 1d8 force damage.""")
 	Levitate = 				Spell("Levitate", 2, "Transmutation", "1 Action", "60 feet", "Concentration, up to 10 minutes", "Verbal, Somatic, Material", definition="""One creature or loose object of your choice that you can see within range rises vertically up to 20 feet and remains suspended there for the duration. The spell can levitate an object that weighs up to 500 pounds. An unwilling creature that succeeds on a Constitution saving throw is unaffected.
 <br>
 The target can move only by pushing or pulling against a fixed object or surface within reach (such as a wall or a ceiling), which allows it to move as if it were climbing. You can change the target's altitude by up to 20 feet in either direction on your turn. If you are the target, you can move up or down as part of your move. Otherwise, you can take a Magic action to move the target, which must remain within the spell's range.
@@ -3460,7 +3460,7 @@ When the Cylinder appears, each creature in it makes a Constitution saving throw
 <br>
 3: Each creature in the cube must succeed on a Wisdom saving throw or begin giggling until the start of your next turn. A giggling creature is incapacitated and uses all its movement to move in a random direction.
 <br>
-4: Drops of molasses hover in the cube, making it 3 until the start of your next turn.""")
+4: Drops of molasses hover in the cube, making it Difficult Terrain until the start of your next turn.""")
 	MagicAura = 			Spell("Nystul's Magic Aura",2,  "Illusion", "1 Action", "Touch", "24 hours", "Verbal, Somatic, Material", definition="""With a touch, you place an illusion on a willing creature or an object that isn't being worn or carried. A creature gains the Mask effect below, and an object gains the False Aura effect below. The effect lasts for the duration. If you cast the spell on the same target every day for 30 days, the illusion lasts until dispelled.
 <br>
 <b>Mask (Creature).</b> Choose a creature type other than the target's actual type. Spells and other magical effects treat the target as if it were a creature of the chosen type.
@@ -3528,7 +3528,7 @@ It extinguishes unprotected flames in its area that are torch-sized or smaller.
 <br>
 It hedges out vapor, gas, and fog that can be dispersed by strong wind.
 <br>
-The area is 3 for creatures other than you.
+The area is Difficult Terrain for creatures other than you.
 <br>
 The attack rolls of ranged weapon attacks have disadvantage if the attacks pass in or out of the wind.""")
 	WarpSense = 			Spell("Warp Sense",  2, "Divination", "1 Action", "Self", "Concentration, up to 1 minute", "Verbal, Somatic, Material", definition="""For the duration, you sense the presence of portals, even inactive ones, within 30 feet of yourself.
@@ -4703,7 +4703,7 @@ If the target is asleep, the messenger appears in the target's dreams and can co
 If the target is awake when you cast the spell, the messenger knows it and can either end the trance (and the spell) or wait for the target to sleep, at which point the messenger enters its dreams.
 <br>
 You can make the messenger terrifying to the target. If you do so, the messenger can deliver a message of no more than ten words, and then the target makes a Wisdom saving throw. On a failed save, the target gains no benefit from its rest, and it takes 3d6 Psychic damage when it wakes up.""")
-	Enervation = Spell("Enervation", 5, "Necromancy ", "1 Action ", "60 feet ", "Concentration, up to 1 minute ", "Verbal, Somatic", definition="""A tendril of inky darkness reaches out from you, touching a creature you can see within range to drain life from it. The target must make a Dexterity saving throw. On a successful save, the target takes 2d8 necrotic damage, and the spell ends. On a failed save, the target takes 4d8 necrotic damage, and until the spell ends, you can use your action on each of your turns to automatically deal 4d8 necrotic damage to the target. The spell ends if you use your action to do anything else, if the target is ever outside the spell's range, or if the target has 3 from you.
+	Enervation = Spell("Enervation", 5, "Necromancy ", "1 Action ", "60 feet ", "Concentration, up to 1 minute ", "Verbal, Somatic", definition="""A tendril of inky darkness reaches out from you, touching a creature you can see within range to drain life from it. The target must make a Dexterity saving throw. On a successful save, the target takes 2d8 necrotic damage, and the spell ends. On a failed save, the target takes 4d8 necrotic damage, and until the spell ends, you can use your action on each of your turns to automatically deal 4d8 necrotic damage to the target. The spell ends if you use your action to do anything else, if the target is ever outside the spell's range, or if the target has Total Cover from you.
 <br>
 Whenever the spell deals damage to a target, you regain hit points equal to half the amount of necrotic damage the target takes.
 <br>
@@ -4751,7 +4751,7 @@ If your concentration ends before the spell reaches its full duration, the devil
 If you possess an individual devil's talisman, you can summon that devil if it is of the appropriate challenge rating plus 1, and it obeys all your commands, with no Charisma checks required.
 <br>
 <b>At Higher Levels.</b> When you cast this spell using a spell slot of 6th level or higher, the challenge rating increases by 1 for each slot level above 5th.""")
-	Maelstrom = Spell("Maelstrom", 5, "Evocation ", "1 Action ", "120 feet ", "Concentration, up to 1 minute ", "Verbal, Somatic, Material", definition="""A swirling mass of 5-foot-deep water appears in a 30-foot radius centered on a point you can see within range. The point must be on the ground or in a body of water. Until the spell ends, that area is 3, and any creature that starts its turn there must succeed on a Strength saving throw or take 6d6 bludgeoning damage and be pulled 10 feet toward the center.""")
+	Maelstrom = Spell("Maelstrom", 5, "Evocation ", "1 Action ", "120 feet ", "Concentration, up to 1 minute ", "Verbal, Somatic, Material", definition="""A swirling mass of 5-foot-deep water appears in a 30-foot radius centered on a point you can see within range. The point must be on the ground or in a body of water. Until the spell ends, that area is Difficult Terrain, and any creature that starts its turn there must succeed on a Strength saving throw or take 6d6 bludgeoning damage and be pulled 10 feet toward the center.""")
 	NegativeEnergyFlood = Spell("Negative Energy Flood", 5, "Necromancy ", "1 Action ", "60 feet ", "Instantaneous ", "Verbal, Material", definition="""You send ribbons of negative energy at one creature you can see within range. Unless the target is undead, it must make a Constitution saving throw, taking 5d12 necrotic damage on a failed save, or half as much damage on a successful one. A target killed by this damage rises up as a zombie at the start of your next turn. The zombie pursues whatever creature it can see that is closest to it. Statistics for the zombie are in the Monster Manual.
 <br>
 If you target an undead with this spell, the target doesn't make a saving throw. Instead, roll 5d12. The target gains half the total as temporary hit points.""")
@@ -4819,7 +4819,7 @@ Locations of bodies of water
 For example, you could determine the location of a powerful monster in the area, the locations of bodies of water, and the locations of any towns.""")
 	WrathNature = Spell("Wrath Of Nature", 5, "Evocation", "1 Action ", "120 feet ", "Concentration, up to 1 minute ", "Verbal, Somatic", definition="""You call out to the spirits of nature to rouse them against your enemies. Choose a point you can see within range. The spirits cause trees, rocks, and grasses in a 60-foot cube centered on that point to become animated until the spell ends.
 <br>
-<b>Grasses and Undergrowth.</b> Any area of ground in the cube that is covered by grass or undergrowth is 3 for your enemies.
+<b>Grasses and Undergrowth.</b> Any area of ground in the cube that is covered by grass or undergrowth is Difficult Terrain for your enemies.
 <br>
 <b>Trees.</b> At the start of each of your turns, each of your enemies within 10 feet of any tree in the cube must succeed on a Dexterity saving throw or take 4d6 slashing damage from whipping branches.
 <br>
@@ -4908,7 +4908,7 @@ If the target is asleep, the messenger appears in the target's dreams and can co
 If the target is awake when you cast the spell, the messenger knows it and can either end the trance (and the spell) or wait for the target to sleep, at which point the messenger enters its dreams.
 <br>
 You can make the messenger terrifying to the target. If you do so, the messenger can deliver a message of no more than ten words, and then the target makes a Wisdom saving throw. On a failed save, the target gains no benefit from its rest, and it takes 3d6 Psychic damage when it wakes up.""")
-	Enervation = Spell("Enervation", 5, "Necromancy ", "1 Action ", "60 feet ", "Concentration, up to 1 minute ", "Verbal, Somatic", definition="""A tendril of inky darkness reaches out from you, touching a creature you can see within range to drain life from it. The target must make a Dexterity saving throw. On a successful save, the target takes 2d8 necrotic damage, and the spell ends. On a failed save, the target takes 4d8 necrotic damage, and until the spell ends, you can use your action on each of your turns to automatically deal 4d8 necrotic damage to the target. The spell ends if you use your action to do anything else, if the target is ever outside the spell's range, or if the target has 3 from you.
+	Enervation = Spell("Enervation", 5, "Necromancy ", "1 Action ", "60 feet ", "Concentration, up to 1 minute ", "Verbal, Somatic", definition="""A tendril of inky darkness reaches out from you, touching a creature you can see within range to drain life from it. The target must make a Dexterity saving throw. On a successful save, the target takes 2d8 necrotic damage, and the spell ends. On a failed save, the target takes 4d8 necrotic damage, and until the spell ends, you can use your action on each of your turns to automatically deal 4d8 necrotic damage to the target. The spell ends if you use your action to do anything else, if the target is ever outside the spell's range, or if the target has Total Cover from you.
 <br>
 Whenever the spell deals damage to a target, you regain hit points equal to half the amount of necrotic damage the target takes.
 <br>
@@ -4956,7 +4956,7 @@ If your concentration ends before the spell reaches its full duration, the devil
 If you possess an individual devil's talisman, you can summon that devil if it is of the appropriate challenge rating plus 1, and it obeys all your commands, with no Charisma checks required.
 <br>
 <b>At Higher Levels.</b> When you cast this spell using a spell slot of 6th level or higher, the challenge rating increases by 1 for each slot level above 5th.""")
-	Maelstrom = 		Spell("Maelstrom", 5, "Evocation ", "1 Action ", "120 feet ", "Concentration, up to 1 minute ", "Verbal, Somatic, Material", definition="""A swirling mass of 5-foot-deep water appears in a 30-foot radius centered on a point you can see within range. The point must be on the ground or in a body of water. Until the spell ends, that area is 3, and any creature that starts its turn there must succeed on a Strength saving throw or take 6d6 bludgeoning damage and be pulled 10 feet toward the center.""")
+	Maelstrom = 		Spell("Maelstrom", 5, "Evocation ", "1 Action ", "120 feet ", "Concentration, up to 1 minute ", "Verbal, Somatic, Material", definition="""A swirling mass of 5-foot-deep water appears in a 30-foot radius centered on a point you can see within range. The point must be on the ground or in a body of water. Until the spell ends, that area is Difficult Terrain, and any creature that starts its turn there must succeed on a Strength saving throw or take 6d6 bludgeoning damage and be pulled 10 feet toward the center.""")
 	NegativeEnergyFlood = Spell("Negative Energy Flood", 5, "Necromancy ", "1 Action ", "60 feet ", "Instantaneous ", "Verbal, Material", definition="""You send ribbons of negative energy at one creature you can see within range. Unless the target is undead, it must make a Constitution saving throw, taking 5d12 necrotic damage on a failed save, or half as much damage on a successful one. A target killed by this damage rises up as a zombie at the start of your next turn. The zombie pursues whatever creature it can see that is closest to it. Statistics for the zombie are in the Monster Manual.
 <br>
 If you target an undead with this spell, the target doesn't make a saving throw. Instead, roll 5d12. The target gains half the total as temporary hit points.""")
@@ -5025,7 +5025,7 @@ Locations of bodies of water
 For example, you could determine the location of a powerful monster in the area, the locations of bodies of water, and the locations of any towns.""")
 	WrathNature = Spell("Wrath Of Nature", 5, "Evocation", "1 Action ", "120 feet ", "Concentration, up to 1 minute ", "Verbal, Somatic", definition="""You call out to the spirits of nature to rouse them against your enemies. Choose a point you can see within range. The spirits cause trees, rocks, and grasses in a 60-foot cube centered on that point to become animated until the spell ends.
 <br>
-<b>Grasses and Undergrowth.</b> Any area of ground in the cube that is covered by grass or undergrowth is 3 for your enemies.
+<b>Grasses and Undergrowth.</b> Any area of ground in the cube that is covered by grass or undergrowth is Difficult Terrain for your enemies.
 <br>
 <b>Trees.</b> At the start of each of your turns, each of your enemies within 10 feet of any tree in the cube must succeed on a Dexterity saving throw or take 4d6 slashing damage from whipping branches.
 <br>
@@ -5504,7 +5504,7 @@ if LEVEL6:
 	BladeBarrier = Spell("Blade Barrier", 6, "Evocation", "1 Action", "90 feet", "Concentration, up to 10 minutes", "Verbal, Somatic", definition="""You create a wall of whirling blades made of magical energy. The wall appears within range and lasts for the duration. You make a straight wall up to 100 feet long, 20 feet high, and 5 feet thick, or a ringed wall up to 60 feet in diameter, 20 feet high, and 5 feet thick. The wall provides Three-Quarters Cover, and its space is Difficult Terrain.
 <br>
 Any creature in the wall's space makes a Dexterity saving throw, taking 6d10 Force damage on a failed save or half as much damage on a successful one. A creature also makes that save if it enters the wall's space or ends its turn there. A creature makes that save only once per turn.""")
-	BonesEarth = Spell("Bones of the Earth", 6, "Transmutation", "1 Action", "120 feet", "Instantaneous", "Verbal, Somatic", definition="""You cause up to six pillars of stone to burst from places on the ground that you can see within range. Each pillar is a cylinder that has a diameter of 5 feet and a height of up to 30 feet. The ground where a pillar appears must be wide enough for its diameter, and you can target the ground under a creature if that creature is Medium or smaller. Each pillar has AC 5 and 30 hit points. When reduced to 0 hit points, a pillar crumbles into rubble, which creates an area of 3 with a 10-foot radius that lasts until the rubble is cleared. Each 5-foot-diameter portion of the area requires at least 1 minute to clear by hand.
+	BonesEarth = Spell("Bones of the Earth", 6, "Transmutation", "1 Action", "120 feet", "Instantaneous", "Verbal, Somatic", definition="""You cause up to six pillars of stone to burst from places on the ground that you can see within range. Each pillar is a cylinder that has a diameter of 5 feet and a height of up to 30 feet. The ground where a pillar appears must be wide enough for its diameter, and you can target the ground under a creature if that creature is Medium or smaller. Each pillar has AC 5 and 30 hit points. When reduced to 0 hit points, a pillar crumbles into rubble, which creates an area of Difficult Terrain with a 10-foot radius that lasts until the rubble is cleared. Each 5-foot-diameter portion of the area requires at least 1 minute to clear by hand.
 <br>
 If a pillar is created under a creature, that creature must succeed on a Dexterity saving throw or be lifted by the pillar. A creature can choose to fail the save.
 <br>
@@ -5552,7 +5552,7 @@ Thereafter, you can take a Magic action to speak the object's name and crush the
 If another creature is holding or carrying the object, crushing the sapphire doesn't transport it, but instead you learn who that creature is and where that creature is currently located.""")
 	FizbanPlatinumShield = Spell("Fizban's Platinum Shield", 6, "Abjuration", "1 Bonus Action", "60ft", "Concentration, up to 1 minute", "Verbal, Somatic, Material", definition="""You create a field of silvery light that surrounds a creature of your choice within range (you can choose yourself). The field sheds dim light out to 5 feet. While surrounded by the field, a creature gains the following benefits:
 <br>
-<b>Cover.</b> The creature has 3.
+<b>Cover.</b> The creature has Half Cover.
 <br>
 <b>Damage Resistance.</b> The creature has resistance to acid, cold, fire, lightning, and poison damage.
 <br>
@@ -5589,9 +5589,9 @@ You can use your action to create a line of fire 15 feet long and 5 feet wide ex
 <br>
 You are immune to cold damage and have resistance to fire damage.
 <br>
-You can move across 3 created by ice or snow without spending extra movement.
+You can move across Difficult Terrain created by ice or snow without spending extra movement.
 <br>
-The ground in a 10-foot radius around you is icy and is 3 for creatures other than you. The radius moves with you.
+The ground in a 10-foot radius around you is icy and is Difficult Terrain for creatures other than you. The radius moves with you.
 <br>
 You can use your action to create a 15-foot cone of freezing wind extending from your outstretched hand in a direction you choose. Each creature in the cone must make a Constitution saving throw. A creature takes 4d6 cold damage on a failed save, or half as much damage on a successful one. A creature that fails its save against this effect has its speed halved until the start of your next turn.""")
 	InvestitureStone = Spell("Investiture of Stone", 6, "Transmutation", "1 Action", "Self", "Concentration, up to 10 minutes", "Verbal, Somatic", definition="""Until the spell ends, bits of rock spread across your body, and you gain the following benefits:
@@ -5600,7 +5600,7 @@ You have resistance to bludgeoning, piercing, and slashing damage from nonmagica
 <br>
 You can use your action to create a small earthquake on the ground in a 15-foot radius centered on you. Other creatures on that ground must succeed on a Dexterity saving throw or be knocked prone.
 <br>
-You can move across 3 made of earth or stone without spending extra movement. You can move through solid earth or stone as if it was air and without destabilizing it, but you can't end your movement there. If you do so, you are ejected to the nearest unoccupied space, this spell ends, and you are stunned until the end of your next turn.""")
+You can move across Difficult Terrain made of earth or stone without spending extra movement. You can move through solid earth or stone as if it was air and without destabilizing it, but you can't end your movement there. If you do so, you are ejected to the nearest unoccupied space, this spell ends, and you are stunned until the end of your next turn.""")
 	MagicJar = Spell("Magic Jar", 6, "Necromancy", "1 Minute", "Self", "Until dispelled", "Verbal, Somatic, Material", definition="""Your body falls into a catatonic state as your soul leaves it and enters the container you used for the spell's Material component. While your soul inhabits the container, you are aware of your surroundings as if you were in the container's space. You can't move or take Reactions. The only action you can take is to project your soul up to 100 feet out of the container, either returning to your living body (and ending the spell) or attempting to possess a Humanoid's body.
 <br>
 You can attempt to possess any Humanoid within 100 feet of you that you can see (creatures warded by a Protection from Evil and Good or Magic Circle spell can't be possessed). The target makes a Charisma saving throw. On a failed save, your soul enters the target's body, and the target's soul becomes trapped in the container. On a successful save, the target resists your efforts to possess it, and you can't attempt to possess it again for 24 hours.
@@ -5749,7 +5749,7 @@ For the duration, a mote of brilliant radiance shines above you. It sheds Bright
 	BladeBarrier = Spell("Blade Barrier", 6, "Evocation", "1 Action", "90 feet", "Concentration, up to 10 minutes", "Verbal, Somatic", definition="""You create a wall of whirling blades made of magical energy. The wall appears within range and lasts for the duration. You make a straight wall up to 100 feet long, 20 feet high, and 5 feet thick, or a ringed wall up to 60 feet in diameter, 20 feet high, and 5 feet thick. The wall provides Three-Quarters Cover, and its space is Difficult Terrain.
 <br>
 Any creature in the wall's space makes a Dexterity saving throw, taking 6d10 Force damage on a failed save or half as much damage on a successful one. A creature also makes that save if it enters the wall's space or ends its turn there. A creature makes that save only once per turn.""")
-	BonesEarth = Spell("Bones of the Earth", 6, "Transmutation", "1 Action", "120 feet", "Instantaneous", "Verbal, Somatic", definition="""You cause up to six pillars of stone to burst from places on the ground that you can see within range. Each pillar is a cylinder that has a diameter of 5 feet and a height of up to 30 feet. The ground where a pillar appears must be wide enough for its diameter, and you can target the ground under a creature if that creature is Medium or smaller. Each pillar has AC 5 and 30 hit points. When reduced to 0 hit points, a pillar crumbles into rubble, which creates an area of 3 with a 10-foot radius that lasts until the rubble is cleared. Each 5-foot-diameter portion of the area requires at least 1 minute to clear by hand.
+	BonesEarth = Spell("Bones of the Earth", 6, "Transmutation", "1 Action", "120 feet", "Instantaneous", "Verbal, Somatic", definition="""You cause up to six pillars of stone to burst from places on the ground that you can see within range. Each pillar is a cylinder that has a diameter of 5 feet and a height of up to 30 feet. The ground where a pillar appears must be wide enough for its diameter, and you can target the ground under a creature if that creature is Medium or smaller. Each pillar has AC 5 and 30 hit points. When reduced to 0 hit points, a pillar crumbles into rubble, which creates an area of Difficult Terrain with a 10-foot radius that lasts until the rubble is cleared. Each 5-foot-diameter portion of the area requires at least 1 minute to clear by hand.
 <br>
 If a pillar is created under a creature, that creature must succeed on a Dexterity saving throw or be lifted by the pillar. A creature can choose to fail the save.
 <br>
@@ -5795,7 +5795,7 @@ Thereafter, you can take a Magic action to speak the object's name and crush the
 If another creature is holding or carrying the object, crushing the sapphire doesn't transport it, but instead you learn who that creature is and where that creature is currently located.""")
 	FizbanPlatinumShield = Spell("Fizban's Platinum Shield", 6, "Abjuration", "1 Bonus Action", "60ft", "Concentration, up to 1 minute", "Verbal, Somatic, Material", definition="""You create a field of silvery light that surrounds a creature of your choice within range (you can choose yourself). The field sheds dim light out to 5 feet. While surrounded by the field, a creature gains the following benefits:
 <br>
-<b>Cover.</b> The creature has 3.
+<b>Cover.</b> The creature has Half Cover.
 <br>
 <b>Damage Resistance.</b> The creature has resistance to acid, cold, fire, lightning, and poison damage.
 <br>
@@ -5832,9 +5832,9 @@ You can use your action to create a line of fire 15 feet long and 5 feet wide ex
 <br>
 You are immune to cold damage and have resistance to fire damage.
 <br>
-You can move across 3 created by ice or snow without spending extra movement.
+You can move across Difficult Terrain created by ice or snow without spending extra movement.
 <br>
-The ground in a 10-foot radius around you is icy and is 3 for creatures other than you. The radius moves with you.
+The ground in a 10-foot radius around you is icy and is Difficult Terrain for creatures other than you. The radius moves with you.
 <br>
 You can use your action to create a 15-foot cone of freezing wind extending from your outstretched hand in a direction you choose. Each creature in the cone must make a Constitution saving throw. A creature takes 4d6 cold damage on a failed save, or half as much damage on a successful one. A creature that fails its save against this effect has its speed halved until the start of your next turn.""")
 	InvestitureStone = Spell("Investiture of Stone", 6, "Transmutation", "1 Action", "Self", "Concentration, up to 10 minutes", "Verbal, Somatic", definition="""Until the spell ends, bits of rock spread across your body, and you gain the following benefits:
@@ -5843,7 +5843,7 @@ You have resistance to bludgeoning, piercing, and slashing damage from nonmagica
 <br>
 You can use your action to create a small earthquake on the ground in a 15-foot radius centered on you. Other creatures on that ground must succeed on a Dexterity saving throw or be knocked prone.
 <br>
-You can move across 3 made of earth or stone without spending extra movement. You can move through solid earth or stone as if it was air and without destabilizing it, but you can't end your movement there. If you do so, you are ejected to the nearest unoccupied space, this spell ends, and you are stunned until the end of your next turn.""")
+You can move across Difficult Terrain made of earth or stone without spending extra movement. You can move through solid earth or stone as if it was air and without destabilizing it, but you can't end your movement there. If you do so, you are ejected to the nearest unoccupied space, this spell ends, and you are stunned until the end of your next turn.""")
 	MagicJar = Spell("Magic Jar", 6, "Necromancy", "1 Minute", "Self", "Until dispelled", "Verbal, Somatic, Material", definition="""Your body falls into a catatonic state as your soul leaves it and enters the container you used for the spell's Material component. While your soul inhabits the container, you are aware of your surroundings as if you were in the container's space. You can't move or take Reactions. The only action you can take is to project your soul up to 100 feet out of the container, either returning to your living body (and ending the spell) or attempting to possess a Humanoid's body.
 <br>
 You can attempt to possess any Humanoid within 100 feet of you that you can see (creatures warded by a Protection from Evil and Good or Magic Circle spell can't be possessed). The target makes a Charisma saving throw. On a failed save, your soul enters the target's body, and the target's soul becomes trapped in the container. On a successful save, the target resists your efforts to possess it, and you can't attempt to possess it again for 24 hours.
@@ -6213,7 +6213,7 @@ Casting this spell on the same spot every day for a year makes this effect perma
 	TetherEssence = Spell("Tether Essence", 7, "Necromancy D", "1 Action", "60 feet", "Concentration, up to 1 hour", "Verbal, Somatic, Material", definition="""Two creatures you can see within range must make a Constitution saving throw, with disadvantage if they are within 30 feet of each other. Either creature can willingly fail the save. If either save succeeds, the spell has no effect. If both saves fail, the creatures are magically linked for the duration, regardless of the distance between them. When damage is dealt to one of them, the same damage is dealt to the other one. If hit points are restored to one of them, the same number of hit points are restored to the other one. If either of the tethered creatures is reduced to 0 hit points, the spell ends on both. If the spell ends on one creature, it ends on both.""")
 	DraconicTransformation = Spell("Draconic Transformation", 7, "Transmutation", "1 Bonus Action", "Self", "Concentration, up to 1 minute", "Verbal, Somatic, Material", definition="""With a roar, you draw on the magic of dragons to transform yourself, taking on draconic features. You gain the following benefits until the spell ends:
 <br>
-<b>Blindsight.</b> You have blindsight with a range of 30 feet. Within that range, you can effectively see anything that isn't behind 3, even if you're blinded or in darkness. Moreover, you can see an invisible creature, unless the creature successfully hides from you.
+<b>Blindsight.</b> You have blindsight with a range of 30 feet. Within that range, you can effectively see anything that isn't behind Total Cover, even if you're blinded or in darkness. Moreover, you can see an invisible creature, unless the creature successfully hides from you.
 <br>
 <b>Breath Weapon.</b> When you cast this spell, and as a bonus action on subsequent turns for the duration, you can exhale shimmering energy in a 60-foot cone. Each creature in that area must make a Dexterity saving throw, taking 6d8 force damage on a failed save, or half as much damage on a successful one.
 <br>
@@ -6337,7 +6337,7 @@ Casting this spell on the same spot every day for a year makes this effect perma
 	TetherEssence = Spell("Tether Essence", 7, "Necromancy D", "1 Action", "60 feet", "Concentration, up to 1 hour", "Verbal, Somatic, Material", definition="""Two creatures you can see within range must make a Constitution saving throw, with disadvantage if they are within 30 feet of each other. Either creature can willingly fail the save. If either save succeeds, the spell has no effect. If both saves fail, the creatures are magically linked for the duration, regardless of the distance between them. When damage is dealt to one of them, the same damage is dealt to the other one. If hit points are restored to one of them, the same number of hit points are restored to the other one. If either of the tethered creatures is reduced to 0 hit points, the spell ends on both. If the spell ends on one creature, it ends on both.""")
 	DraconicTransformation = Spell("Draconic Transformation", 7, "Transmutation", "1 Bonus Action", "Self", "Concentration, up to 1 minute", "Verbal, Somatic, Material", definition="""With a roar, you draw on the magic of dragons to transform yourself, taking on draconic features. You gain the following benefits until the spell ends:
 <br>
-<b>Blindsight.</b> You have blindsight with a range of 30 feet. Within that range, you can effectively see anything that isn't behind 3, even if you're blinded or in darkness. Moreover, you can see an invisible creature, unless the creature successfully hides from you.
+<b>Blindsight.</b> You have blindsight with a range of 30 feet. Within that range, you can effectively see anything that isn't behind Total Cover, even if you're blinded or in darkness. Moreover, you can see an invisible creature, unless the creature successfully hides from you.
 <br>
 <b>Breath Weapon.</b> When you cast this spell, and as a bonus action on subsequent turns for the duration, you can exhale shimmering energy in a 60-foot cone. Each creature in that area must make a Dexterity saving throw, taking 6d8 force damage on a failed save, or half as much damage on a successful one.
 <br>
@@ -6529,7 +6529,7 @@ The target gains a number of Temporary Hit Points equal to the Hit Points of the
 If the original creature dies after the clone finishes forming, the creature's soul transfers to the clone if the soul is free and willing to return. The clone is physically identical to the original and has the same personality, memories, and abilities, but none of the original's equipment. The creature's original remains, if any, become inert and can't be revived, since the creature's soul is elsewhere.""")
 	DarkStar = Spell("Dark Star", 8, "Evocation DG", "1 Action", "150 Feet", "Concentration, up to 1 minute", "Verbal, Somatic, Material", definition="""This spell creates a sphere centered on a point you choose within range. The sphere can have a radius of up to 40 feet. The area within this sphere is filled with magical darkness and crushing gravitational force.
 <br>
-For the duration, the spell's area is 3. A creature with darkvision can't see through the magical darkness, and nonmagical light can't illuminate it. No sound can be created within or pass through the area. Any creature or object entirely inside the sphere is immune to thunder damage, and creatures are deafened while entirely inside it. Casting a spell that includes a verbal component is impossible there.
+For the duration, the spell's area is Difficult Terrain. A creature with darkvision can't see through the magical darkness, and nonmagical light can't illuminate it. No sound can be created within or pass through the area. Any creature or object entirely inside the sphere is immune to thunder damage, and creatures are deafened while entirely inside it. Casting a spell that includes a verbal component is impossible there.
 <br>
 Any creature that enters the spell's area for the first time on a turn or starts its turn there must make a Constitution saving throw. The creature takes 8d10 force damage on a failed save, or half as much damage on a successful one. A creature reduced to 0 hit points by this damage is disintegrated. A disintegrated creature and everything it is wearing and carrying, except magic items, are reduced to a pile of fine gray dust.""")
 	IllusoryDragon = Spell("Illusory Dragon", 8, "Illusion", "1 Action", "120 feet", "Concentration, up to 1 minute", "Somatic", definition="""By gathering threads of shadow material from the Shadowfell, you create a Huge shadowy dragon in an unoccupied space that you can see within range. The illusion lasts for the spell's duration and occupies its space, as if it were a creature.
@@ -6652,7 +6652,7 @@ The target gains a number of Temporary Hit Points equal to the Hit Points of the
 If the original creature dies after the clone finishes forming, the creature's soul transfers to the clone if the soul is free and willing to return. The clone is physically identical to the original and has the same personality, memories, and abilities, but none of the original's equipment. The creature's original remains, if any, become inert and can't be revived, since the creature's soul is elsewhere.""")
 	DarkStar = Spell("Dark Star", 8, "Evocation DG", "1 Action", "150 Feet", "Concentration, up to 1 minute", "Verbal, Somatic, Material", definition="""This spell creates a sphere centered on a point you choose within range. The sphere can have a radius of up to 40 feet. The area within this sphere is filled with magical darkness and crushing gravitational force.
 <br>
-For the duration, the spell's area is 3. A creature with darkvision can't see through the magical darkness, and nonmagical light can't illuminate it. No sound can be created within or pass through the area. Any creature or object entirely inside the sphere is immune to thunder damage, and creatures are deafened while entirely inside it. Casting a spell that includes a verbal component is impossible there.
+For the duration, the spell's area is Difficult Terrain. A creature with darkvision can't see through the magical darkness, and nonmagical light can't illuminate it. No sound can be created within or pass through the area. Any creature or object entirely inside the sphere is immune to thunder damage, and creatures are deafened while entirely inside it. Casting a spell that includes a verbal component is impossible there.
 <br>
 Any creature that enters the spell's area for the first time on a turn or starts its turn there must make a Constitution saving throw. The creature takes 8d10 force damage on a failed save, or half as much damage on a successful one. A creature reduced to 0 hit points by this damage is disintegrated. A disintegrated creature and everything it is wearing and carrying, except magic items, are reduced to a pile of fine gray dust.""")
 	IllusoryDragon = Spell("Illusory Dragon", 8, "Illusion", "1 Action", "120 feet", "Concentration, up to 1 minute", "Somatic", definition="""By gathering threads of shadow material from the Shadowfell, you create a Huge shadowy dragon in an unoccupied space that you can see within range. The illusion lasts for the spell's duration and occupies its space, as if it were a creature.
@@ -6879,7 +6879,7 @@ The wall, which has AC 10, can be destroyed one layer at a time, in order from r
 Each target must make an Intelligence saving throw. On a failed save, a target takes 14d6 psychic damage and is stunned. On a successful save, a target takes half as much damage and isn't stunned. If a target is killed by this damage, its head explodes, assuming it has one.
 <br>
 A stunned target can make an Intelligence saving throw at the end of each of its turns. On a successful save, the stunning effect ends.""")
-	RavenousVoid = Spell("Ravenous Void", 9, "Evocation DG", "1 Action", "1,000 feet", "Concentration, up to 1 minute", "Verbal, Somatic, Material", definition="""You create a 20-foot-radius sphere of destructive gravitational force centered on a point you can see within range. For the spell's duration, the sphere and any space within 100 feet of it are 3, and nonmagical objects fully inside the sphere are destroyed if they aren't being worn or carried.
+	RavenousVoid = Spell("Ravenous Void", 9, "Evocation DG", "1 Action", "1,000 feet", "Concentration, up to 1 minute", "Verbal, Somatic, Material", definition="""You create a 20-foot-radius sphere of destructive gravitational force centered on a point you can see within range. For the spell's duration, the sphere and any space within 100 feet of it are Difficult Terrain, and nonmagical objects fully inside the sphere are destroyed if they aren't being worn or carried.
 <br>
 When the sphere appears and at the start of each of your turns until the spell ends, unsecured objects within 100 feet of the sphere are pulled toward the sphere's center, ending in an unoccupied space as close to the center as possible.
 <br>
@@ -6972,7 +6972,7 @@ The wall, which has AC 10, can be destroyed one layer at a time, in order from r
 Each target must make an Intelligence saving throw. On a failed save, a target takes 14d6 psychic damage and is stunned. On a successful save, a target takes half as much damage and isn't stunned. If a target is killed by this damage, its head explodes, assuming it has one.
 <br>
 A stunned target can make an Intelligence saving throw at the end of each of its turns. On a successful save, the stunning effect ends.""")
-	RavenousVoid = Spell("Ravenous Void", 9, "Evocation DG", "1 Action", "1,000 feet", "Concentration, up to 1 minute", "Verbal, Somatic, Material", definition="""You create a 20-foot-radius sphere of destructive gravitational force centered on a point you can see within range. For the spell's duration, the sphere and any space within 100 feet of it are 3, and nonmagical objects fully inside the sphere are destroyed if they aren't being worn or carried.
+	RavenousVoid = Spell("Ravenous Void", 9, "Evocation DG", "1 Action", "1,000 feet", "Concentration, up to 1 minute", "Verbal, Somatic, Material", definition="""You create a 20-foot-radius sphere of destructive gravitational force centered on a point you can see within range. For the spell's duration, the sphere and any space within 100 feet of it are Difficult Terrain, and nonmagical objects fully inside the sphere are destroyed if they aren't being worn or carried.
 <br>
 When the sphere appears and at the start of each of your turns until the spell ends, unsecured objects within 100 feet of the sphere are pulled toward the sphere's center, ending in an unoccupied space as close to the center as possible.
 <br>
