@@ -1920,7 +1920,8 @@ def Names(genus):
 	ZEPHYRIAN = "Zephyrian" in genus
 	CRONUSIAN = "Cronusian" in genus
 
-	Names = Elementals
+	#-- A copy: the lines below add to it, and Elementals must stay as written.
+	Names = list(Elementals)
 
 
 	if ATLANTIAN:

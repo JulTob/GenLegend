@@ -1171,13 +1171,14 @@ def ConditionImmunities(npc):
 
 def Protections(npc):
 	# Select one protection randomly
-	selected_protections = set()
+	#-- A dict keeps the order they were drawn in; a set reorders on every start.
+	selected_protections = {}
 	number = PB(Dice(npc.pb))
 		## 	or any other logic to determine the number of protections
 	for _ in range(number):
 		protection = Protection(npc)
-		selected_protections.add(protection)
-	# Convert set to string for printing
+		selected_protections[protection] = None
+	# Convert to string for printing
 	protections_string = '\n\n'.join(selected_protections)
 
 	return protections_string
@@ -1547,7 +1548,7 @@ def Protection(npc):
 	possible_Protections += Protections_race.get(race, [])
 	possible_Protections += Protections_subrace.get(subrace, [])
 	possible_Protections += Protections_background.get(background, [])
-	possible_Protections = list(set(possible_Protections))
+	possible_Protections = list(dict.fromkeys(possible_Protections))
 
 	if not possible_Protections:
 		return "<u>None</u>"
@@ -1639,7 +1640,7 @@ def Beast(npc):
 			}
 
 		# Fetch the extra skills for the selected race and background
-		beasts = list(set(
+		beasts = list(dict.fromkeys(
 			beast_race.get(npc.race, []) +
 			beast_subrace.get(npc.subrace, []) +
 			beast_background.get(npc.background, [])))
@@ -1753,7 +1754,7 @@ def Invocation(npc):
 			}
 
 		# Fetch the extra skills for the selected race and background
-		beasts = list(set(
+		beasts = list(dict.fromkeys(
 			beast_race.get(npc.race, []) +
 			beast_subrace.get(npc.subrace, []) +
 			beast_background.get(npc.background, [])))

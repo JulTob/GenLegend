@@ -596,7 +596,20 @@ def _mint_npc(adventure, rng):
 	level = max(1, adventure.level + rng.choice([*(-1, 0, 0, 1)]))
 
 	try:
+		drawn = summon_nonplayer(
+				level=level,
+				seed=seed,
+				light=True,
+				)
+		if not (drawn.char_class and drawn.background):
+			return drawn
+
+		#-- Drawing the identity spends dice that asking for it does not, so the
+		#-- same seed gives another name. The card's link asks for it: so do we.
 		return summon_nonplayer(
+				race=drawn.race,
+				guild=drawn.char_class,
+				background=drawn.background,
 				level=level,
 				seed=seed,
 				light=True,
