@@ -443,5 +443,10 @@
   "four": "cuatro",
   "six": "seis",
   "eight": "ocho"
- }
+ },
+ "area": {"Urban": "la ciudad", "Forest": "el bosque", "Dungeon": "la mazmorra", "Swamp": "la ciénaga", "Mountain": "la montaña", "Desert": "el desierto", "Coast": "la costa", "Graveyard": "el cementerio"},
+ "lair": {"Tower": "la torre", "Temple": "el templo", "Castle": "el castillo", "Catacomb": "la catacumba", "Port Den": "la guarida del puerto", "Circle": "el círculo de piedras", "Cave": "la cueva", "Manor": "la mansión"},
+ "areaname": {"Urban": "Ciudad", "Forest": "Bosque", "Dungeon": "Mazmorra", "Swamp": "Ciénaga", "Mountain": "Montaña", "Desert": "Desierto", "Coast": "Costa", "Graveyard": "Cementerio"},
+ "lairname": {"Tower": "Torre", "Temple": "Templo", "Castle": "Castillo", "Catacomb": "Catacumba", "Port Den": "Guarida del puerto", "Circle": "Círculo de piedras", "Cave": "Cueva", "Manor": "Mansión"},
+ "role": {"Merchant": "Mercader", "Witness": "Testigo", "Agent": "Agente", "Rival": "Rival", "Wanderer": "Caminante", "Petitioner": "Solicitante", "DM Character": "Personaje del DM"}
 }

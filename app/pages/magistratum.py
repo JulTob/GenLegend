@@ -110,7 +110,7 @@ def _occupant(occupant: Any, host: Any) -> Tag:
             {"class": "dm-occupant"},
             tags.h4(f"{occupant.kind}: {occupant.name}"),
             tags.p(occupant.why_here),
-            tags.a({"href": local(path), "data-summons": ""}, f"{t('Open the sheet of')} {occupant.name}") if path else None,
+            tags.a({"href": local(path), "data-summons": ""}, f"Open the sheet of {occupant.name}") if path else None,
             )
 
 
@@ -181,7 +181,7 @@ async def show(request: Request) -> Response:
                     tags.a({"class": "seal", "href": local(f"{path}?scene=1"), "data-summons": ""}, tags.span(t("Draw a scene"))),
                     tags.a({"class": "quill", "href": local(nonplayer_path(host)), "data-summons": ""}, t("Open DM Character sheet")),
                     ),
-            _scene(scene, host) if scene else None,
+            localized(_scene(scene, host)) if scene else None,
             )
 
 

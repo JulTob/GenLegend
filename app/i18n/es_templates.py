@@ -26,8 +26,9 @@ from app.i18n.es_story import titled
 
 _SLOT = re.compile(r"\{([a-z]+)(\d*)\}")
 _OPEN = {
-        #-- Letters of any script, with their marks, apostrophes, hyphens and spaces.
-        "name": r"[^\W\d_][^\d<>{}\",;:!?]*?",
+        #-- Letters of any script, with their marks, apostrophes, hyphens and spaces,
+        #-- and the colon inside "Centir:X".
+        "name": r"[^\W\d_](?:[^\d<>{}\",;:!?]|:(?=\w))*?",
         "title": r"[A-Z][^\d<>{}\".,;:!?]*?",
         "race": r"[A-Z][\w' -]*?",
         "term": r"[^<>{}.]+?",

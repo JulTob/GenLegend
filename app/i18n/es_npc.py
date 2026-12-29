@@ -15,6 +15,7 @@ from pathlib import Path
 
 from app.i18n.es_items import DAMAGE
 from app.i18n.es_items import damage_property
+from app.i18n.es_story import titled
 from app.i18n.es_templates import Entries
 
 
@@ -36,6 +37,7 @@ _FORGED = re.compile(rf"({_DAMAGE}) (.+)")
 _NONMAGICAL = re.compile(
         r"bludgeoning, piercing, and slashing from nonmagical attacks( that aren't silvered)?"
         )
+_FRAMED = re.compile(r"Your DM Character is (.+?)(?:, (The .+?))?(?: — (.+))?\.")
 _TAGGED = re.compile(r"(?:([A-Z][a-z]+(?:, [A-Z][a-z]+)*) · )?Tags: (.+)")
 
 
@@ -164,6 +166,47 @@ def _mood(text: str) -> str | None:
     return None
 
 
+def _calling(text: str) -> str | None:
+    """"High Elf Wizard Sage", a species, a Guild and a Background, read apart."""
+    from app.i18n import _spanish
+
+    words = text.split()
+    for end in range(len(words), 0, -1):
+        first = " ".join(words[:end])
+        name = _POOLS["creatures"].get(first) or _spanish(first)
+        rest = name and (_calling(" ".join(words[end:])) if end < len(words) else "")
+        if rest is not None and name:
+            return f"{name} · {rest}" if rest else name
+    return None
+
+
+def _framed(text: str) -> str | None:
+    """The DM Companion's "Your DM Character is Alaxandar, The Green — Elf Druid Guide."."""
+    found = _FRAMED.fullmatch(text)
+    if not found:
+        return None
+    name, title, calling = found.groups()
+    said = f"Tu personaje del DM es {name}"
+    if title:
+        spanish = titled(title) or title
+        said += f", {spanish[0].lower()}{spanish[1:]}"
+    if calling:
+        known = _calling(calling)
+        if known is None:
+            return None
+        said += f" ({known})"
+    return f"{said}."
+
+
+def _trait(text: str) -> str | None:
+    """"Trait: I would rather observe than meddle.", on a face of a scene."""
+    from app.i18n import _spanish
+
+    trait = text.removeprefix("Trait: ")
+    spanish = _spanish(trait) if trait != text else None
+    return spanish and f"Rasgo: {spanish}"
+
+
 def translate(block: str) -> str | None:
     """A block of a NonPlayer sheet in Spanish, or None when a piece is unknown."""
     from app.i18n import _spanish
@@ -178,6 +221,8 @@ def translate(block: str) -> str | None:
                 or _damage_list(block)
                 or _tags(block)
                 or _paired(block)
+                or _framed(block)
+                or _trait(block)
                 or _mood(block)
                 )
 
