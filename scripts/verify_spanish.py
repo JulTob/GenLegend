@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from scripts.verify_npc import fetch
+from scripts.verify_npc_dm import fetch
 
 from app import i18n
 from app.choices import RACE_CHOICES
