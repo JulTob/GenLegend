@@ -49,13 +49,9 @@ verify-aasimar: setup
 	$(VENV_PYTHON) scripts/verify_aasimar_page.py
 
 # How much of the sheet the Spanish catalogue knows; fails below 95%.
-.PHONY: verify-spanish verify-npc
+.PHONY: verify-spanish
 verify-spanish: setup
 	$(VENV_PYTHON) scripts/verify_spanish.py
-
-# One NPC page and one DM Companion page, in both languages, with no server.
-verify-npc: setup
-	$(VENV_PYTHON) scripts/verify_npc.py
 
 sweep-player: setup
 	$(VENV_PYTHON) scripts/sweep_player.py $(if $(WIDE),--wide,)

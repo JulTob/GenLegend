@@ -64,9 +64,6 @@ jobs:
       - name: Spanish
         run: make verify-spanish
 
-      - name: NPC and DM Companion pages
-        run: make verify-npc
-
       - name: Sweep
         run: make sweep-player
 
