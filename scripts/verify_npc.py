@@ -53,6 +53,11 @@ REPLAYED = (
         f"/dm{NPC}?scene=1",
         "/dm/npc/Elemental/Wizard/Sage/9/77?scene=1",
         "/dm/npc/Human/Rogue/Criminal/3/5?scene=1",
+        #-- These three once moved to another Lair on every start.
+        "/dm/npc/Dwarf/Wizard/Noble/3/322?scene=1",
+        "/dm/npc/Dragon/Rogue/Criminal/2/211?scene=4",
+        "/dm/npc/Goblin/Paladin/Sage/16/285?scene=6",
+        "/dm/9/77?scene=1",
         )
 LINKED = re.compile(r'<a href="(/npc/[^"]+)"[^>]*>Open the sheet of (.*?)</a>')
 NAMED = re.compile(r'<h2 class="character-name">(.*?)</h2>')
@@ -86,12 +91,16 @@ async def fetch(path: str) -> tuple[int, str]:
     return status, body.decode()
 
 
-async def digests(paths: list[str]) -> dict[str, str]:
-    """What each page is, short enough to compare."""
-    return {path: hashlib.sha256((await fetch(path))[1].encode()).hexdigest() for path in paths}
+async def digests(paths: list[str]) -> dict[str, str | None]:
+    """What each page is, short enough to compare; None when it did not open."""
+    found = {}
+    for path in paths:
+        status, body = await fetch(path)
+        found[path] = hashlib.sha256(body.encode()).hexdigest() if status == 200 else None
+    return found
 
 
-def replayed(hash_seed: str, *order: str) -> dict[str, str]:
+def replayed(hash_seed: str, *order: str) -> dict[str, str | None]:
     """The digests a fresh process gives."""
     answer = subprocess.run(
             [sys.executable, __file__, "--digests", *order],
@@ -116,7 +125,7 @@ async def main() -> int:
 
     first, second = replayed("1", *REPLAYED), replayed("2", *reversed(REPLAYED))
     for path in REPLAYED:
-        same = first[path] == second[path]
+        same = first[path] is not None and first[path] == second[path]
         failed += not same
         print("OK    " if same else "FAILED", "replay", path)
 

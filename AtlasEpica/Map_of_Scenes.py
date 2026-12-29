@@ -379,7 +379,7 @@ def pick_area(keys, rng):
 
 def pick_lair(keys, area_name, rng):
 	"""Collapse Lair from keys + Area — gated by If, then weighted."""
-	allowed = set(_LAIR_BY_AREA.get(area_name, FALLBACK_LAIRS))
+	allowed = _LAIR_BY_AREA.get(area_name, FALLBACK_LAIRS)
 
 	hits = [
 			(lair, weight)
