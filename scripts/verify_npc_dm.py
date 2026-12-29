@@ -11,7 +11,7 @@ name the scene gave. The destinations are opened even while Decree 0004 parks th
 
 Run:
 
-    .venv/bin/python scripts/verify_npc.py
+    .venv/bin/python scripts/verify_npc_dm.py
 """
 
 from __future__ import annotations
