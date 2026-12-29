@@ -7,7 +7,7 @@ three genders, each summoned, projected and rendered (about nine minutes).
 
 Covers what the 78-cell gate does not: every level 1..20, every Species,
 every Background, every Specialization, three genders. Each request runs
-the same three steps the Shiny page runs: summon_player -> to_dict ->
+the same three steps the web page runs: summon_player -> to_dict ->
 build_character_sheet. A failure at any step is a user-visible crash.
 
 Usage: make sweep-player [WIDE=1]   or   python scripts/sweep_player.py [--wide] [out.jsonl]

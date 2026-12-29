@@ -1,6 +1,6 @@
 """Structured tactical Feature contracts for NonPlayer Characters.
 
-The generator stores resolved grants.  The Shiny app only projects those
+The generator stores resolved grants.  The web app only projects those
 grants as Entries and optional Chips; it performs no tactical selection.
 """
 #-- Recovered from the 2026-08-29 bytecode (QST-0134).  The module docstring,

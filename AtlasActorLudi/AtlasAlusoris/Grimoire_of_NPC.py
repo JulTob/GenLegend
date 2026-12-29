@@ -16,12 +16,11 @@ follows D&D 5e Rules
 #-- request until membership binds the Actions that answer it.  Nothing was
 #-- added, because nothing was missing.
 #--
-#-- FOUR DEFECTS ARE PRESERVED HERE, NOT REPAIRED.  Each is the bytecode's
+#-- THREE DEFECTS ARE PRESERVED HERE, NOT REPAIRED.  Each is the bytecode's
 #-- own, each is proved below at the line it lives on, and each is a change
 #-- to live behaviour that is Julio's to make — QST-0081.9 already sets the
 #-- precedent: "do not silently map the names in one file only."  They are:
-#--   1. SetSize calls Size(npc, summary); live Map_of_Size.Size takes one
-#--      argument.  A full NonPlayer therefore cannot be generated at all.
+#--   (Finding 1, SetSize calling Size with two arguments, is repaired.)
 #--   2. SetName calls npc.Naming(npc) and raises TypeError.  Nothing calls it.
 #--   3. SetMovement calls Movement(npc) twice, storing one answer and
 #--      returning another.
@@ -124,7 +123,6 @@ def _Fill_The_Sheet(npc):
 	npc.speed = 30
 	npc.movement = npc.SetMovement()
 	npc.ST = SavingThrows(
-		npc,
 		npc.AS,
 		npc.proficiency_bonus,
 		)
@@ -429,14 +427,7 @@ class NonPlayer(Character_NonPlayer):
 	def SetSize(npc) -> str:
 		"""Set the size of the NPC. """
 		from AtlasActorLudi.Map_of_Size import Size
-		#-- DEFECT, preserved (QST-0134 finding 1).  Live Map_of_Size.Size
-		#-- takes one argument.  This passes two, so every full NonPlayer
-		#-- fails here and summon_nonplayer gives up after five attempts;
-		#-- only light=True Characters reach the sheet.  The same live-versus-
-		#-- vault split as QST-0081.9, and the same answer: Julio decides
-		#-- whether Size grows a second parameter or this call drops one.
 		npc.size = Size(
-			npc,
 			getattr(
 				npc,
 				"_identity_summary",
@@ -952,24 +943,15 @@ def _test_what_a_nonplayer_says_about_itself() -> None:
 	assert saved["lvl"] == 5 and saved["seed"] == npc.seed
 	assert "feature_ids" in saved, "The tactical loadout is saved by key."
 
-	#-- Reading it back cannot be proved today: from_dict builds a *full*
-	#-- NonPlayer, and defect 1 below stops every full build at SetSize.  The
-	#-- round trip is therefore the clearest measure of that defect's reach —
-	#-- a saved NonPlayer cannot currently be reopened at all.
-	try:
-		NonPlayer.from_dict(saved)
-	except TypeError as failure:
-		assert "positional argument" in str(failure), \
-				f"from_dict failed for a new reason: {failure}"
-	else:
-		raise AssertionError(
-				"from_dict now works, so defect 1 is fixed: restore the round "
-				"trip check here and close the finding."
-				)
+	#-- And reading it back gives the same NonPlayer.
+	reopened = NonPlayer.from_dict(saved)
+	for field in ("name", "race", "char_class", "background", "level", "seed"):
+		assert getattr(reopened, field) == getattr(npc, field), \
+				f"{field} did not survive the round trip."
 
 
-def _test_the_four_preserved_defects() -> None:
-	"""The four known breakages, asserted so a repair is visible here first.
+def _test_the_three_preserved_defects() -> None:
+	"""The three known breakages, asserted so a repair is visible here first.
 
 	Each is the vaulted bytecode's own behaviour, kept because repairing it
 	changes the running application and that is Julio's call (QST-0134, and
@@ -977,19 +959,6 @@ def _test_the_four_preserved_defects() -> None:
 	says which — that is the point of writing them down as checks.
 	"""
 	npc = _a_nonplayer()
-
-	#-- 1. A full NonPlayer cannot be built: SetSize passes two arguments to a
-	#--    Size that takes one.
-	try:
-		_a_nonplayer(light=False)
-	except Exception as failure:
-		assert "Size()" in str(failure) or "positional argument" in str(failure), \
-				f"Defect 1 changed shape: {type(failure).__name__}: {failure}"
-	else:
-		raise AssertionError(
-				"Defect 1 is FIXED: a full NonPlayer now builds. "
-				"Delete this check and close the finding."
-				)
 
 	#-- 2. SetName hands the agent to Naming a second time.
 	try:
@@ -1048,8 +1017,8 @@ def _self_test() -> None:
 	_test_the_request_is_settled_before_anything_is_built()
 	_test_a_light_nonplayer_is_whole_enough_to_show()
 	_test_what_a_nonplayer_says_about_itself()
-	_test_the_four_preserved_defects()
-	print("OK — Alusoris Grimoire_of_NPC self-test (four defects still recorded)")
+	_test_the_three_preserved_defects()
+	print("OK — Alusoris Grimoire_of_NPC self-test (three defects still recorded)")
 
 
 if __name__ == "__main__":

@@ -14,17 +14,18 @@ except ImportError:
 import app.random as random
 
 def Senses(Character):
+	from AtlasActorLudi.AtlasAlusoris.Map_of_Archetypes import Identity_Names
 	try: # Set Up
 		race = Character.race
 		subrace = Character.subrace
-		background = Character.archetype
+		identity = Identity_Names(Character)
 		title = Character.title
 		pb = Character.pb
 		dc = Character.dc
 	except:
 		race = "Human"
 		subrace = "Local"
-		background = "Soldier"
+		identity = ("Soldier",)
 		title = "The Character"
 		pb = 2
 		dc = 10
@@ -617,112 +618,112 @@ def Senses(Character):
 				TreasureSense,
 				]
 
-	if background == "Artist":
+	if "Artist" in identity:
 		normal      += Dice(2)*Dice(5) * Dice(2)*Dice(5) * 0
 		extras += [
 			Mimicry,
 			OtherwordlyPerception,
 			TreasureSense,
 			]
-	if background == "Bandit":
+	if "Bandit" in identity:
 		normal      += Dice(2)*Dice(5) * Dice(2)*Dice(5) * 0
 		extras += [
 			Mimicry,
 			TreasureSense,
 			]
-	if background == "Bard":
+	if "Bard" in identity:
 		normal      += Dice(2)*Dice(5) * Dice(2)*Dice(5) * 0
 		extras += [
 			Mimicry,
 			OtherwordlyPerception,
 			]
-	if background == "Charlatan":
+	if "Charlatan" in identity:
 		normal      += Dice(2)*Dice(5) * Dice(2)*Dice(5) * 0
 		extras += [
 			Mimicry,
 			TreasureSense,
 			]
-	if background == "Crafter":
+	if "Crafter" in identity:
 		extras += [
 			TreasureSense,
 			]
-	if background == "Cleric":
+	if "Cleric" in identity:
 		extras += [
 		OtherwordlyPerception,
 			]
-	if background == "Cultist":
+	if "Cultist" in identity:
 		extras += [
 		OtherwordlyPerception,
 			]
-	if background == "Druid":
+	if "Druid" in identity:
 		extras += [
 		OtherwordlyPerception,
 			]
-	if background == "Expert":
+	if "Expert" in identity:
 		extras += [
 			TreasureSense,
 			]
-	if background == "Explorer":
+	if "Explorer" in identity:
 		extras += [
 		OtherwordlyPerception,
 		TreasureSense,
 			]
-	if background == "Guard":
+	if "Guard" in identity:
 		extras += [
 		OtherwordlyPerception,
 			]
-	if background == "Monk":
+	if "Monk" in identity:
 		extras += [
 		OtherwordlyPerception,
 			]
-	if background == "Merchant":
+	if "Merchant" in identity:
 		extras += [
 		TreasureSense,
 			]
-	if background == "Ninja":
+	if "Ninja" in identity:
 		extras += [
 		OtherwordlyPerception,
 			]
-	if background == "Paladin":
+	if "Paladin" in identity:
 		extras += [
 		OtherwordlyPerception,
 			]
-	if background == "Priest":
+	if "Priest" in identity:
 		extras += [
 		OtherwordlyPerception,
 			]
-	if background == "Pirate":
+	if "Pirate" in identity:
 		extras += [
 		TreasureSense,
 			]
-	if background == "Ranger":
+	if "Ranger" in identity:
 		extras += [
 		OtherwordlyPerception,
 			]
-	if background == "Scholar":
+	if "Scholar" in identity:
 		extras += [
 		OtherwordlyPerception,
 			]
-	if background == "Shaman":
+	if "Shaman" in identity:
 		extras += [
 		OtherwordlyPerception,
 			]
-	if background == "Spy":
+	if "Spy" in identity:
 		normal      += Dice(2)*Dice(5) * Dice(2)*Dice(5) * 0
 		darkvision  += Dice(0) * Dice(2) * 10
 		extras += [
 			Mimicry,
 			OtherwordlyPerception,
 			]
-	if background == "Trickster":
+	if "Trickster" in identity:
 		extras += [
 			Mimicry,
 			]
-	if background == "Warlock":
+	if "Warlock" in identity:
 		extras += [
 			OtherwordlyPerception,
 			]
-	if background == "Witch":
+	if "Witch" in identity:
 		normal      += Dice(2)*Dice(5) * Dice(2)*Dice(5) * 0
 		extras += [
 			Mimicry,
@@ -763,7 +764,7 @@ def Senses(Character):
 	if truesight>0: sense += f"<b>Truesight:</b> <i>{truesight}ft.</i> \n"
 
 	if extras:
-		extras = list(set(extras))
+		extras = list(dict.fromkeys(extras))
 		number = min(PB(pb),len(extras))
 		sense += '<p style="font-size: 0.85em;">'
 		sense += "\n"+'\n\n'.join(random.sample(extras,number))  # extras

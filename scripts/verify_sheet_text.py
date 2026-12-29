@@ -122,9 +122,6 @@ def NonPlayer_Sheet_Of(
         ) -> list[str]:
     """
     One NonPlayer Character's sheet, as visible lines.
-
-    ``light=True``: a full NonPlayer cannot be summoned today (QST-0134
-    finding 1, ``Grimoire_of_NPC.SetSize``), so the gate reads the light ones.
     """
     from AtlasActorLudi.AtlasAlusoris.Map_of_NonPlayer_Generation import (
             summon_nonplayer,
@@ -148,7 +145,6 @@ def NonPlayer_Sheet_Of(
             npc = summon_nonplayer(
                     level=level,
                     seed=seed,
-                    light=True,
                     )
             page = str(
                     build_npc_sheet(

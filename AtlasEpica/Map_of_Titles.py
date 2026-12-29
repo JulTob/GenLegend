@@ -4,6 +4,8 @@ Map of Titles — mythic title composition and vocabulary (AtlasEpica).
 Syntax of stories: descriptors, ranks, origins for lusors and adventures.
 Phonotactics / NewName remain in AtlasNomina. Tracked under QST-0037.14.
 '''
+from random import Random
+
 from Minion import changeling, print_record, report_bug
 from Minion import CHANGELING_MINION, CHANGELING_COLOR
 
@@ -7679,7 +7681,7 @@ def Place(
 def Element(
 		lusor,
 		*,
-		dice=None,
+		salt,
 		):
 	'''
 Selects an elemental modifier for places and origins.
@@ -7734,21 +7736,13 @@ Element refers to any "essence" that is characteristic and provides archetypical
 			"Spirits",
 			]
 
-	source = (
-		dice
-		if dice is not None
-		else lusor.dices
-		)
-
-	source.shuffle(
+	#-- Drawn from dice of its own: the Character's keep their place, so every
+	#-- other title stays as it was.
+	return Random(
+		salt,
+		).choice(
 		element,
 		)
-
-	while True:
-		yield element[0]
-		source.shuffle(
-			element,
-			)
 
 def Artifact(
 		lusor,
@@ -7966,7 +7960,7 @@ X goes here
 		)
 	element = Element(
 		lusor,
-		dice=dice,
+		salt=f"{descriptor} {rank} {place} {artifact}",
 		)
 	master = Master(
 		lusor,

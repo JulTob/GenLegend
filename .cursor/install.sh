@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Status: 🟢 verified by an independent review agent (2026-08-29) — awaiting Julio's ⚪️ confirmation.
-# Idempotent bootstrap for the DnD Shiny toolkit development environment.
+# Idempotent bootstrap for the DnD toolkit development environment.
 # Builds the unified repo-root .venv from the image's Python and installs deps.
 set -euo pipefail
 
