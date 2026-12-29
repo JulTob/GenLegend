@@ -549,14 +549,15 @@ Postconditions:
 		return npc.movement
 
 	def SimpleAttack(npc) -> str:
-		"""Generate simple attack options for the NPC, one per point of proficiency bonus.
+		"""Generate simple attack options for the NPC.
 
-		A repeated draw is dropped, so the sheet may show fewer.
+		As many as the proficiency bonus, or one fewer.  A repeated draw is
+		dropped, so the sheet may show fewer still.
 		"""
 		from AtlasPugna.Map_of_Attacks import Attack
 
 		simple_list = []
-		for _ in range(npc.proficiency_bonus):
+		for _ in range(npc.proficiency_bonus - 2 + npc.Roll(2)):
 			new_attack = Attack(npc)
 			if new_attack not in simple_list:
 				simple_list.append(new_attack)
@@ -939,10 +940,11 @@ def _test_what_a_nonplayer_says_about_itself() -> None:
 
 def _test_movement_and_attacks_are_drawn_once_each() -> None:
 	"""The movement kept is the one returned, and attacks follow the bonus."""
+	from itertools import count
 	from unittest.mock import patch
 
 	npc = _a_nonplayer(lvl=20)
-	draws = iter(range(100))
+	draws = count()
 
 	#-- Stand-ins, because the real ones need a full sheet.
 	with patch("AtlasPugna.Map_of_Movement.Movement", lambda who: f"draw {next(draws)}"):
@@ -950,12 +952,15 @@ def _test_movement_and_attacks_are_drawn_once_each() -> None:
 	assert npc.movement == returned, \
 			f"Movement kept {npc.movement!r} and returned {returned!r}."
 
-	for level, expected in ((1, 2), (5, 3), (12, 4), (13, 5), (20, 6)):
+	for level, expected in (
+			(1, {1, 2}), (4, {1, 2}), (5, {2, 3}), (8, {2, 3}), (9, {3, 4}),
+			(12, {3, 4}), (13, {4, 5}), (16, {4, 5}), (17, {5, 6}), (20, {5, 6}),
+			):
 		npc = _a_nonplayer(lvl=level)
 		with patch("AtlasPugna.Map_of_Attacks.Attack", lambda who: f"draw {next(draws)}"):
-			attacks = npc.SimpleAttack().split("\n")
-		assert len(attacks) == expected, \
-				f"Level {level} drew {len(attacks)} attacks, not {expected}."
+			counts = {len(npc.SimpleAttack().split("\n")) for _ in range(40)}
+		assert counts == expected, \
+				f"Level {level} drew {counts} attacks, not {expected}."
 
 
 def _self_test() -> None:
