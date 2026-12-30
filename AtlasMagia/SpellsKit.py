@@ -61,12 +61,14 @@ COMPONENT_NAMES = {
 
 def Spelled_Components(components) -> str:
 	"""Components in words: some spells still store them as `V, S, M`."""
+	#-- Only the codes before the material note: a letter quoted in it stays.
+	codes, opening, note = str(components or "").partition("(")
 	words = re.sub(
 			r"\b[VSM]\b",
 			lambda letter: COMPONENT_NAMES[letter.group()],
-			str(components or ""),
+			codes,
 			)
-	return re.sub(r"(?<=\w)\(", " (", words)
+	return f"{words.rstrip()} ({note}".lstrip() if opening else words
 
 
 """		Spell class    """
