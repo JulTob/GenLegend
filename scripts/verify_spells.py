@@ -3,7 +3,7 @@
 
 A second definition silently replaces the first, so a correction made to one
 copy may never reach a sheet. Fourteen spells once said "the area is 3" instead
-"of the area is Difficult Terrain". The source is read for both, because only
+of "the area is Difficult Terrain". The source is read for both, because only
 the source still shows both definitions. Every loaded spell's card is read too,
 so a number put into a text while it is built does not slip through.
 
