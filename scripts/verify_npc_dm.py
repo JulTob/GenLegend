@@ -130,7 +130,12 @@ async def main() -> int:
         print("OK    " if same else "FAILED", "replay", path)
 
     for path in REPLAYED:
-        for link, name in LINKED.findall((await fetch(path))[1]):
+        linked = LINKED.findall((await fetch(path))[1])
+        #-- Every card has someone with a sheet: none means the links changed.
+        if "?scene=" in path and not linked:
+            failed += 1
+            print("FAILED", "no sheet is linked from", path)
+        for link, name in linked:
             opened = NAMED.findall((await fetch(link))[1])
             good = [name.strip()] == [found.strip() for found in opened]
             failed += not good
