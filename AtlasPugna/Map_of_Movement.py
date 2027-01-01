@@ -25,7 +25,6 @@ def Movement(npc):
 
 	title = npc.title
 	race = npc.race
-	background = npc.archetype
 
 	# movement
 	movement = ""

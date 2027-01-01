@@ -1,4 +1,4 @@
-"""Shared Shiny presentation helpers for character-shaped sheets."""
+"""Shared presentation helpers for character-shaped sheets."""
 
 from __future__ import annotations
 
@@ -8,7 +8,64 @@ from typing import Any
 
 from AtlasVenustas import Chip
 
-from shiny import ui
+import htmltools as ui
+from markdown_it import MarkdownIt
+
+from app.i18n import t
+
+
+#-- Older generator text still carries tags, so HTML passes through.
+_MARKDOWN = MarkdownIt("commonmark").enable(["table", "strikethrough"])
+
+
+#-- Pictographs the Atlases still write into their text. The page is a
+#-- manuscript, so none of them reach it.
+_PICTOGRAPH = re.compile("[\U0001f000-\U0001faff\u2600-\u27bf\u2b00-\u2bff\ufe0f\u200d]+[ \t]?")
+
+
+def without_pictographs(text: str) -> str:
+    return _PICTOGRAPH.sub("", text)
+
+
+def markdown(text: str) -> ui.HTML:
+    """Render generator Markdown to markup."""
+    return ui.HTML(_MARKDOWN.render(without_pictographs(text)))
+
+
+def medallions(scores: Any) -> ui.Tag:
+    """Ability scores, each cut into the face of a die: name, modifier, score."""
+    return ui.div(
+            {"class": "medallions"},
+            *(
+                ui.div(
+                        {"class": "medallion"},
+                        ui.span({"class": "medallion-name"}, name),
+                        ui.tags.strong(f"{(score - 10) // 2:+d}"),
+                        ui.span({"class": "medallion-score"}, score),
+                        )
+                for name, score in scores
+                ),
+            )
+
+
+def mark_legend() -> ui.Tag:
+    """What the dots beside the skills mean."""
+    return ui.p(
+            {"class": "mark-legend", "aria-hidden": "true"},
+            ui.span(_proficiency_mark(1), "Proficient"),
+            ui.span(_proficiency_mark(2), "Expertise"),
+            )
+
+
+def _proficiency_mark(level: int) -> ui.Tag:
+    """An ink dot: empty, filled, or ringed for expertise."""
+    return ui.span(
+            {
+                "class": f"mark mark--{level}",
+                "role": "img",
+                "aria-label": t(("Not proficient", "Proficient", "Expertise")[level]),
+                },
+            )
 
 
 def safe_str(
@@ -44,7 +101,7 @@ def prose(
             ).strip()
 
     if body:
-        return ui.markdown(body)
+        return markdown(body)
 
     return ui.p(placeholder)
 
@@ -60,7 +117,7 @@ def html_prose(
             ).strip()
 
     if body:
-        return ui.HTML(body)
+        return ui.HTML(without_pictographs(body))
 
     return ui.p(placeholder)
 
@@ -76,7 +133,7 @@ def text_html(
             )
 
     return ui.HTML(
-            escape(text).replace(
+            escape(without_pictographs(text)).replace(
                     "\n",
                     "<br>",
                     )
@@ -122,11 +179,11 @@ def attack_rolls_html(
                             ui.tags.td(abbreviation),
                             ui.tags.td(
                                     {"class": "attack-roll-prof"},
-                                    f"{proficient:+}⚜️",
+                                    f"{proficient:+}",
                                     ),
                             ui.tags.td(
                                     {"class": "attack-roll-base"},
-                                    f"{base:+}🔰",
+                                    f"{base:+}",
                                     ),
                             )
                     )
@@ -134,6 +191,13 @@ def attack_rolls_html(
     if rows:
         return ui.tags.table(
                 {"class": "attack-rolls-table"},
+                ui.tags.thead(
+                        ui.tags.tr(
+                                ui.tags.td(),
+                                ui.tags.th("Proficient", scope="col"),
+                                ui.tags.th("Base", scope="col"),
+                                ),
+                        ),
                 ui.tags.tbody(
                         *rows,
                         ),
@@ -326,7 +390,7 @@ def feature_item(
 
     if body:
         children.append(
-                ui.markdown(body)
+                markdown(body)
                 )
 
     return ui.div(
@@ -421,7 +485,7 @@ def skill_rows(
             ):
         return [
             ui.tags.tr(
-                    ui.tags.td("⚪"),
+                    ui.tags.td(),
                     ui.tags.td(
                             safe_str(skills)
                             ),
@@ -438,15 +502,6 @@ def skill_rows(
                     "proficiency_level",
                     0,
                     )
-            mark = (
-                "⭐️"
-                if proficiency == 2
-                else (
-                    "⚫"
-                    if proficiency == 1
-                    else "⚪"
-                    )
-                )
             modifier = (
                 skill.calculate_modifier()
                 if hasattr(
@@ -457,7 +512,7 @@ def skill_rows(
                 )
             rows.append(
                     ui.tags.tr(
-                            ui.tags.td(mark),
+                            ui.tags.td(_proficiency_mark(proficiency)),
                             ui.tags.td(
                                     safe_str(label)
                                     ),
@@ -471,7 +526,7 @@ def skill_rows(
     except Exception:
         return [
             ui.tags.tr(
-                    ui.tags.td("⚪"),
+                    ui.tags.td(),
                     ui.tags.td(
                             safe_str(skills)
                             ),
@@ -485,6 +540,8 @@ __all__ = [
     "attack_rolls_html",
     "feature_item",
     "html_prose",
+    "mark_legend",
+    "medallions",
     "prose",
     "prose_section",
     "safe_int",

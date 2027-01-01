@@ -5,7 +5,7 @@ Tests for character URL seeding (parse_character_params_from_query, character_pa
 Run:
   python scripts/test_character_url.py
 
-Manual test (with Shiny app running on port 8080):
+Manual test (with web app running on port 8080):
   1. Open by URL: visit
      http://localhost:8080/?species=Human&char_class=Fighter&background=Soldier&level=5&gender=They&seed=42
      → Character panel should open with that character.

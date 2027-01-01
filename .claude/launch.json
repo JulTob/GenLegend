@@ -2,12 +2,12 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "shiny-app",
+      "name": "web-app",
       "url": "http://localhost:8000"
     },
     {
-      "name": "shiny-app-launch",
-      "runtimeExecutable": "./scripts/run_shiny_preview.sh",
+      "name": "web-app-launch",
+      "runtimeExecutable": "./scripts/run_preview.sh",
       "runtimeArgs": [],
       "port": 8000,
       "autoPort": true

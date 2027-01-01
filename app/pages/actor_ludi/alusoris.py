@@ -1,350 +1,152 @@
-"""Shiny frontline for an Alusoris NonPlayer sheet."""
+"""Frontline for an Alusoris NonPlayer sheet."""
 
 from __future__ import annotations
 
-from collections.abc import Callable
 from typing import Any
 
-from shiny import reactive, render, ui
+from htmltools import Tag
+from htmltools import tags
+from starlette.requests import Request
+from starlette.responses import Response
 
+from AtlasActorLudi.AtlasAlusoris import nonplayer_hash
 from AtlasActorLudi.AtlasAlusoris import parse_nonplayer_path
-from app.client import Client_Messages
+from AtlasActorLudi.AtlasAlusoris import summon_nonplayer
+from AtlasPugna.Map_of_Legendary_Actions import Is_Legendary
+from AtlasPugna.Map_of_Legendary_Actions import Lair
+from AtlasPugna.Map_of_Legendary_Actions import Legendary
+from AtlasPugna.Map_of_Legendary_Actions import Region
+from app.choices import NONPLAYER_BACKGROUND_CHOICES
+from app.choices import NONPLAYER_GUILD_CHOICES
+from app.choices import RACE_CHOICES
 from app.components import build_npc_sheet
-from app.components.shared import safe_int
-from app.navigation import Navigator, Page
-from app.session import Session_State
+from app.components.forms import choice
+from app.components.forms import level_stepper
+from app.components.forms import notice
+from app.components.forms import seal_button
+from app.i18n import local
+from app.i18n import localized
+from app.i18n import t
+from app.web import chosen
+from app.web import go_home
+from app.web import go_to
+from app.web import level_from
+from app.web import page
+from app.web import raw_path
 
 
-Summon_NonPlayer = Callable[..., Any]
-Optional_Renderer = Callable[[Any], Any]
+DEFAULT_LEVEL = 5
 
 
-def page_ui(
-        race_choices,
-        nonplayer_background_choices,
-        ):
-    """Build the NPC sheet page."""
-    return ui.div(
-            ui.h2(
-                    {"class": "page-title"},
-                    "NPC Sheet",
+def nonplayer_path(character: Any, *, level: int | None = None) -> str:
+    """The address that replays this NonPlayer."""
+    return "/" + nonplayer_hash(
+            race=character.race,
+            guild=character.char_class,
+            background=character.background,
+            level=level or character.level,
+            seed=character.seed,
+            )
+
+
+def summon_from(parameters: dict[str, Any]) -> Any:
+    """Generate the NonPlayer a parsed address or form stands for."""
+    return summon_nonplayer(
+            race=parameters.get("race"),
+            guild=parameters.get("guild"),
+            background=parameters.get("background"),
+            archetype=parameters.get("archetype"),
+            level=parameters["level"],
+            seed=parameters.get("seed"),
+            )
+
+
+def _controls(race: str | None, guild: str | None, background: str | None, level: int, stepper: Tag | None = None) -> Tag:
+    return tags.form(
+            {"class": "invocation", "action": local("/npc"), "data-summons": ""},
+            tags.p(
+                    t("Of"), " ", choice("race", "Creature Type", RACE_CHOICES, race),
+                    " ", t("blood, on the"), " ", choice("guild", "Class", NONPLAYER_GUILD_CHOICES, guild),
+                    " ", t("path, once"), " ", choice("npc_background", "Background", NONPLAYER_BACKGROUND_CHOICES, background),
+                    *((", ", t("risen to"), " ", stepper) if stepper else ()),
                     ),
-            ui.div(
-                    {"class": "npc-sheet-controls"},
-                    ui.div(
-                            {"class": "character-level-box npc-level-box"},
-                            ui.div(
-                                    {"class": "character-level-value"},
-                                    ui.output_text(
-                                            "npc_level_display",
-                                            inline=True,
-                                            ),
-                                    ),
-                            ui.tags.div(
-                                    {"class": "character-level-controls"},
-                                    ui.input_action_button(
-                                            "btn_npc_level_down",
-                                            "-",
-                                            class_=(
-                                                "minus fantasy-button "
-                                                "fantasy-input"
-                                                ),
-                                            title="Level Down",
-                                            aria_label="Level Down",
-                                            ),
-                                    ui.input_action_button(
-                                            "btn_npc_level_up",
-                                            "+",
-                                            class_=(
-                                                "plus fantasy-button "
-                                                "fantasy-input"
-                                                ),
-                                            title="Level Up",
-                                            aria_label="Level Up",
-                                            ),
-                                    ),
-                            ),
-                    ui.input_select(
-                            "npc_sheet_race",
-                            "Creature Type",
-                            race_choices,
-                            ),
-                    ui.input_select(
-                            "npc_sheet_archetype",
-                            "Archetype",
-                            nonplayer_background_choices,
-                            ),
-                    ui.input_action_button(
-                            "btn_gen_npc_again",
-                            "Reroll NPC",
-                            class_="fantasy-button",
+            tags.p(
+                    {"class": "for-the-master"},
+                    t("For the Dungeon Master. Playing one yourself?"), " ",
+                    tags.a({"href": local("/character")}, t("Summon a Character instead")), ".",
+                    ),
+            tags.input(type="hidden", name="level", value=level),
+            seal_button("Reroll NPC"),
+            )
+
+
+def _failure(parameters: dict[str, Any], error: Exception) -> Response:
+    return page(
+            "NPC",
+            _controls(
+                    parameters.get("race"),
+                    parameters.get("guild"),
+                    parameters.get("background"),
+                    parameters["level"],
+                    ),
+            notice("NPC generation failed", str(error)),
+            status=500,
+            )
+
+
+async def summon(request: Request) -> Response:
+    """Generate a new NonPlayer, then hand over the address that replays them."""
+    parameters = {
+            "race": chosen(request, "race", RACE_CHOICES),
+            "guild": chosen(request, "guild", NONPLAYER_GUILD_CHOICES),
+            "background": chosen(request, "npc_background", NONPLAYER_BACKGROUND_CHOICES),
+            "level": level_from(request.query_params.get("level"), DEFAULT_LEVEL),
+            }
+    try:
+        character = summon_from(parameters)
+    except Exception as error:
+        return _failure(parameters, error)
+    return go_to(nonplayer_path(character))
+
+
+async def show(request: Request) -> Response:
+    """The sheet an address stands for."""
+    parameters = parse_nonplayer_path(raw_path(request))
+    if parameters is None:
+        return await go_home(request)
+    parameters["level"] = level_from(parameters["level"], DEFAULT_LEVEL)
+    try:
+        character = summon_from(parameters)
+    except Exception as error:
+        return _failure(parameters, error)
+    renderers = {
+            "legendary_renderer": Legendary,
+            "lair_renderer": Lair,
+            "region_renderer": Region,
+            } if Is_Legendary(character) else {}
+    return page(
+            str(character.name),
+            _controls(
+                    character.race,
+                    character.char_class,
+                    character.background,
+                    character.level,
+                    level_stepper(
+                            character.level,
+                            lambda level: nonplayer_path(character, level=level),
                             ),
                     ),
-            ui.hr(),
-            ui.output_ui(
-                    "npc_result"
-                    ),
+            localized(build_npc_sheet(
+                    character,
+                    **renderers,
+                    )),
+            guild=character.char_class,
             )
-
-
-def _selection_or_none(
-        value: str | None,
-        ) -> str | None:
-    if (
-        not value
-        or value == "Random"
-        ):
-        return None
-
-    return value
-
-
-def mount_page(
-        input: Any,
-        output: Any,
-        session: Any,
-        *,
-        state: Session_State,
-        navigator: Navigator,
-        client: Client_Messages,
-        summon_nonplayer: Summon_NonPlayer,
-        legendary_renderer: Optional_Renderer | None = None,
-        lair_renderer: Optional_Renderer | None = None,
-        region_renderer: Optional_Renderer | None = None,
-        ) -> None:
-    """Bind Alusoris sheet controls to its public production route."""
-    initial_url_processed = reactive.value(
-            False
-            )
-    npc_level = reactive.value(
-            1
-            )
-
-    def generate(
-            *,
-            race: str | None,
-            background: str | None,
-            level: int,
-            seed: int | None = None,
-            ) -> None:
-        client.set_loader(
-                "show"
-                )
-
-        try:
-            character = summon_nonplayer(
-                    race=race,
-                    background=background,
-                    level=level,
-                    seed=seed,
-                    )
-            state.nonplayer.set(
-                    character
-                    )
-            state.nonplayer_error.set(
-                    None
-                    )
-            navigator.show(
-                    Page.ACTOR_LUDI_ALUSORIS
-                    )
-        except Exception as error:
-            state.nonplayer_error.set(
-                    str(
-                        error
-                        )
-                    )
-            navigator.show(
-                    Page.ACTOR_LUDI_ALUSORIS
-                    )
-        finally:
-            client.set_loader(
-                    "hide"
-                    )
-
-    @reactive.effect
-    def initialize_from_url() -> None:
-        if initial_url_processed():
-            return
-
-        pathname_source = getattr(
-                session.clientdata,
-                "url_pathname",
-                None,
-                )
-        pathname = (
-            pathname_source()
-            if callable(
-                pathname_source
-                )
-            else None
-            )
-        hash_source = getattr(
-                session.clientdata,
-                "url_hash",
-                None,
-                )
-        hash_value = (
-            hash_source()
-            if callable(
-                hash_source
-                )
-            else None
-            )
-        parameters = (
-            parse_nonplayer_path(
-                    hash_value
-                    )
-            or parse_nonplayer_path(
-                    pathname
-                    )
-            )
-
-        initial_url_processed.set(
-                True
-                )
-
-        if parameters is None:
-            return
-
-        state.nonplayer_race.set(
-                parameters[
-                    "race"
-                    ]
-                )
-        state.nonplayer_background.set(
-                parameters[
-                    "archetype"
-                    ]
-                )
-        generate(
-                race=parameters[
-                    "race"
-                    ],
-                background=parameters[
-                    "archetype"
-                    ],
-                level=parameters[
-                    "level"
-                    ],
-                seed=parameters[
-                    "seed"
-                    ],
-                )
-
-    @reactive.effect
-    @reactive.event(
-            input.go_npc
-            )
-    def open_page() -> None:
-        state.nonplayer_race.set(
-                None
-                )
-        state.nonplayer_background.set(
-                None
-                )
-        generate(
-                race=None,
-                background=None,
-                level=5,
-                )
-
-    @reactive.effect
-    @reactive.event(
-            input.btn_gen_npc
-            )
-    def generate_from_home() -> None:
-        race = _selection_or_none(
-                input.npc_race()
-                )
-        background = _selection_or_none(
-                input.npc_archetype()
-                )
-
-        state.nonplayer_race.set(
-                race
-                )
-        state.nonplayer_background.set(
-                background
-                )
-
-        generate(
-                race=race,
-                background=background,
-                level=max(
-                    1,
-                    safe_int(
-                        input.npc_level(),
-                        5,
-                        ),
-                    ),
-                )
-
-    @reactive.effect
-    @reactive.event(
-            input.btn_gen_npc_again
-            )
-    def generate_again() -> None:
-        race = _selection_or_none(
-                input.npc_sheet_race()
-                )
-        background = _selection_or_none(
-                input.npc_sheet_archetype()
-                )
-
-        state.nonplayer_race.set(
-                race
-                )
-        state.nonplayer_background.set(
-                background
-                )
-
-        generate(
-                race=race,
-                background=background,
-                level=max(
-                    1,
-                    safe_int(
-                        input.npc_sheet_level(),
-                        5,
-                        ),
-                    ),
-                )
-
-    @output
-    @render.ui
-    def npc_result() -> ui.Tag:
-        error = state.nonplayer_error()
-
-        if error:
-            return ui.div(
-                    {"class": "fallback-card"},
-                    ui.h3(
-                            "NPC generation failed"
-                            ),
-                    ui.p(
-                            error
-                            ),
-                    )
-
-        character = state.nonplayer()
-
-        if character is None:
-            return ui.div(
-                    {"class": "fallback-card"},
-                    ui.p(
-                            "Generate an NPC from Home."
-                            ),
-                    )
-
-        return build_npc_sheet(
-                character,
-                legendary_renderer=legendary_renderer,
-                lair_renderer=lair_renderer,
-                region_renderer=region_renderer,
-                )
 
 
 __all__ = (
-    "mount_page",
-    "page_ui",
-    )
+        "nonplayer_path",
+        "show",
+        "summon",
+        "summon_from",
+        )

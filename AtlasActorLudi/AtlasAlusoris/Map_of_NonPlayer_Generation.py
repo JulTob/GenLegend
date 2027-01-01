@@ -28,6 +28,7 @@ from AtlasActorLudi.AtlasAlusoris.Map_of_Archetypes import (
 	)
 
 from AtlasActorLudi.AtlasAlusoris.Map_of_Races import race_weights
+from AtlasActorLudi.Tools_of_Legacy_RNG import Isolated_Legacy_RNG
 from AtlasLusoris.BackgroundKit import NONPLAYER_BACKGROUNDS
 from AtlasLusoris.GuildKit import GUILDS
 
@@ -273,15 +274,18 @@ def _attempt_nonplayer(
 	light: bool,
 	) -> Character:
 	"""Perform one generation attempt through the current Alusoris Grimoire."""
-	return NPC(
-		target=target,
-		race=race,
-		guild=guild,
-		background=background,
-		level=level,
-		seed=seed,
-		light=light,
-		)
+	with Isolated_Legacy_RNG(
+		seed
+		):
+		return NPC(
+			target=target,
+			race=race,
+			guild=guild,
+			background=background,
+			level=level,
+			seed=seed,
+			light=light,
+			)
 
 
 def _generation_seed(
@@ -383,11 +387,8 @@ def summon_nonplayer(
 	#-- cannot be built together should not fail a whole request.
 	#--
 	#-- It also means a *permanent* fault reads as "after five attempts"
-	#-- rather than as itself.  That is what hides QST-0134 finding 1 today:
-	#-- Grimoire_of_NPC.SetSize cannot build any full NonPlayer, so light=False
-	#-- always exhausts the five and reports exhaustion instead of the
-	#-- TypeError underneath.  `raise ... from last_error` keeps the real
-	#-- cause attached, which is how that finding was traced.
+	#-- rather than as itself.  `raise ... from last_error` keeps the real
+	#-- cause attached.
 	for _ in range(
 		5
 		):
@@ -612,21 +613,12 @@ def _test_choosing_a_dimension() -> None:
 
 def _test_summoning() -> None:
 	"""One NonPlayer, and a list of them, each seeded on its own."""
-	#-- Only light NonPlayers can be built today: QST-0134 finding 1 in
-	#-- Grimoire_of_NPC stops every full one at SetSize, and the retry loop
-	#-- above reports that as exhaustion.  Proved here so the day it is fixed,
-	#-- this check says so.
-	try:
-		summon_nonplayer(seed=1, level=3)
-	except RuntimeError as exhausted:
-		assert "after five attempts" in str(exhausted)
-		assert exhausted.__cause__ is not None, \
-				"The real cause must stay attached to the exhaustion."
-	else:
-		raise AssertionError(
-				"A full NonPlayer now builds: QST-0134 finding 1 is fixed. "
-				"Relax this check."
-				)
+	#-- A full NonPlayer reaches the sheet with its numbers settled, and the
+	#-- same seed settles them the same way.
+	full = summon_nonplayer(seed=1, level=3)
+	assert full.ready and full.HP > 0 and full.size
+	again = summon_nonplayer(seed=1, level=3)
+	assert (again.name, again.HP, again.AC) == (full.name, full.HP, full.AC)
 
 	npc = summon_nonplayer(seed=1, level=3, light=True)
 	assert npc.race and npc.char_class and npc.background

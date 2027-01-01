@@ -52,6 +52,23 @@ except ImportError:
 	raise
 
 
+COMPONENT_NAMES = {
+		"V": "Verbal",
+		"S": "Somatic",
+		"M": "Material",
+		}
+
+
+def Spelled_Components(components) -> str:
+	"""Components in words: some spells still store them as `V, S, M`."""
+	words = re.sub(
+			r"\b[VSM]\b",
+			lambda letter: COMPONENT_NAMES[letter.group()],
+			str(components or ""),
+			)
+	return re.sub(r"(?<=\w)\(", " (", words)
+
+
 """		Spell class    """
 class Spell:
 	# Roots for TagPaths()/Outline() trimming on tagged spells.
@@ -100,23 +117,32 @@ class Spell:
 		if spec in ("", "s", "str", "plain"): return str(spell)
 		raise ValueError(f"Unknown Spell format spec {spec!r} — use html, md, or plain")
 
+	def lasting(spell) -> str:
+		"""The duration, saying so when it needs Concentration."""
+		duration = str(spell.duration or "")
+		if spell.concentration and "concentration" not in duration.lower():
+			return f"Concentration, {duration}" if duration else "Concentration"
+		return duration
+
 	def html(spell):
 		"""HTML spell card. Aliases: as_html; f"{spell:html}"."""
-		desc = ""
-		if spell.casting_time:   desc += f"<i>⟨{spell.casting_time}⟩</i><br>"
-		if spell.ritual:         desc += "<i>(Ritual)</i><br>"
-		if spell.concentration:  desc += f"<i>({spell.concentration}: </i>"
-		if spell.duration:       desc += f"<i>({spell.duration})</i>"
-		if spell.ranges:         desc += f"<br><i>>{spell.ranges}></i>"
-		if spell.components:	 desc += f"<br><i>⦓{spell.components}⦔</i>"
-		if spell.level == 0:
-			level_text = "<b><p>Cantrip</b></p>"
-		else:
-			level_text = f"<b><p> Level {spell.level} Spell </b></p>"
+		level_text = "Cantrip" if spell.level == 0 else f"Level {spell.level} spell"
+		if spell.ritual:
+			level_text += ", ritual"
+		facts = "".join(
+				f"<div><dt>{label}</dt><dd>{str(value).strip(' .')}</dd></div>"
+				for label, value in (
+						("Casting", re.sub(r"\s*\(?\bR\b\)?\s*$", "", str(spell.casting_time or ""))),
+						("Range", spell.ranges),
+						("Duration", spell.lasting()),
+						("Components", Spelled_Components(spell.components)),
+						)
+				if value
+				)
 		return f"""
 		<h4 class="spell-title"> {spell.name}</h4>
-		{level_text}
-		<p class="spell-meta">{desc}</p>
+		<p class="spell-level">{level_text}</p>
+		<dl class="spell-meta">{facts}</dl>
 		<p>
 		{spell.definition }
 		</p>
@@ -147,11 +173,16 @@ class Spell:
 	def string(spell):
 
 		name  = f"{spell.name}"
-		desc  = f"{spell.school}"
-		if spell.casting_time:   desc += f"({spell.casting_time})"
-		if spell.concentration:  desc += f"⟨{spell.concentration}"
-		if spell.duration:       desc += f"⟨{spell.duration}⟩"
-		if spell.ranges:         desc += f"-{spell.ranges}"
+		desc  = " · ".join(
+				str(part)
+				for part in (
+						spell.school,
+						spell.casting_time,
+						spell.ranges,
+						spell.lasting(),
+						)
+				if part
+				)
 		#-- The header line (school, time, range) only ever printed beside a
 		#-- definition; a spell without one prints its name alone.
 		if spell.definition:

@@ -407,11 +407,11 @@ def natural(caster,ludus):
 
 
 	# Format the result string
-	result = "1 use per day each:\n" + "\n".join(daily1) + "\n"
+	result = "1 use per day each:\n" + "\n".join(sorted(daily1)) + "\n"
 	if daily2:
-		result += "2 uses per day each:\n" + "\n".join(daily2) + "\n"
+		result += "2 uses per day each:\n" + "\n".join(sorted(daily2)) + "\n"
 	if daily3:
-		result += "3 uses per day each:\n" + "\n".join(daily3)
+		result += "3 uses per day each:\n" + "\n".join(sorted(daily3))
 
 	return result
 
@@ -587,7 +587,7 @@ def cantrip(ludus,dif=6):
 	spells = [ Light]
 
 	# Fetch from the possible spells for the selected race and background
-	spells += list(set( spells_race.get(ludus.race, []) +
+	spells += list(dict.fromkeys(spells_race.get(ludus.race, []) +
 						spells_subrace.get(ludus.subrace, []) +
 						spells_background.get(ludus.background, [])))
 
@@ -721,12 +721,12 @@ def first(ludus,dif=6):
 	}
 
 	# Fetch from the possible spells for the selected race and background
-	spells = list(set( spells_race.get(ludus.race, []) +
+	spells = list(dict.fromkeys(spells_race.get(ludus.race, []) +
 						spells_subrace.get(ludus.subrace, []) +
 						spells_background.get(ludus.background, [])))
 
 	if len(spells) < 3:
-		spells = list(set(spells_race.get(ludus.race, []) +
+		spells = list(dict.fromkeys(spells_race.get(ludus.race, []) +
 						  spells_subrace.get(ludus.subrace, []) +
 						  spells_background.get(ludus.background, []) +
 						  [Bless, CureWounds, AbsorbElements]))
@@ -816,7 +816,7 @@ def second(ludus, dif=6):
 	}
 
 	# Fetch from the possible spells for the selected race and background
-	spells += list(set(spells_race.get(ludus.race, []) +
+	spells += list(dict.fromkeys(spells_race.get(ludus.race, []) +
 					   spells_subrace.get(ludus.subrace, []) +
 					   spells_background.get(ludus.background, [])))
 
@@ -919,7 +919,7 @@ def third(ludus, dif=6):
 	}
 
 	# Fetch from the possible spells for the selected race and background
-	spells += list(set(spells_race.get(ludus.race, []) +
+	spells += list(dict.fromkeys(spells_race.get(ludus.race, []) +
 					   spells_subrace.get(ludus.subrace, []) +
 					   spells_background.get(ludus.background, [])))
 
@@ -1016,7 +1016,7 @@ def fourth(ludus, dif=6):
 	}
 
 	# Fetch from the possible spells for the selected race and background
-	spells += list(set(spells_race.get(ludus.race, []) +
+	spells += list(dict.fromkeys(spells_race.get(ludus.race, []) +
 					   spells_subrace.get(ludus.subrace, []) +
 					   spells_background.get(ludus.background, [])))
 
@@ -1097,7 +1097,7 @@ def fifth(ludus, dif=6):
 	}
 
 	# Fetch from the possible spells for the selected race and background
-	spells += list(set(spells_race.get(ludus.race, []) +
+	spells += list(dict.fromkeys(spells_race.get(ludus.race, []) +
 					   spells_subrace.get(ludus.subrace, []) +
 					   spells_background.get(ludus.background, [])))
 
@@ -1174,7 +1174,7 @@ def sixth(ludus, dif=6):
 	spells = []
 
 	# Fetch from the possible spells for the selected race and background
-	spells += list(set(spells_race.get(ludus.race, []) +
+	spells += list(dict.fromkeys(spells_race.get(ludus.race, []) +
 					   spells_subrace.get(ludus.subrace, []) +
 					   spells_background.get(ludus.background, [])))
 
@@ -1247,7 +1247,7 @@ def seventh(ludus, dif=6):
 	}
 
 	# Fetch from the possible spells for the selected race and background
-	spells += list(set(spells_race.get(ludus.race, []) +
+	spells += list(dict.fromkeys(spells_race.get(ludus.race, []) +
 					   spells_subrace.get(ludus.subrace, []) +
 					   spells_background.get(ludus.background, [])))
 
@@ -1322,7 +1322,7 @@ def eighth(ludus, dif=6):
 	}
 
 	# Fetch from the possible spells for the selected race and background
-	spells += list(set(spells_race.get(ludus.race, []) +
+	spells += list(dict.fromkeys(spells_race.get(ludus.race, []) +
 					   spells_subrace.get(ludus.subrace, []) +
 					   spells_background.get(ludus.background, [])))
 
@@ -1396,7 +1396,7 @@ def ninth(ludus, dif=6):
 	}
 
 	# Fetch from the possible spells for the selected race and background
-	spells += list(set(spells_race.get(ludus.race, []) +
+	spells += list(dict.fromkeys(spells_race.get(ludus.race, []) +
 					   spells_subrace.get(ludus.subrace, []) +
 					   spells_background.get(ludus.background, [])))
 
@@ -1510,7 +1510,7 @@ class Spellbook:
 				num_spells =  Dice( num_slots) + max(self.number_spell(level), 0)  # Ensure non-negative
 				# Update accessible spells for each level
 				accessible_spells = set(self.accessible[level]) - selected_spells_set  # Remove already selected spells
-				accessible_spells = list(accessible_spells)
+				accessible_spells = sorted(accessible_spells)
 				if accessible_spells and num_spells > 0:  # Check for non-empty list and positive num_spells
 					num_to_select = min(num_spells, len(accessible_spells))
 					selected_spells = random.sample(accessible_spells, num_to_select)
@@ -1523,7 +1523,7 @@ class Spellbook:
 			for spell_list, num in [(self.one_day_each_list, self.num1d),
 									(self.two_day_each_list, self.num2d),
 									(self.three_day_each_list, self.num3d)]:
-				available_spells = list(set(spell_list) - selected_spells_set)
+				available_spells = sorted(set(spell_list) - selected_spells_set)
 				# Remove already selected spells
 				num = min(num, len(available_spells))
 				# Ensure we don't exceed the number of available spells
@@ -1819,7 +1819,7 @@ The webs are flammable. Any 5-foot cube of webs exposed to fire burns away in 1 
 
 	}
 	# Fetch from the possible spells for the selected race and background
-	spells += list(set( spells_race.get(ludus.race, []) +
+	spells += list(dict.fromkeys(spells_race.get(ludus.race, []) +
 						spells_subrace.get(ludus.subrace, []) +
 						spells_background.get(ludus.background, [])))
 
@@ -1844,7 +1844,7 @@ def legacynatural(ludus,dif=6):
 
 
 	# Fetch from the possible spells for the selected race and background
-	spells = list(set( spells_race.get(ludus.race, []) +
+	spells = list(dict.fromkeys(spells_race.get(ludus.race, []) +
 						spells_subrace.get(ludus.subrace, []) +
 						spells_background.get(ludus.background, [])))
 

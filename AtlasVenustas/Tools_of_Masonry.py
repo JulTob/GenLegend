@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from shiny import ui
+import htmltools as ui
 
 SCRIPT_PATH = Path(__file__).resolve().parents[1] / "app" / "static" / "js" / "masonry.js"
 SCRIPT_URL = "/static/js/masonry.js"
