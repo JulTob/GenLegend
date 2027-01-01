@@ -109,19 +109,6 @@ SPELL_DATA_2024 = {
             "against disease and poison while reducing poison damage in your radius."
         ),
     },
-    "Aura of Vitality": {
-        "level": 3,
-        "school": "Evocation",
-        "casting_time": "Action",
-        "range": "Self (30-foot radius)",
-        "duration": "Concentration, up to 1 minute",
-        "components": "V",
-        "concentration": "Concentration",
-        "definition": (
-            "A surge of healing energy pulses from you. As a bonus action while the "
-            "spell lasts, you can restore 2d6 hit points to a creature in the aura."
-        ),
-    },
     "Beacon of Hope": {
         "level": 3,
         "school": "Abjuration",
@@ -3519,7 +3506,6 @@ if LEVEL3:
 	AshardalonStride = spell_from_data("Ashardalon's Stride")
 	BeaconHope = spell_from_data("Beacon of Hope")
 	Clairvoyance = spell_from_data("Clairvoyance")
-	AuraVitality = spell_from_data("Aura of Vitality")
 	BestowCurse = spell_from_data("Bestow Curse")
 	Catnap = spell_from_data("Catnap")
 	ConjureAnimals = spell_from_data("Conjure Animals")
@@ -3620,6 +3606,7 @@ if LEVEL3:
 			while it persists, you can restore 2d6 Hit Points to one creature
 			in it.
 			""")
+	AuraVitality = AuraofVitality
 	SpeakWithPlants = Spell("Speak with Plants", 3,
 			school="Transmutation",
 			casting_time="Action",

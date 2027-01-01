@@ -5,7 +5,8 @@ A second definition silently replaces the first, so a correction made to one
 copy may never reach a sheet. Fourteen spells once said "the area is 3" instead
 of "the area is Difficult Terrain". The source is read for both, because only
 the source still shows both definitions. Every loaded spell's card is read too,
-so a number put into a text while it is built does not slip through.
+so a number put into a text while it is built does not slip through. Two loaded
+spells with one name count as defined twice, whatever their variables are called.
 
 Run:
 
@@ -18,7 +19,7 @@ import ast
 import html
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -68,13 +69,19 @@ def repeated(tree: ast.Module) -> dict[str, list[int]]:
     return {name: sorted(found) for name, found in lines.items() if len(found) > 1}
 
 
-def cards() -> dict[str, str]:
-    """The card of every loaded spell, as a sheet prints it."""
-    return {
-            spell.name: spell.html()
+def loaded() -> list[Spell]:
+    """Every loaded spell once, however many variables name it."""
+    return list({
+            id(spell): spell
             for spell in vars(Lodge_of_Spells).values()
             if isinstance(spell, Spell)
-            }
+            }.values())
+
+
+def namesakes(spells: list[Spell]) -> list[str]:
+    """Names carried by more than one spell."""
+    count = Counter(spell.name.strip().casefold() for spell in spells)
+    return sorted(name for name, times in count.items() if times > 1)
 
 
 def main() -> int:
@@ -82,7 +89,14 @@ def main() -> int:
     twice = repeated(tree)
     for name, lines in twice.items():
         print(f"{SPELLS.name}: {name} is defined at lines {', '.join(map(str, lines))}.")
-    print(f"{'FAILED' if twice else 'OK'} — {len(twice)} spells defined more than once.")
+    spells = loaded()
+    shared = namesakes(spells)
+    for name in shared:
+        print(f"{SPELLS.name}: two spells are named {name!r}.")
+    print(
+            f"{'FAILED' if twice or shared else 'OK'} — "
+            f"{len(twice) + len(shared)} spells defined more than once."
+            )
     found = [
             (node.lineno, words)
             for node in ast.walk(tree)
@@ -92,20 +106,19 @@ def main() -> int:
     for line, words in found:
         print(f"{SPELLS.name}: text starting at line {line}: ...{words}...")
     print(f"{'FAILED' if found else 'OK'} — {len(found)} bare numbers in place of a rules term.")
-    printed = cards()
     shown = [
-            (name, words)
-            for name, card in printed.items()
-            for block in BLOCK.split(card)
+            (spell.name, words)
+            for spell in spells
+            for block in BLOCK.split(spell.html())
             for words in misplaced(html.unescape(TAG.sub("", block)))
             ]
     for name, words in shown:
         print(f"{name}: card reads: ...{words}...")
     print(
             f"{'FAILED' if shown else 'OK'} — {len(shown)} bare numbers in place of a rules term "
-            f"on {len(printed)} rendered spell cards."
+            f"on {len(spells)} rendered spell cards."
             )
-    return 1 if twice or found or shown else 0
+    return 1 if twice or shared or found or shown else 0
 
 
 if __name__ == "__main__":
