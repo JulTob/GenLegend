@@ -13,6 +13,7 @@ from starlette.responses import Response
 from AtlasActorLudi import summon_player
 from AtlasActorLudi.GendersKit import GENDER_TAGS
 from app.character_url import character_params_to_path
+from app.character_url import character_params_to_query
 from app.character_url import parse_character_params_from_path
 from app.choices import BACKGROUND_CHOICES
 from app.choices import GUILD_CHOICES
@@ -76,7 +77,9 @@ def _controls(parameters: dict[str, Any]) -> Tag:
     guild = parameters.get("char_class")
 
     def at_level(level: int) -> str:
-        return character_params_to_path({**parameters, "level": level})
+        asked = {**parameters, "level": level}
+        #-- A summoning that failed has no seed, so no address yet: ask again.
+        return character_params_to_path(asked) or f"/character{character_params_to_query(asked)}"
 
     return tags.form(
             {

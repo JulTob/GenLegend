@@ -2,7 +2,7 @@
 
 A session's address names its DM Character: `/dm/<level>/<seed>` for one the
 Companion generated, `/dm/npc/<Race>/<Class>/<Background>/<level>/<seed>` for
-one imported from a sheet. `?scene=1` draws an inspiration card on top.
+one imported from a sheet. `?scene=3` draws the third inspiration card on top.
 """
 
 from __future__ import annotations
@@ -128,6 +128,17 @@ def _refusal(text: str, status: int) -> Response:
     return page("DM Companion", _controls(), notice("DM Companion note", text), status=status)
 
 
+def _card_asked(request: Request) -> int:
+    """Which inspiration card the address asks for, from 1; 0 for none."""
+    asked = request.query_params.get("scene")
+    if asked is None:
+        return 0
+    try:
+        return max(1, int(asked))
+    except ValueError:
+        return 1
+
+
 async def summon(request: Request) -> Response:
     """Open the Companion, generate a DM Character, or import one."""
     address = request.query_params.get("import", "").strip()
@@ -138,6 +149,7 @@ async def summon(request: Request) -> Response:
                     "Could not parse an NPC URL. Use /npc/Race/Class/Background/level/seed.",
                     400,
                     )
+        parsed["level"] = level_from(parsed["level"], DEFAULT_LEVEL)
         if parsed.get("race") is None:
             return go_to("/" + dm_session_hash(parsed["level"], parsed["seed"]))
         try:
@@ -165,11 +177,14 @@ async def show(request: Request) -> Response:
     if parsed is None:
         return go_to("/dm")
     parsed["level"] = level_from(parsed["level"], DEFAULT_LEVEL)
+    card = _card_asked(request)
     try:
         host = summon_from(parsed)
         adventure = bind_dm_character(host, level=parsed["level"])
         briefing = briefing_for(adventure)
-        scene = draw_inspiration(adventure) if "scene" in request.query_params else None
+        #-- Each card has its own dice, so the third needs no first or second.
+        adventure.card_index = max(0, card - 1)
+        scene = draw_inspiration(adventure) if card else None
     except Exception as error:
         return _refusal(str(error), 500)
     return page(
@@ -178,7 +193,7 @@ async def show(request: Request) -> Response:
             localized(tags.section({"class": "dm-briefing"}, *_lines(briefing))),
             div(
                     {"class": "actions"},
-                    tags.a({"class": "seal", "href": local(f"{path}?scene=1"), "data-summons": ""}, tags.span(t("Draw a scene"))),
+                    tags.a({"class": "seal", "href": local(f"{path}?scene={card + 1}"), "data-summons": ""}, tags.span(t("Draw a scene"))),
                     tags.a({"class": "quill", "href": local(nonplayer_path(host)), "data-summons": ""}, t("Open DM Character sheet")),
                     ),
             _scene(scene, host) if scene else None,
