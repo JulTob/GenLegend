@@ -178,11 +178,13 @@
   const share = document.querySelector('[data-share]');
   if (share) {
     const status = document.querySelector('.share-status');
+    let fading;
     share.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(window.location.href);
         status.textContent = share.dataset.share;
-        window.setTimeout(() => { status.textContent = ''; }, 2600);
+        window.clearTimeout(fading);
+        fading = window.setTimeout(() => { status.textContent = ''; }, 2600);
       } catch {
         window.prompt(share.textContent, window.location.href);
       }

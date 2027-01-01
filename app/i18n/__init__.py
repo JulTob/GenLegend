@@ -72,9 +72,11 @@ class Language_Prefix:
             path, language = scope["path"], ENGLISH
             if path == "/es" or path.startswith("/es/"):
                 language = SPANISH
+                #-- As the root path, `/es` stays in any redirect the router makes.
                 scope = {
                         **scope,
-                        "path": path[3:] or "/",
+                        "path": "/es/" if path == "/es" else path,
+                        "root_path": "/es",
                         "raw_path": _without_prefix(scope.get("raw_path"), path),
                         }
             _language.set(language)
