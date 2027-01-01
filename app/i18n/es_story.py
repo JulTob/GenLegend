@@ -43,7 +43,8 @@ _A = {"m": "un", "f": "una", "mp": "unos", "fp": "unas"}
 _FEMININE = (("o", "a"), ("ón", "ona"), ("án", "ana"), ("ín", "ina"), ("or", "ora"))
 _PLURAL = (("z", "ces"), ("ón", "ones"), ("án", "anes"), ("ín", "ines"), ("í", "íes"))
 _SAME_IN_FEMININE = frozenset(("exterior", "superior", "inferior"))
-_PHRASE = frozenset("de del a en sin con que rumbo presa".split())
+_SAME_IN_PLURAL = frozenset(("rompehechizos",))
+_PHRASE = frozenset("de del a en sin con para que rumbo presa".split())
 
 
 def _with_article(articles: dict[str, str], gender: str | None, noun: str) -> str:
@@ -67,7 +68,7 @@ def _agreeing(adjective: str, gender: str) -> str:
                 if first.endswith(ending):
                     first = first.removesuffix(ending) + other
                     break
-    if gender[-1] == "p":
+    if gender[-1] == "p" and first not in _SAME_IN_PLURAL:
         for ending, other in _PLURAL:
             if first.endswith(ending):
                 first = first.removesuffix(ending) + other

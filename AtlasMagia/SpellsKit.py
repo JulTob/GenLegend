@@ -134,7 +134,7 @@ class Spell:
 		facts = "".join(
 				f"<div><dt>{label}</dt><dd>{str(value).strip(' .')}</dd></div>"
 				for label, value in (
-						("Casting", re.sub(r"\s*\(?\bR\b\)?$", "", str(spell.casting_time or ""))),
+						("Casting", re.sub(r"\s*\(?\bR\b\)?\s*$", "", str(spell.casting_time or ""))),
 						("Range", spell.ranges),
 						("Duration", spell.lasting()),
 						("Components", Spelled_Components(spell.components)),

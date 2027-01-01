@@ -114,6 +114,7 @@ async def show(request: Request) -> Response:
     parameters = parse_nonplayer_path(raw_path(request))
     if parameters is None:
         return await go_home(request)
+    parameters["level"] = level_from(parameters["level"], DEFAULT_LEVEL)
     try:
         character = summon_from(parameters)
     except Exception as error:
