@@ -1,7 +1,7 @@
 """Deterministic adapters for legacy NonPlayer sheet projections.
 
 New TOP Features are already persisted grants.  This Map isolates the few
-remaining legacy generators so Shiny can project each result repeatedly
+remaining legacy generators so the frontline can project each result repeatedly
 without rerolling it or sharing RNG state between sessions.
 """
 #-- Recovered from the 2026-08-29 bytecode (QST-0134).  The module docstring,

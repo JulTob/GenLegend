@@ -1,5 +1,8 @@
-# Python 3.10+ (3.14 in production). Web app: Shiny only. `make setup` installs into .venv.
-shiny==1.6.3
+# Python 3.10+ (3.14 in production). `make setup` installs into .venv.
+# Web app: Starlette routes, htmltools markup, uvicorn to serve them.
+starlette==1.7.0
+htmltools==0.7.0
+uvicorn==0.54.0
 
 # Tag-Oriented Programming: TopKit (formerly TagKit), the reference implementation,
 # pinned to its first PyPI release, 0.2.0a3 (2026-09-21). The distribution is
@@ -7,7 +10,5 @@ shiny==1.6.3
 # QST-0093.5; the upstream issues found on the way are QST-0093.10.
 topkit==0.2.0a3
 
-# The Markdown renderer behind AtlasVenustas.Charts_of_Printing. Shiny already
-# installs it, but the sheet depends on it directly, so it is pinned directly
-# (PR #94 review).
+# The Markdown renderer behind AtlasVenustas.Charts_of_Printing and the sheet.
 markdown-it-py==4.2.0

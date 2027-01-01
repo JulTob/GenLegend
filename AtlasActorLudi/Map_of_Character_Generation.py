@@ -1,6 +1,6 @@
 """Routes Character requests through the current Player production line.
 
-This Map is the stable boundary used by the Shiny frontline while the legacy
+This Map is the stable boundary used by the web frontline while the legacy
 Grimoire is progressively decomposed into Character Tags.
 """
 

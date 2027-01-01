@@ -1,5 +1,5 @@
 # Status: 🟢 verified by an independent review agent (2026-08-29) — awaiting Julio's ⚪️ confirmation.
-# Base image for the DnD Shiny toolkit: the project's canonical Python (3.14),
+# Base image for the DnD toolkit: the project's canonical Python (3.14),
 # so the cloud/Linux environment and the developer's Mac run one interpreter.
 FROM python:3.14-slim
 

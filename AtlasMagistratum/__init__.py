@@ -4,7 +4,7 @@ DM Character Oracle binding and `dm/…` path rites live here.
 The DM Character is morally open — villain, Quest Master, contested guardian,
 or any figure whose will frames the session (not “BBEG-only”).
 
-Story syntax stays in AtlasEpica. Shiny chrome lives in ``app.pages``.
+Story syntax stays in AtlasEpica. Web chrome lives in ``app.pages``.
 """
 
 # [Reconstructed 2026-08-29 from compiled bytecode after the working-tree

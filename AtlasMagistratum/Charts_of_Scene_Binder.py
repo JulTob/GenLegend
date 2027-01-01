@@ -1,7 +1,7 @@
 """Bind a DM Character to Epica and shape Companion scene data.
 
 Attach the framing Character to an Adventure, draw an inspiration card, and
-return presentation-neutral scene records. The Shiny frontline renders them.
+return presentation-neutral scene records. The web frontline renders them.
 
 Philosophy: the DM Character is morally open — villain, Quest Master, contested
 guardian, or any figure whose will frames the session. Cards pressure the table

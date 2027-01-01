@@ -1,12 +1,11 @@
-"""Reusable Shiny rendering for generated player-character sheets."""
+"""Reusable rendering for generated player-character sheets."""
 
 from __future__ import annotations
 
 import re
-from html import escape
 from typing import Any
 
-from shiny import ui
+import htmltools as ui
 
 from AtlasVenustas import Chip
 from AtlasVenustas import Section
@@ -15,6 +14,8 @@ from app.components.shared import Feature_Chip_Triples
 from app.components.shared import attack_rolls_html
 from app.components.shared import feature_item
 from app.components.shared import html_prose
+from app.components.shared import mark_legend
+from app.components.shared import medallions
 from app.components.shared import prose
 from app.components.shared import safe_int
 from app.components.shared import safe_str
@@ -25,15 +26,6 @@ from app.components.spellbook import known_spells_rail_box
 from app.components.spellbook import spellbook_html
 from app.components.spellbook import spellcasting_chips
 
-
-_ABILITY_EMOJI = {
-    "Strength": "🦾",
-    "Dexterity": "🥢",
-    "Constitution": "🫀",
-    "Intelligence": "🧩",
-    "Wisdom": "🦉",
-    "Charisma": "🎭",
-    }
 
 # Slot labels, read off GearKit's Loadout view. "Wearing" reads better than "Defense" for the body slot — what sits there is a garment, not a statistic. Empty slots are dropped rather than rendered as rows of "-".
 _EQUIPMENT_FIELDS = (
@@ -1119,55 +1111,6 @@ def _grouped_feature_entries(
     return grouped
 
 
-def _ability_score_boxes(
-        stats: Any,
-        ) -> list[Any]:
-    boxes: list[Any] = []
-
-    for stat, value in stats.items():
-        score = safe_int(
-                value,
-                10,
-                )
-        modifier = (
-            score - 10
-            ) // 2
-        emoji = _ABILITY_EMOJI.get(
-                safe_str(stat),
-                "",
-                )
-        symbol = (
-            [
-                ui.div(
-                        {"class": "symbol"},
-                        emoji,
-                        ),
-                ]
-            if emoji
-            else []
-            )
-
-        boxes.append(
-                ui.div(
-                        {
-                            "class": "npc-box score-row",
-                            "style": "text-align: right;",
-                            },
-                        *symbol,
-                        ui.h4(
-                                ui.HTML(
-                                        (
-                                            f"{escape(safe_str(stat))}<br>"
-                                            f"{score} ({modifier:+d})"
-                                            )
-                                        )
-                                ),
-                        )
-                )
-
-    return boxes
-
-
 def _equipment_rows(
         equipment: Any,
         ) -> list[Any]:
@@ -1540,17 +1483,12 @@ def _language_body(
 
 def _rail_items(
         data: dict[str, Any],
-        stats: Any,
         spellcaster: Any,
         ) -> list[Any]:
     skill_row_tags = skill_rows(
             data.get("Skills")
             )
     items: list[Any] = [
-        ui.div(
-                {"class": "npc-box npc-scores"},
-                *_ability_score_boxes(stats),
-                ),
         ui.div(
                 {"class": "npc-textbox"},
                 ui.h2("Skills"),
@@ -1560,6 +1498,7 @@ def _rail_items(
                                 *skill_row_tags,
                                 ),
                         ),
+                mark_legend(),
                 ui.h4(
                         (
                             "Passive Perception: "
@@ -1568,7 +1507,7 @@ def _rail_items(
                         ),
                 ),
         ui.div(
-                {"class": "npc-textbox"},
+                {"class": "npc-textbox saves"},
                 ui.h2("Saving Throws"),
                 _saving_throw_html(
                         data.get("SavingThrow")
@@ -1851,27 +1790,27 @@ def build_character_sheet(
                                     ),
                             ),
                     ),
+            medallions(
+                    (safe_str(name), safe_int(score, 10))
+                    for name, score in stats.items()
+                    ),
             ui.div(
-                    {"class": "sheet-body"},
-                    ui.div(
-                            {"class": "sheet-rail"},
-                            ui.div(
-                                    {"class": "stat-flow"},
-                                    *_character_stat_chips(data),
-                                    ),
-                            *_rail_items(
-                                    data,
-                                    stats,
-                                    spellcaster,
-                                    ),
+                    {"class": "stat-flow"},
+                    *_character_stat_chips(data),
+                    ),
+            ui.div(
+                    {"class": "sheet-ledger"},
+                    *_rail_items(
+                            data,
+                            spellcaster,
                             ),
-                    ui.div(
-                            {"class": "sheet-main"},
-                            *_prose_sections(
-                                    data,
-                                    raw_features,
-                                    spellcaster,
-                                    ),
+                    ),
+            ui.div(
+                    {"class": "sheet-main"},
+                    *_prose_sections(
+                            data,
+                            raw_features,
+                            spellcaster,
                             ),
                     ),
             )
