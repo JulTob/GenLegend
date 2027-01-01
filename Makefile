@@ -6,7 +6,7 @@
 
 PORT ?= 8080
 VENV := .venv
-SHINY := $(VENV)/bin/shiny
+UVICORN := $(VENV)/bin/uvicorn
 PIP := $(VENV)/bin/pip
 VENV_PYTHON := $(VENV)/bin/python
 PYTHON := $(PYTHON_BIN)
@@ -22,14 +22,14 @@ export LDFLAGS += -L/opt/homebrew/lib
 endif
 
 run: setup
-	$(SHINY) run --port $(PORT) app.main:app
+	$(UVICORN) --port $(PORT) app.main:app
 
 dev: setup
-	$(SHINY) run --reload --port $(PORT) app.main:app
+	$(UVICORN) --reload --port $(PORT) app.main:app
 
-setup: $(SHINY)
+setup: $(UVICORN)
 
-$(SHINY):
+$(UVICORN):
 	@test -n "$(PYTHON)" || (echo "Python 3.10+ not found (3.14 recommended: brew install python@3.14)." && exit 1)
 	$(PYTHON) -m venv $(VENV)
 	$(PIP) install --upgrade pip setuptools wheel
@@ -47,6 +47,11 @@ replay-player: setup
 # agrees with it; if it fails, the page is right.
 verify-aasimar: setup
 	$(VENV_PYTHON) scripts/verify_aasimar_page.py
+
+# How much of the sheet the Spanish catalogue knows; fails below 95%.
+.PHONY: verify-spanish
+verify-spanish: setup
+	$(VENV_PYTHON) scripts/verify_spanish.py
 
 sweep-player: setup
 	$(VENV_PYTHON) scripts/sweep_player.py $(if $(WIDE),--wide,)

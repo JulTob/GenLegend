@@ -49,7 +49,7 @@ def _tuple_safe(symbols: Sequence[str]) -> tuple[str, ...]:
     return tuple(out)
 
 
-# --- Default lodges (expanded from the original Shiny loader, emoji-free) --------
+# --- Default lodges (expanded from the original loader, emoji-free) --------
 
 _DEFAULT_SOL: tuple[str, ...] = _tuple_safe(
     (
