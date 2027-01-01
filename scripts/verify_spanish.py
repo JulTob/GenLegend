@@ -5,8 +5,9 @@ Every Specialization is generated at three levels, and each different block of
 text on those sheets is looked up. NonPlayer sheets and DM Companion pages are
 measured apart. Fails when fewer than 95% of either are known, and always lists
 some of the missing ones. Invented names count as missing, except the one that
-heads a NonPlayer sheet. A Character the generator fails to build is counted
-and skipped: Sweep judges the generator, this judges the catalogue.
+heads a NonPlayer sheet. A Player the generator fails to build is counted and
+skipped, up to 5% of them: Sweep judges that generator. No other check opens
+these NonPlayer and DM Companion pages, so one that fails here fails the check.
 
 Run:
 
@@ -105,22 +106,27 @@ def npc_blocks() -> tuple[set[str], int, int]:
     return blocks, shown, skipped
 
 
-def measure(what: str, gaps: Gaps, blocks: set[str], shown: int, skipped: int) -> bool:
-    """Say how much of these blocks is known, and whether it is enough."""
+def measure(what: str, gaps: Gaps, blocks: set[str], shown: int, skipped: int, *, sparing: float = 0) -> bool:
+    """Say how much of these blocks is known, and whether it is enough.
+
+    `sparing` is the share of pages that may fail to generate.
+    """
     gaps.blocks.clear()
     i18n._translated_run.cache_clear()
     for block in blocks:
         i18n._translated_run(block)
-    known = 1 - len(gaps.blocks) / len(blocks)
+    known = 1 - len(gaps.blocks) / len(blocks) if blocks else 0
+    enough = known >= THRESHOLD and skipped <= sparing * (shown + skipped)
 
     for block in sorted(gaps.blocks)[:LISTED]:
         print("missing:", " ".join(block.split())[:160])
     print(
-            f"{'OK' if known >= THRESHOLD else 'FAILED'} — {known:.1%} of {len(blocks)} "
+            f"{'OK' if enough else 'FAILED'} — {known:.1%} of {len(blocks)} "
             f"different blocks on {shown} {what} are in Spanish "
-            f"(at least {THRESHOLD:.0%} needed); {skipped} failed to generate."
+            f"(at least {THRESHOLD:.0%} needed); {skipped} failed to generate "
+            f"(at most {sparing:.0%} allowed)."
             )
-    return known >= THRESHOLD
+    return enough
 
 
 def main() -> int:
@@ -131,7 +137,7 @@ def main() -> int:
     log.addHandler(gaps)
 
     enough = [
-            measure("Player sheets", gaps, *player_blocks()),
+            measure("Player sheets", gaps, *player_blocks(), sparing=1 - THRESHOLD),
             measure("NonPlayer and DM Companion pages", gaps, *npc_blocks()),
             ]
     return 0 if all(enough) else 1
