@@ -58,14 +58,20 @@ def misplaced(text: str) -> list[str]:
 
 
 def repeated(tree: ast.Module) -> dict[str, list[int]]:
-    """Each variable given a spell more than once, with the lines that do it."""
+    """Each variable assigned more than once, with the lines that do it.
+
+    Whatever the second value is, even another spell's name, the first is lost.
+    """
     lines = defaultdict(list)
     for node in ast.walk(tree):
-        if (isinstance(node, ast.Assign)
-                and isinstance(node.value, ast.Call)
-                and getattr(node.value.func, "id", "") in ("Spell", "spell_from_data")):
-            for target in node.targets:
-                lines[ast.unparse(target)].append(node.lineno)
+        if isinstance(node, ast.Assign):
+            targets = node.targets
+        elif isinstance(node, ast.AnnAssign) and node.value:
+            targets = [node.target]
+        else:
+            continue
+        for target in targets:
+            lines[ast.unparse(target)].append(node.lineno)
     return {name: sorted(found) for name, found in lines.items() if len(found) > 1}
 
 
