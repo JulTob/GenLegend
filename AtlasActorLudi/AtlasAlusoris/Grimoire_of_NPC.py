@@ -16,19 +16,16 @@ follows D&D 5e Rules
 #-- request until membership binds the Actions that answer it.  Nothing was
 #-- added, because nothing was missing.
 #--
-#-- FOUR DEFECTS ARE PRESERVED HERE, NOT REPAIRED.  Each is the bytecode's
-#-- own, each is proved below at the line it lives on, and each is a change
-#-- to live behaviour that is Julio's to make — QST-0081.9 already sets the
-#-- precedent: "do not silently map the names in one file only."  They are:
-#--   1. SetSize calls Size(npc, summary); live Map_of_Size.Size takes one
-#--      argument.  A full NonPlayer therefore cannot be generated at all.
-#--   2. SetName calls npc.Naming(npc) and raises TypeError.  Nothing calls it.
-#--   3. SetMovement calls Movement(npc) twice, storing one answer and
-#--      returning another.
-#--   4. SimpleAttack reads a proficiency bonus as if it were a level.
+#-- Four defects of the bytecode are repaired here (QST-0134 findings 1 to 4):
+#--   1. SetSize called Size with two arguments.
+#--   2. SetName always raised TypeError and nothing called it.  It is gone;
+#--      set_name does its work.
+#--   3. SetMovement asked Movement twice, storing one answer and returning
+#--      another.
+#--   4. SimpleAttack read a proficiency bonus as if it were a level.
 
 try:
-	from AtlasActorLudi.Map_of_Scores import Modifier, PB
+	from AtlasActorLudi.Map_of_Scores import Modifier
 	from AtlasActorLudi.Grimoire_of_AbilityScores import AbilityScores, apply_creature_ability_modifiers
 	from AtlasActorLudi.Grimoire_of_SavingThrows import SavingThrows
 	from AtlasActorLudi.Grimoire_of_Skills import Char_Skills
@@ -124,7 +121,6 @@ def _Fill_The_Sheet(npc):
 	npc.speed = 30
 	npc.movement = npc.SetMovement()
 	npc.ST = SavingThrows(
-		npc,
 		npc.AS,
 		npc.proficiency_bonus,
 		)
@@ -429,14 +425,7 @@ class NonPlayer(Character_NonPlayer):
 	def SetSize(npc) -> str:
 		"""Set the size of the NPC. """
 		from AtlasActorLudi.Map_of_Size import Size
-		#-- DEFECT, preserved (QST-0134 finding 1).  Live Map_of_Size.Size
-		#-- takes one argument.  This passes two, so every full NonPlayer
-		#-- fails here and summon_nonplayer gives up after five attempts;
-		#-- only light=True Characters reach the sheet.  The same live-versus-
-		#-- vault split as QST-0081.9, and the same answer: Julio decides
-		#-- whether Size grows a second parameter or this call drops one.
 		npc.size = Size(
-			npc,
 			getattr(
 				npc,
 				"_identity_summary",
@@ -556,22 +545,19 @@ Postconditions:
 	def SetMovement(npc) -> str:
 		"""Determine the NPC's movement capabilities. """
 		from AtlasPugna.Map_of_Movement import Movement
-		#-- DEFECT, preserved (QST-0134 finding 3).  Movement is asked twice,
-		#-- so what is stored and what is returned are two separate draws.
 		npc.movement = Movement(npc)
-		return Movement(npc)
+		return npc.movement
 
 	def SimpleAttack(npc) -> str:
-		"""Generate simple attack options for the NPC. """
+		"""Generate simple attack options for the NPC.
+
+		As many as the proficiency bonus, or one fewer.  A repeated draw is
+		dropped, so the sheet may show fewer still.
+		"""
 		from AtlasPugna.Map_of_Attacks import Attack
-		Dice = npc.Roll
-		#-- DEFECT, preserved (QST-0134 finding 4).  PB turns a *level* into a
-		#-- bonus, and it is handed a bonus: at level 20 the count is drawn
-		#-- from 1..3 rather than 1..6.
-		count = max(Dice(1, PB(npc.proficiency_bonus)), 1) or 1
 
 		simple_list = []
-		for _ in range(count):
+		for _ in range(npc.proficiency_bonus - 2 + npc.Roll(2)):
 			new_attack = Attack(npc)
 			if new_attack not in simple_list:
 				simple_list.append(new_attack)
@@ -584,13 +570,6 @@ Postconditions:
 		special += SpecialAttack(npc)
 		special += "\n"
 		return special
-
-	def SetName(npc) -> str:
-		#-- DEFECT, preserved (QST-0134 finding 2).  Naming takes the agent
-		#-- alone, so this raises TypeError every time it is called.  Nothing
-		#-- calls it; Finish_Awakening uses npc.Naming().  Removing a public
-		#-- rite is a change, not a recovery, so it stays until Julio says.
-		return npc.Naming(npc)
 
 	def ProficiencyBonus(npc) -> int:
 		from AtlasActorLudi.Map_of_Scores import PB
@@ -952,104 +931,44 @@ def _test_what_a_nonplayer_says_about_itself() -> None:
 	assert saved["lvl"] == 5 and saved["seed"] == npc.seed
 	assert "feature_ids" in saved, "The tactical loadout is saved by key."
 
-	#-- Reading it back cannot be proved today: from_dict builds a *full*
-	#-- NonPlayer, and defect 1 below stops every full build at SetSize.  The
-	#-- round trip is therefore the clearest measure of that defect's reach —
-	#-- a saved NonPlayer cannot currently be reopened at all.
-	try:
-		NonPlayer.from_dict(saved)
-	except TypeError as failure:
-		assert "positional argument" in str(failure), \
-				f"from_dict failed for a new reason: {failure}"
-	else:
-		raise AssertionError(
-				"from_dict now works, so defect 1 is fixed: restore the round "
-				"trip check here and close the finding."
-				)
+	#-- And reading it back gives the same NonPlayer.
+	reopened = NonPlayer.from_dict(saved)
+	for field in ("name", "race", "char_class", "background", "level", "seed"):
+		assert getattr(reopened, field) == getattr(npc, field), \
+				f"{field} did not survive the round trip."
 
 
-def _test_the_four_preserved_defects() -> None:
-	"""The four known breakages, asserted so a repair is visible here first.
+def _test_movement_and_attacks_are_drawn_once_each() -> None:
+	"""The movement kept is the one returned, and attacks follow the bonus."""
+	from itertools import count
+	from unittest.mock import patch
 
-	Each is the vaulted bytecode's own behaviour, kept because repairing it
-	changes the running application and that is Julio's call (QST-0134, and
-	QST-0081.9 for the precedent).  When one is fixed, this test fails and
-	says which — that is the point of writing them down as checks.
-	"""
-	npc = _a_nonplayer()
+	npc = _a_nonplayer(lvl=20)
+	draws = count()
 
-	#-- 1. A full NonPlayer cannot be built: SetSize passes two arguments to a
-	#--    Size that takes one.
-	try:
-		_a_nonplayer(light=False)
-	except Exception as failure:
-		assert "Size()" in str(failure) or "positional argument" in str(failure), \
-				f"Defect 1 changed shape: {type(failure).__name__}: {failure}"
-	else:
-		raise AssertionError(
-				"Defect 1 is FIXED: a full NonPlayer now builds. "
-				"Delete this check and close the finding."
-				)
-
-	#-- 2. SetName hands the agent to Naming a second time.
-	try:
-		npc.SetName()
-	except TypeError as failure:
-		assert "positional argument" in str(failure), \
-				f"Defect 2 changed shape: {failure}"
-	else:
-		raise AssertionError(
-				"Defect 2 is FIXED: SetName now answers. "
-				"Delete this check and close the finding."
-				)
-
-	#-- 3. SetMovement asks Movement twice, so what it stores and what it
-	#--    returns are two separate answers.  Counted with a stand-in, because
-	#--    the real Movement needs a full sheet this NonPlayer does not have.
-	import AtlasPugna.Map_of_Movement as movement_map
-
-	real_movement = movement_map.Movement
-	answers = []
-	movement_map.Movement = lambda who: f"draw {len(answers)}" if not answers.append(1) else ""
-	try:
+	#-- Stand-ins, because the real ones need a full sheet.
+	with patch("AtlasPugna.Map_of_Movement.Movement", lambda who: f"draw {next(draws)}"):
 		returned = npc.SetMovement()
-		asked = len(answers)
-		stored = npc.movement
-	finally:
-		movement_map.Movement = real_movement
+	assert npc.movement == returned, \
+			f"Movement kept {npc.movement!r} and returned {returned!r}."
 
-	assert asked == 2, \
-			f"Defect 3 is FIXED: Movement was asked {asked} time(s). Close the finding."
-	assert stored != returned, \
-			"Defect 3 is FIXED: the stored and returned answers now agree. " \
-			"Close the finding."
-
-	#-- 4. SimpleAttack turns the proficiency bonus into a level, so a level
-	#--    twenty NonPlayer draws its attack count from 1..3 instead of 1..6.
-	import AtlasActorLudi.Map_of_Scores as scores
-
-	real_pb = scores.PB
-	seen = []
-	scores.PB = lambda value: seen.append(value) or real_pb(value)
-	try:
-		npc.SimpleAttack()
-	except Exception:
-		pass
-	finally:
-		scores.PB = real_pb
-
-	assert npc.proficiency_bonus in seen, \
-			"Defect 4 is FIXED: PB is no longer handed a bonus. Close the finding."
-	assert npc.level not in seen, \
-			"Defect 4 is FIXED: PB is handed the level now. Close the finding."
+	for level, expected in (
+			(1, {1, 2}), (4, {1, 2}), (5, {2, 3}), (8, {2, 3}), (9, {3, 4}),
+			(12, {3, 4}), (13, {4, 5}), (16, {4, 5}), (17, {5, 6}), (20, {5, 6}),
+			):
+		npc = _a_nonplayer(lvl=level)
+		with patch("AtlasPugna.Map_of_Attacks.Attack", lambda who: f"draw {next(draws)}"):
+			counts = {len(npc.SimpleAttack().split("\n")) for _ in range(40)}
+		assert counts == expected, \
+				f"Level {level} drew {counts} attacks, not {expected}."
 
 
 def _self_test() -> None:
 	_test_the_request_is_settled_before_anything_is_built()
 	_test_a_light_nonplayer_is_whole_enough_to_show()
 	_test_what_a_nonplayer_says_about_itself()
-	_test_the_four_preserved_defects()
-	print("OK — Alusoris Grimoire_of_NPC self-test (four defects still recorded)")
+	_test_movement_and_attacks_are_drawn_once_each()
+	print("OK — Alusoris Grimoire_of_NPC self-test")
 
 
 if __name__ == "__main__":

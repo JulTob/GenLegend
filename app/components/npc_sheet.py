@@ -1,17 +1,18 @@
-"""Reusable Shiny rendering for generated non-player-character sheets."""
+"""Reusable rendering for generated non-player-character sheets."""
 
 from __future__ import annotations
 
 from collections.abc import Callable
 from typing import Any
 
-from shiny import ui
+import htmltools as ui
 
 from AtlasActorLudi.AtlasAlusoris.Map_of_NonPlayer_Projections import Resolve_Legacy_Attribute
 from AtlasActorLudi.AtlasAlusoris.Map_of_NonPlayer_Projections import Resolve_Legacy_Section
 from AtlasVenustas import Chip
 from app.components.shared import feature_item
 from app.components.shared import html_prose
+from app.components.shared import medallions
 from app.components.shared import prose
 from app.components.shared import prose_section
 from app.components.shared import safe_int
@@ -38,14 +39,6 @@ _CREATURE_TYPE_RACES = frozenset(
             "Aberration",
             }
         )
-_SCORE_EMOJIS = {
-        "STR": "🦾",
-        "DEX": "🥢",
-        "CON": "🫀",
-        "INT": "🧩",
-        "WIS": "🦉",
-        "CHA": "🎭",
-        }
 
 
 def _creature_type_label(
@@ -83,9 +76,9 @@ def _render_optional_section(
         npc: Any,
         section: str,
         renderer: SectionRenderer | None,
-        ) -> str:
+        ) -> str | None:
     if renderer is None:
-        return "Unavailable"
+        return None
     try:
         return str(
                 Resolve_Legacy_Section(
@@ -148,51 +141,12 @@ def _score(
             )
 
 
-def _score_row(
-        ability_scores: Any,
-        name: str,
-        emoji: str,
-        ) -> ui.Tag:
-    value = _score(
-            ability_scores,
-            name,
-            )
-    modifier = (value - 10) // 2
-    return ui.div(
-            {
-                "class": "npc-box",
-                "style": "text-align: right;",
-                },
-            ui.div(
-                    {"class": "symbol"},
-                    emoji,
-                    ),
-            ui.h2(
-                    f"{name}: {value} {modifier:+d}"
-                    ),
-            )
-
-
 def _scores_box(
         ability_scores: Any,
         ) -> ui.Tag:
-    return ui.div(
-            {"class": "npc-box npc-scores"},
-            *[
-                    _score_row(
-                            ability_scores,
-                            name,
-                            _SCORE_EMOJIS[name],
-                            )
-                    for name in (
-                            "STR",
-                            "DEX",
-                            "CON",
-                            "INT",
-                            "WIS",
-                            "CHA",
-                            )
-                    ],
+    return medallions(
+            (name, _score(ability_scores, name))
+            for name in ("STR", "DEX", "CON", "INT", "WIS", "CHA")
             )
 
 
@@ -550,9 +504,43 @@ def _character_feature_sections(
     return [
             prose_section(
                     "Character Features",
-                    *entries,
+                    ui.tags.details(
+                            {"class": "fold"},
+                            ui.tags.summary("Read the features"),
+                            *entries,
+                            ),
                     )
             ]
+
+
+def _combat_section(
+        npc: Any,
+        ) -> ui.Tag:
+    """The attacks, set right under Hit Points and Armor Class."""
+    to_hit_bonus = safe_str(
+            _legacy_attribute(
+                    npc,
+                    "to_hit_bonus",
+                    )
+            )
+    return prose_section(
+            "Combat Actions",
+            ui.h4(
+                    f"To hit: +{to_hit_bonus}"
+                    ),
+            prose(
+                    _legacy_attribute(
+                            npc,
+                            "simple_attacks",
+                            )
+                    ),
+            prose(
+                    _legacy_attribute(
+                            npc,
+                            "special_attack",
+                            )
+                    ),
+            )
 
 
 def _prose_sections(
@@ -561,26 +549,60 @@ def _prose_sections(
         lair: Any,
         region: Any,
         ) -> list[Any]:
-    to_hit_bonus = safe_str(
-            _legacy_attribute(
-                    npc,
-                    "to_hit_bonus",
-                    )
-            )
     spellcasting_ability = safe_str(
             _legacy_attribute(
                     npc,
                     "spellcasting_ability",
                     )
             )
+    #-- What a fight needs comes first; who they are comes after.
     sections = []
     sections.extend(
-            _character_feature_sections(
+            _tactical_feature_sections(
                     npc
                     )
             )
+    sections.append(
+            prose_section(
+                    f"Spellcasting: {spellcasting_ability}",
+                    prose(
+                            _legacy_attribute(
+                                    npc,
+                                    "spells",
+                                    )
+                            ),
+                    accent=True,
+                    )
+            )
+    if legendary is not None:
+        sections.append(
+                prose_section(
+                        "Legendary",
+                        prose(
+                                legendary
+                                ),
+                        )
+                )
+    if lair is not None:
+        sections.append(
+                prose_section(
+                        "Lair",
+                        prose(
+                                lair
+                                ),
+                        )
+                )
+    if region is not None:
+        sections.append(
+                prose_section(
+                        "Region",
+                        prose(
+                                region
+                                ),
+                        )
+                )
     sections.extend(
-            _tactical_feature_sections(
+            _character_feature_sections(
                     npc
                     )
             )
@@ -625,62 +647,6 @@ def _prose_sections(
                                                     )
                                             )
                                     )
-                            ),
-                    )
-            )
-    sections.append(
-            prose_section(
-                    "Combat Actions",
-                    ui.h4(
-                            f"To hit: +{to_hit_bonus}"
-                            ),
-                    prose(
-                            _legacy_attribute(
-                                    npc,
-                                    "simple_attacks",
-                                    )
-                            ),
-                    prose(
-                            _legacy_attribute(
-                                    npc,
-                                    "special_attack",
-                                    )
-                            ),
-                    )
-            )
-    sections.append(
-            prose_section(
-                    f"Spellcasting: {spellcasting_ability}",
-                    prose(
-                            _legacy_attribute(
-                                    npc,
-                                    "spells",
-                                    )
-                            ),
-                    accent=True,
-                    )
-            )
-    sections.append(
-            prose_section(
-                    "Legendary",
-                    prose(
-                            legendary
-                            ),
-                    )
-            )
-    sections.append(
-            prose_section(
-                    "Lair",
-                    prose(
-                            lair
-                            ),
-                    )
-            )
-    sections.append(
-            prose_section(
-                    "Region",
-                    prose(
-                            region
                             ),
                     )
             )
@@ -778,25 +744,29 @@ def build_npc_sheet(
                                     ),
                             ),
                     ui.h1(
-                            f"{race}: {subrace}"
+                            race if subrace == race else f"{race}: {subrace}"
                             ),
                     ui.h1(
                             f"{guild} · {background}"
                             ),
                     ),
+            _scores_box(
+                    ability_scores
+                    ),
             ui.div(
-                    {"class": "sheet-body"},
+                    {"class": "stat-flow"},
+                    *_npc_stat_chips(
+                            npc
+                            ),
+                    ),
+            ui.div(
+                    {"class": "sheet-main"},
+                    _combat_section(
+                            npc
+                            ),
+                    ),
                     ui.div(
-                            {"class": "sheet-rail"},
-                            ui.div(
-                                    {"class": "stat-flow"},
-                                    *_npc_stat_chips(
-                                            npc
-                                            ),
-                                    ),
-                            _scores_box(
-                                    ability_scores
-                                    ),
+                            {"class": "sheet-ledger"},
                             _skills_box(
                                     npc,
                                     ability_scores,
@@ -815,9 +785,10 @@ def build_npc_sheet(
                                     ),
                             _rail_text_box(
                                     "Languages",
-                                    _legacy_attribute(
+                                    _render_optional_section(
                                             npc,
-                                            "languages",
+                                            "attribute.languages",
+                                            lambda character: character.ResolveLanguages(),
                                             ),
                                     trusted_html=True,
                                     ),
@@ -856,7 +827,6 @@ def build_npc_sheet(
                                     region,
                                     ),
                             ),
-                    ),
             )
 
 

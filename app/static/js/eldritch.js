@@ -101,7 +101,10 @@
     if (running.has(root)) return;
     running.add(root);
     const rate = Number(root.dataset.eldritchRate) || DEFAULT_RATE;
-    window.setInterval(() => occur(root), 10000 / rate);
+    const beat = window.setInterval(() => {
+      if (root.isConnected) occur(root);
+      else window.clearInterval(beat);
+      }, 10000 / rate);
     }
 
   function scan() {
@@ -109,15 +112,11 @@
     document.querySelectorAll('.eldritch').forEach(start);
     }
 
+  document.addEventListener('sheet-rewritten', scan);
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', scan);
     } else {
     scan();
     }
 
-  // Shiny swaps the sheet in and out without a page load.
-  new MutationObserver(scan).observe(
-    document.documentElement,
-    { childList: true, subtree: true },
-    );
   })();

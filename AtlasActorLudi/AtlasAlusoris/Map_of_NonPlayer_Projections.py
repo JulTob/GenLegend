@@ -1,7 +1,7 @@
 """Deterministic adapters for legacy NonPlayer sheet projections.
 
 New TOP Features are already persisted grants.  This Map isolates the few
-remaining legacy generators so Shiny can project each result repeatedly
+remaining legacy generators so the frontline can project each result repeatedly
 without rerolling it or sharing RNG state between sessions.
 """
 #-- Recovered from the 2026-08-29 bytecode (QST-0134).  The module docstring,
@@ -22,8 +22,10 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from contextlib import contextmanager
+from zlib import crc32
 
 from AtlasActorLudi.AtlasAlusoris.Map_of_NonPlayer_Features import Dice_Bag
+from AtlasActorLudi.Tools_of_Legacy_RNG import Isolated_Legacy_RNG
 
 
 Legacy_Renderer = Callable[[object], object]
@@ -147,7 +149,15 @@ def Resolve_Legacy_Section(
 			catalog_version=_PROJECTION_VERSION,
 			)
 
-	with Borrowed_Dice(
+	#-- The older Maps still draw from the two process-wide generators, so each
+	#-- section pins them too: same seed, same section, same words.
+	pin = crc32(
+			f"{character.seed}:{section}".encode()
+			)
+
+	with Isolated_Legacy_RNG(
+			pin
+			), Borrowed_Dice(
 			character,
 			dice_bag,
 			):

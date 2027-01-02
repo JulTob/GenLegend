@@ -52,6 +52,9 @@ jobs:
       - name: Build the venv
         run: make setup
 
+      - name: Spell texts
+        run: make verify-spells
+
       # The same three rites a contributor runs, by the same commands, so
       # there is one definition of the gate rather than two.
       - name: Smoke
@@ -59,6 +62,13 @@ jobs:
 
       - name: Replay
         run: make replay-player
+
+      # New or reworded sheet text needs its Spanish: see app/i18n/es/README.md.
+      - name: Spanish
+        run: make verify-spanish
+
+      - name: NPC and DM Companion pages
+        run: make verify-npc-dm
 
       - name: Sweep
         run: make sweep-player

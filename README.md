@@ -6,6 +6,12 @@ The living handbook is [the Wiki](https://github.com/JulTob/GenLegend/wiki).
 
 Tickets (questae) live in `Documenta/Questae/` (new) and `Curia/Questae/` (older, being merged into Documenta). Decisions live in the Agora.
 
+## Rules text from the SRD
+
+This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+Some of that material is modified here: the `Teleport` text is condensed and its table written as lines. The Spanish catalogue in `app/i18n/es/` translates it.
+
 ## Run
 
 ```bash

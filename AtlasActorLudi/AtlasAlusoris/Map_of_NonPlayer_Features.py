@@ -12,7 +12,7 @@
 #-- algorithm, not a property.  A Character is not a Selection.
 #--
 #-- The rule the whole file serves: the generator decides once and stores the
-#-- result; the Shiny app only projects what was stored.  Nothing downstream
+#-- result; the web app only projects what was stored.  Nothing downstream
 #-- may re-roll, so every choice here draws from the Character's own Dice Bag
 #-- and never from a global RNG.
 

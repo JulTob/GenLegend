@@ -6,7 +6,7 @@
 
 PORT ?= 8080
 VENV := .venv
-SHINY := $(VENV)/bin/shiny
+UVICORN := $(VENV)/bin/uvicorn
 PIP := $(VENV)/bin/pip
 VENV_PYTHON := $(VENV)/bin/python
 PYTHON := $(PYTHON_BIN)
@@ -22,14 +22,14 @@ export LDFLAGS += -L/opt/homebrew/lib
 endif
 
 run: setup
-	$(SHINY) run --port $(PORT) app.main:app
+	$(UVICORN) --port $(PORT) app.main:app
 
 dev: setup
-	$(SHINY) run --reload --port $(PORT) app.main:app
+	$(UVICORN) --reload --port $(PORT) app.main:app
 
-setup: $(SHINY)
+setup: $(UVICORN)
 
-$(SHINY):
+$(UVICORN):
 	@test -n "$(PYTHON)" || (echo "Python 3.10+ not found (3.14 recommended: brew install python@3.14)." && exit 1)
 	$(PYTHON) -m venv $(VENV)
 	$(PIP) install --upgrade pip setuptools wheel
@@ -48,6 +48,15 @@ replay-player: setup
 verify-aasimar: setup
 	$(VENV_PYTHON) scripts/verify_aasimar_page.py
 
+# How much of the sheet the Spanish catalogue knows; fails below 95%.
+.PHONY: verify-spanish verify-npc-dm
+verify-spanish: setup
+	$(VENV_PYTHON) scripts/verify_spanish.py
+
+# NPC and DM Companion pages open, in both languages, and replay from their address.
+verify-npc-dm: setup
+	$(VENV_PYTHON) scripts/verify_npc_dm.py
+
 sweep-player: setup
 	$(VENV_PYTHON) scripts/sweep_player.py $(if $(WIDE),--wide,)
 
@@ -61,3 +70,8 @@ install-hooks:
 
 loss-check:
 	$(VENV_PYTHON) scripts/loss_detector.py --staged
+
+# No spell may print a bare number where a rules term belongs.
+.PHONY: verify-spells
+verify-spells: setup
+	$(VENV_PYTHON) scripts/verify_spells.py

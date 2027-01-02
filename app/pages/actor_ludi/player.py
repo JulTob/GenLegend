@@ -1,654 +1,191 @@
-"""Shiny frontline for the Actor Ludi Player sheet."""
+"""Frontline for the Actor Ludi Player sheet."""
 
 from __future__ import annotations
 
-from collections.abc import Callable
+import json
 from typing import Any
 
-from shiny import reactive
-from shiny import render
-from shiny import ui
+from htmltools import Tag
+from htmltools import tags
+from starlette.requests import Request
+from starlette.responses import Response
 
-from app.character_url import character_params_to_hash
-from app.character_url import parse_character_params_from_url
-from app.client import Client_Messages
+from AtlasActorLudi import summon_player
+from AtlasActorLudi.GendersKit import GENDER_TAGS
+from app.character_url import character_params_to_path
+from app.character_url import character_params_to_query
+from app.character_url import parse_character_params_from_path
+from app.choices import BACKGROUND_CHOICES
+from app.choices import GUILD_CHOICES
+from app.choices import SPECIALIZATIONS
+from app.choices import SPECIES_CHOICES
 from app.components import build_character_sheet
-from app.components.shared import safe_int
-from app.navigation import Navigator
-from app.navigation import Page
-from app.session import Session_State
+from app.components.forms import by_label
+from app.components.forms import choice
+from app.components.forms import level_stepper
+from app.components.forms import notice
+from app.components.forms import seal_button
+from app.i18n import local
+from app.i18n import localized
+from app.i18n import t
+from app.web import chosen
+from app.web import go_home
+from app.web import go_to
+from app.web import level_from
+from app.web import page
+from app.web import raw_path
 
 
-Summon_Player = Callable[..., Any]
+#-- Where each address dimension is written on a finished sheet.
+SHEET_KEYS = {
+        "species": "Species",
+        "char_class": "Class",
+        "specialization": "Specialization",
+        "background": "Background",
+        "gender": "Gender",
+        "seed": "Seed",
+        }
 
 
-def page_ui(
-        species_choices,
-        class_choices,
-        background_choices,
-        ):
-    """Build the character page from choices supplied by the app."""
-    return ui.div(
-            ui.h2(
-                    {"class": "page-title"},
-                    "Character Sheet",
-                    ),
-            ui.div(
-                    {"class": "character-reforge"},
-                    ui.div(
-                            {
-                                    "class": (
-                                        "character-reforge-field "
-                                        "character-reforge-field--species"
-                                        )
-                                    },
-                            ui.input_select(
-                                    "char_sheet_species",
-                                    "",
-                                    species_choices,
-                                    selected="Random",
-                                    ),
-                            ),
-                    ui.div(
-                            {
-                                    "class": (
-                                        "character-reforge-field "
-                                        "character-reforge-field--background"
-                                        )
-                                    },
-                            ui.input_select(
-                                    "char_sheet_background",
-                                    "",
-                                    background_choices,
-                                    selected="Random",
-                                    ),
-                            ),
-                    ui.div(
-                            {
-                                    "class": (
-                                        "character-reforge-field "
-                                        "character-reforge-field--class"
-                                        )
-                                    },
-                            ui.input_select(
-                                    "char_sheet_class",
-                                    "",
-                                    class_choices,
-                                    selected="Random",
-                                    ),
-                            ui.input_select(
-                                    "char_sheet_specialization",
-                                    "",
-                                    ("Random",),
-                                    selected="Random",
-                                    ),
-                            ),
-                    ui.div(
-                            {"class": "character-level-box"},
-                            ui.tags.div(
-                                    {"class": "character-level-controls"},
-                                    ui.input_action_button(
-                                            "btn_char_level_down",
-                                            "-",
-                                            class_="minus fantasy-button fantasy-input",
-                                            title="Level Down",
-                                            aria_label="Level Down",
-                                            ),
-                                    ui.tags.div(
-                                            {
-                                                    "class": "character-level-value",
-                                                    "aria-live": "polite",
-                                                    },
-                                            ui.div(
-                                                    {"class": "character-level-label"},
-                                                    "Level",
-                                                    ),
-                                            ui.output_text(
-                                                    "char_level_display",
-                                                    inline=True,
-                                                    ),
-                                            ),
-                                    ui.input_action_button(
-                                            "btn_char_level_up",
-                                            "+",
-                                            class_="plus fantasy-button fantasy-input",
-                                            title="Level Up",
-                                            aria_label="Level Up",
-                                            ),
-                                    ),
-                            ),
-                    ui.div(
-                            {"class": "character-generate-wrap"},
-                            ui.input_action_button(
-                                    "btn_char_apply_selectors",
-                                    "Generate",
-                                    class_="fantasy-button",
-                                    ),
-                            ),
-                    ui.div(
-                            {"class": "character-share-wrap"},
-                            ui.input_action_button(
-                                    "btn_copy_char_link",
-                                    "Share",
-                                    class_="fantasy-button share-button",
-                                    ),
-                            ),
-                    ui.tags.span(
-                            {
-                                    "id": "share-copy-status",
-                                    "class": (
-                                        "share-copy-status "
-                                        "character-reforge-status"
-                                        ),
-                                    "aria-live": "polite",
-                                    },
-                            ),
-                    ),
-            ui.hr(),
-            ui.output_ui(
-                    "character_result",
-                    ),
-            )
+def _known_gender(value: str | None) -> str | None:
+    """The generator prints any gender it is given, so only known ones pass."""
+    if value is None or value.strip().casefold() in GENDER_TAGS:
+        return value
+    return "They"
 
 
-def _selection_or_none(
-        value: Any,
-        ) -> str | None:
-    if not value or value == "Random":
-        return None
-    return value
+def _summon(parameters: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Generate a Player: the sheet, and the parameters that replay it."""
+    data = summon_player(
+            species=parameters.get("species"),
+            guild=parameters.get("char_class"),
+            specialization=parameters.get("specialization"),
+            background=parameters.get("background"),
+            level=parameters["level"],
+            gender=_known_gender(parameters.get("gender")),
+            seed=parameters.get("seed"),
+            ).to_dict()
+    resolved = {
+            name: data.get(key, parameters.get(name))
+            for name, key in SHEET_KEYS.items()
+            }
+    resolved["level"] = parameters["level"]
+    return data, resolved
 
 
-def _clean_parameter(
-        value: Any,
-        ) -> str | None:
-    if value is None:
-        return None
-    return _selection_or_none(
-            str(value).strip()
-            )
+def _controls(parameters: dict[str, Any]) -> Tag:
+    guild = parameters.get("char_class")
 
+    def at_level(level: int) -> str:
+        asked = {**parameters, "level": level}
+        #-- A summoning that failed has no seed, so no address yet: ask again.
+        return character_params_to_path(asked) or f"/character{character_params_to_query(asked)}"
 
-def _specialization_options(
-        catalogue,
-        guild,
-        ):
-    return tuple(
-            ["Random"]
-            + list(
-                    catalogue.get(
-                            guild,
-                            (),
-                            )
-                    )
-            )
-
-
-def _specialization_selection(
-        current,
-        selected_guild,
-        available,
-        ):
-    if current.get("char_class") != selected_guild:
-        return "Random"
-    specialization = current.get("specialization")
-    if specialization in available:
-        return specialization
-    return "Random"
-
-
-def _parameters_from_data(
-        data,
-        fallback=None,
-        ):
-    base = fallback or {}
-    payload = data or {}
-    level = max(
-            1,
-            min(
-                    20,
-                    safe_int(
-                            payload.get(
-                                    "Level",
-                                    base.get("level", 1),
-                                    ),
-                            1,
-                            ),
-                    ),
-            )
-    seed_value = payload.get(
-            "Seed",
-            payload.get(
-                    "seed",
-                    base.get("seed"),
-                    ),
-            )
-    try:
-        seed = (
-                int(seed_value)
-                if seed_value is not None
-                else None
-                )
-    except (
-            TypeError,
-            ValueError,
-            ):
-        seed = None
-    return {
-            "species": _clean_parameter(
-                    payload.get(
-                            "Species",
-                            base.get("species"),
-                            )
-                    ),
-            "char_class": _clean_parameter(
-                    payload.get(
-                            "Class",
-                            base.get("char_class"),
-                            )
-                    ),
-            "specialization": _clean_parameter(
-                    payload.get(
+    return tags.form(
+            {
+                "class": "invocation",
+                "action": local("/character"),
+                "data-summons": "",
+                "data-gained": t("New at level"),
+                "data-specializations": json.dumps(
+                        {
+                            name: by_label(names)
+                            for name, names in SPECIALIZATIONS.items()
+                            }
+                        ),
+                },
+            tags.p(
+                    t("Of"), " ", choice("species", "Species", SPECIES_CHOICES, parameters.get("species")),
+                    " ", t("blood, on the"), " ", choice("char_class", "Class", GUILD_CHOICES, guild),
+                    " ", t("path of the"), " ", choice(
+                            "specialization",
                             "Specialization",
-                            base.get("specialization"),
-                            )
+                            ("Random", *SPECIALIZATIONS.get(guild, ())),
+                            parameters.get("specialization"),
+                            ),
+                    ", ", t("once"), " ", choice("background", "Background", BACKGROUND_CHOICES, parameters.get("background")),
+                    ", ", t("risen to"), " ", level_stepper(parameters["level"], at_level),
                     ),
-            "background": _clean_parameter(
-                    payload.get(
-                            "Background",
-                            base.get("background"),
-                            )
+            tags.input(type="hidden", name="level", value=parameters["level"]),
+            tags.input(type="hidden", name="gender", value=parameters.get("gender") or ""),
+            seal_button("Summon anew"),
+            tags.p(
+                    {"class": "share"},
+                    tags.button({"class": "quill", "type": "button", "data-share": t("Link copied.")}, t("Share this legend")),
+                    tags.span(
+                            {"class": "print-choice"},
+                            t("Print:"), " ",
+                            tags.button({"class": "quill", "type": "button", "data-print": "original"}, t("original")),
+                            " ", t("or"), " ",
+                            tags.button({"class": "quill", "type": "button", "data-print": "plain"}, t("printer-friendly")),
+                            ),
+                    tags.span({"class": "share-status", "aria-live": "polite"}),
                     ),
-            "level": level,
-            "gender": _clean_parameter(
-                    payload.get(
-                            "Gender",
-                            base.get("gender"),
-                            )
-                    ),
-            "seed": seed,
+            )
+
+
+def _failure(parameters: dict[str, Any], error: Exception) -> Response:
+    return page(
+            t("Character"),
+            _controls(parameters),
+            notice("Character generation failed", str(error)),
+            status=500,
+            )
+
+
+async def summon(request: Request) -> Response:
+    """Generate a new Player, then hand over the address that replays them."""
+    guild = chosen(request, "char_class", GUILD_CHOICES)
+    parameters = {
+            "species": chosen(request, "species", SPECIES_CHOICES),
+            "char_class": guild,
+            "specialization": chosen(request, "specialization", SPECIALIZATIONS.get(guild, ())),
+            "background": chosen(request, "background", BACKGROUND_CHOICES),
+            "gender": request.query_params.get("gender") or None,
+            "level": level_from(request.query_params.get("level"), 1),
+            }
+    try:
+        _, resolved = _summon(parameters)
+    except Exception as error:
+        return _failure(parameters, error)
+    return go_to(character_params_to_path(resolved))
+
+
+def _known(parameters: dict[str, Any]) -> dict[str, Any]:
+    """The parameters with every selection no Atlas offers left to the die."""
+    offered = {
+            "species": SPECIES_CHOICES,
+            "char_class": GUILD_CHOICES,
+            "background": BACKGROUND_CHOICES,
+            "specialization": SPECIALIZATIONS.get(parameters.get("char_class"), ()),
+            }
+    return {
+            name: None if name in offered and value not in offered[name] else value
+            for name, value in parameters.items()
             }
 
 
-def mount_page(
-        input: Any,
-        output: Any,
-        session: Any,
-        *,
-        state: Session_State,
-        navigator: Navigator,
-        client: Client_Messages,
-        summon_player: Summon_Player,
-        species_choices,
-        guild_choices,
-        specialization_choices,
-        background_choices,
-        ) -> None:
-    """Bind Player inputs and outputs to the Actor Ludi production API."""
-    valid_species = set(species_choices)
-    valid_guilds = set(guild_choices)
-    valid_backgrounds = set(background_choices)
-
-    def selected_or_random(
-            value,
-            valid_values,
-            ):
-        if value in valid_values:
-            return value
-        return "Random"
-
-    def apply_sheet_defaults(
-            parameters,
-            ):
-        ui.update_select(
-                "char_sheet_species",
-                selected=selected_or_random(
-                        parameters.get("species"),
-                        valid_species,
-                        ),
-                )
-        ui.update_select(
-                "char_sheet_class",
-                selected=selected_or_random(
-                        parameters.get("char_class"),
-                        valid_guilds,
-                        ),
-                )
-        selected_guild = _selection_or_none(
-                selected_or_random(
-                        parameters.get("char_class"),
-                        valid_guilds,
-                        )
-                )
-        available_specializations = _specialization_options(
-                specialization_choices,
-                selected_guild,
-                )
-        ui.update_select(
-                "char_sheet_specialization",
-                choices=available_specializations,
-                selected=selected_or_random(
-                        parameters.get("specialization"),
-                        set(available_specializations),
-                        ),
-                )
-        ui.update_select(
-                "char_sheet_background",
-                selected=selected_or_random(
-                        parameters.get("background"),
-                        valid_backgrounds,
-                        ),
-                )
-
-    def apply_home_defaults(
-            parameters,
-            ):
-        ui.update_select(
-                "char_species",
-                selected=selected_or_random(
-                        parameters.get("species"),
-                        valid_species,
-                        ),
-                )
-        ui.update_select(
-                "char_class",
-                selected=selected_or_random(
-                        parameters.get("char_class"),
-                        valid_guilds,
-                        ),
-                )
-        ui.update_select(
-                "char_background",
-                selected=selected_or_random(
-                        parameters.get("background"),
-                        valid_backgrounds,
-                        ),
-                )
-        apply_sheet_defaults(parameters)
-
-    def push_url(
-            parameters,
-            ):
-        if parameters.get("seed") is None:
-            return None
-        url_hash = character_params_to_hash(parameters)
-        if url_hash:
-            client.set_character_hash(url_hash)
-
-    def generate(
-            parameters,
-            *,
-            show_page=True,
-            sync_home=False,
-            ):
-        try:
-            character = summon_player(
-                    species=parameters.get("species"),
-                    guild=parameters.get("char_class"),
-                    specialization=parameters.get("specialization"),
-                    background=parameters.get("background"),
-                    level=max(
-                            1,
-                            min(
-                                    20,
-                                    safe_int(
-                                            parameters.get("level"),
-                                            1,
-                                            ),
-                                    ),
-                            ),
-                    gender=parameters.get("gender"),
-                    seed=parameters.get("seed"),
-                    )
-            data = character.to_dict()
-            canonical = _parameters_from_data(
-                    data,
-                    fallback=parameters,
-                    )
-            state.player.set(data)
-            state.player_parameters.set(canonical)
-            state.player_error.set(None)
-            apply_sheet_defaults(canonical)
-            if sync_home:
-                apply_home_defaults(canonical)
-            push_url(canonical)
-            if show_page:
-                navigator.show(Page.ACTOR_LUDI_PLAYER)
-        except Exception as error:
-            state.player_error.set(str(error))
-            if show_page:
-                navigator.show(Page.ACTOR_LUDI_PLAYER)
-        finally:
-            client.set_loader("hide")
-
-    @reactive.effect
-    def update_specialization_selector(
-            ):
-        selected_guild = _selection_or_none(
-                input.char_sheet_class()
-                )
-        available = _specialization_options(
-                specialization_choices,
-                selected_guild,
-                )
-        current = state.player_parameters() or {}
-        selected = _specialization_selection(
-                current,
-                selected_guild,
-                available,
-                )
-        ui.update_select(
-                "char_sheet_specialization",
-                choices=available,
-                selected=selected_or_random(
-                        selected,
-                        set(available),
-                        ),
-                )
-
-    @reactive.effect
-    def initialize_from_url(
-            ):
-        if state.player_url_processed():
-            return None
-        pathname_source = getattr(
-                session.clientdata,
-                "url_pathname",
-                None,
-                )
-        pathname = (
-                pathname_source()
-                if callable(pathname_source)
-                else None
-                )
-        search = session.clientdata.url_search()
-        hash_source = getattr(
-                session.clientdata,
-                "url_hash",
-                None,
-                )
-        hash_value = (
-                hash_source()
-                if callable(hash_source)
-                else None
-                )
-        parameters = parse_character_params_from_url(
-                pathname,
-                search,
-                hash_value,
-                )
-        state.player_url_processed.set(True)
-        if parameters is None:
-            return None
-        client.set_loader("show")
-        generate(
-                parameters,
-                show_page=True,
-                sync_home=True,
-                )
-
-    @reactive.effect
-    @reactive.event(input.go_character)
-    def open_fresh_player(
-            ):
-        state.player_url_processed.set(True)
-        client.set_loader("show")
-        generate(
-                {"level": 1}
-                )
-
-    @reactive.effect
-    @reactive.event(input.btn_gen_char)
-    def generate_from_home(
-            ):
-        state.player_url_processed.set(True)
-        client.set_loader("show")
-        generate(
-                {
-                        "species": _selection_or_none(
-                                input.char_species()
-                                ),
-                        "char_class": _selection_or_none(
-                                input.char_class()
-                                ),
-                        "background": _selection_or_none(
-                                input.char_background()
-                                ),
-                        "level": 1,
-                        }
-                )
-
-    def change_level(
-            difference,
-            ):
-        current = (
-                state.player_parameters()
-                or _parameters_from_data(
-                        state.player()
-                        )
-                )
-        current_level = max(
-                1,
-                min(
-                        20,
-                        safe_int(
-                                current.get("level"),
-                                1,
-                                ),
-                        ),
-                )
-        next_level = max(
-                1,
-                min(
-                        20,
-                        current_level + difference,
-                        ),
-                )
-        if next_level == current_level or current.get("seed") is None:
-            client.set_loader("hide")
-            return None
-        next_parameters = dict(current)
-        next_parameters["level"] = next_level
-        client.set_loader("show")
-        generate(
-                next_parameters,
-                show_page=False,
-                )
-
-    @reactive.effect
-    @reactive.event(input.btn_char_level_down)
-    def level_down(
-            ):
-        change_level(-1)
-
-    @reactive.effect
-    @reactive.event(input.btn_char_level_up)
-    def level_up(
-            ):
-        change_level(1)
-
-    @reactive.effect
-    @reactive.event(input.btn_char_apply_selectors)
-    def apply_selectors(
-            ):
-        current = (
-                state.player_parameters()
-                or _parameters_from_data(
-                        state.player()
-                        )
-                )
-        client.set_loader("show")
-        generate(
-                {
-                        "species": _selection_or_none(
-                                input.char_sheet_species()
-                                ),
-                        "char_class": _selection_or_none(
-                                input.char_sheet_class()
-                                ),
-                        "specialization": _selection_or_none(
-                                input.char_sheet_specialization()
-                                ),
-                        "background": _selection_or_none(
-                                input.char_sheet_background()
-                                ),
-                        "gender": current.get("gender"),
-                        "level": max(
-                                1,
-                                min(
-                                        20,
-                                        safe_int(
-                                                current.get("level"),
-                                                1,
-                                                ),
-                                        ),
-                                ),
-                        }
-                )
-
-    @output
-    @render.text
-    def char_level_display(
-            ):
-        current = (
-                state.player_parameters()
-                or _parameters_from_data(
-                        state.player()
-                        )
-                )
-        lvl = max(
-                1,
-                min(
-                        20,
-                        safe_int(
-                                current.get("level"),
-                                1,
-                                ),
-                        ),
-                )
-        return f"Level {lvl}"
-
-    @output
-    @render.ui
-    def character_result(
-            ):
-        error = state.player_error()
-        if error:
-            return ui.div(
-                    {"class": "fallback-card"},
-                    ui.h3("Character generation failed"),
-                    ui.p(error),
-                    )
-        data = state.player()
-        if not data:
-            return ui.div(
-                    {"class": "fallback-card"},
-                    ui.p("Generate a character from Home."),
-                    )
-        return build_character_sheet(data)
+async def show(request: Request) -> Response:
+    """The sheet an address stands for."""
+    parameters = parse_character_params_from_path(raw_path(request))
+    if parameters is None:
+        return await go_home(request)
+    known = _known(parameters)
+    try:
+        data, resolved = _summon(known)
+    except Exception as error:
+        return _failure(known, error)
+    if known != parameters:
+        return go_to(character_params_to_path(resolved))
+    return page(
+            str(data["name"]),
+            _controls(resolved),
+            localized(build_character_sheet(data)),
+            guild=resolved["char_class"],
+            )
 
 
 __all__ = (
-        "mount_page",
-        "page_ui",
+        "show",
+        "summon",
         )
